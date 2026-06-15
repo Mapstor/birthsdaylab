@@ -36,6 +36,6 @@ WebApplication (describe the tool) + Dataset (if data-backed) + Article (editori
 ## Pure-computation tools note
 age / countdown / day-of-week / leap-year / paradox need no dataset — compute in code, explain the math in prose. Keep these tight and excellent; do not pad to a word target (see 01-content-quality-rules.md). The paradox page must plot the real probability curve and may state the standard result, explained step by step.
 
-## Standing exceptions (learned in build)
-1. Never render the same chart twice. When a deep-link result is active, suppress the body version of any SVG that also appears (marked) in the result block. One component, two uses — not two near-identical charts on screen.
-2. Continuous/probability tools may update live. The strict "hidden until Calculate" gate applies to the heavy interactive payload (e.g. a room simulation, a per-result reveal), not to a continuous value whose curve IS the explanation. In that case the value/curve may update on slider input — but all key figures must still be present in the SSR HTML so they're crawlable without JS.
+## Standing exceptions (learned in build — apply to all tool pages)
+1. **Never render the same chart twice.** When a deep-link result is active, suppress the body version of any SVG that also appears (marked) in the result block. One component, two uses — not two near-identical charts on screen.
+2. **Continuous/probability tools may update live.** The strict "hidden until Calculate" gate applies to the heavy interactive payload (a per-result reveal, a room simulation), not to a continuous value whose curve IS the explanation (e.g. the birthday-paradox probability curve). In that case the value/curve may update on slider input — but all key figures must still be present in the SSR HTML so they are crawlable without JS, and the answer-first capsule + any reference tables stay server-rendered regardless of slider state.
