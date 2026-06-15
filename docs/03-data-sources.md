@@ -28,6 +28,16 @@ Every page's numbers come from one of these. Each entry: what it feeds, where to
 - **Attribution strings:** "Source: UN World Population Prospects [revision year]." / "Source: World Bank, crude birth rate (per 1,000)."
 - **Note:** UN WPP is already in the populationpyramids pipeline — reuse it.
 
+## 3a. Life expectancy by age (SSA period life table)
+
+- **Feeds:** /age-calculator (life-expectancy module), any page contextualizing age/mortality.
+- **Source:** SSA Period Life Table, 2023 (as used in the 2026 Trustees Report) — https://www.ssa.gov/oact/STATS/table4c6.html. Vendored at `data/ssa-period-life-table-2023.csv` (retrieved 2026-06-14).
+- **License:** US Government public domain (SSA work).
+- **On-page attribution string:** "Life-expectancy figures: SSA Period Life Table, 2023 (2026 Trustees Report)."
+- **Granularity:** by exact age (0–119) and sex — average remaining years (life expectancy) + survivors per 100,000. CSV vendors ages 0–100; 101–119 negligible (link to SSA for full).
+- **Required framing (wellbeing):** present strictly as a **population average on a period basis** (assumes 2023 mortality holds), forward-looking ("average remaining years"), explicitly **not a personal prediction**. Never frame as a death countdown. Projected total age rounded to a whole number; remaining years at the table's 1-decimal precision. This framing is saved to project memory and applies to ALL future mortality-adjacent pages.
+- **Freshness:** SSA publishes a new period table annually with each Trustees Report; refresh the CSV and bump dateModified when it lands.
+
 ## 4. Generations
 
 - **Feeds:** generation-calculator, generation-by-year content.
