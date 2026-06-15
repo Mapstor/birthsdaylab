@@ -23,6 +23,15 @@ const pages: { name: string; url: string }[] = [
   { name: "Home", url: "http://127.0.0.1:3001/" },
   { name: "Home /?d=09-09", url: "http://127.0.0.1:3001/?d=09-09" },
   { name: "Home /?d=02-29", url: "http://127.0.0.1:3001/?d=02-29" },
+  { name: "Age Calculator", url: "http://127.0.0.1:3001/age-calculator" },
+  {
+    name: "Age /?dob=2000-12-01",
+    url: "http://127.0.0.1:3001/age-calculator?dob=2000-12-01",
+  },
+  {
+    name: "Age /?dob=1960-06-15 (65yo)",
+    url: "http://127.0.0.1:3001/age-calculator?dob=1960-06-15",
+  },
   { name: "Methodology", url: "http://127.0.0.1:3001/methodology" },
   { name: "About", url: "http://127.0.0.1:3001/about" },
   { name: "Privacy", url: "http://127.0.0.1:3001/privacy" },

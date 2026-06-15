@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "data:build": "tsx scripts/build-rarity-data.ts",
+    "data:build": "tsx scripts/build-rarity-data.ts && tsx scripts/build-life-table.ts",
     "dev": "next dev",
-    "build": "tsx scripts/build-rarity-data.ts && next build",
+    "build": "tsx scripts/build-rarity-data.ts && tsx scripts/build-life-table.ts && next build",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit"

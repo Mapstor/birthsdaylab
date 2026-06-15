@@ -14,7 +14,13 @@ export default function Header() {
           />
           BirthdayLab
         </Link>
-        <nav aria-label="Primary" className="text-sm text-ink-700">
+        <nav
+          aria-label="Primary"
+          className="text-sm text-ink-700 flex items-center gap-5"
+        >
+          <Link href="/age-calculator" className="hover:text-ink-950">
+            Age Calculator
+          </Link>
           <Link href="/methodology" className="hover:text-ink-950">
             Methodology
           </Link>

@@ -9,6 +9,12 @@ import {
   ordinal,
   parseMMDD,
 } from "./rarity";
+import {
+  exactAge,
+  formatHumanDate,
+  parseISODate,
+  todayUTC,
+} from "./age";
 
 const DEFAULT_TITLE = "How Rare Is Your Birthday? US Birthday Rarity Tool";
 const DEFAULT_DESC =
@@ -70,6 +76,101 @@ export function buildHomeMetadata(searchParams: {
 
   const ogUrl = `${SITE_URL}/og?d=${mmdd}`;
   const pageUrl = `${SITE_URL}/?d=${mmdd}`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: pageUrl },
+    openGraph: {
+      type: "article",
+      url: pageUrl,
+      title,
+      description,
+      siteName: SITE_NAME,
+      images: [
+        {
+          url: ogUrl,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogUrl],
+    },
+  };
+}
+
+const AGE_DEFAULT_TITLE = "How Old Am I? Exact Age Calculator";
+const AGE_DEFAULT_DESC =
+  "Calculate your exact age in years, months, days, hours from your date of birth — plus days alive, the weekday you were born, and life expectancy at your age.";
+
+export function buildAgeMetadata(searchParams: {
+  dob?: string | string[];
+  asOf?: string | string[];
+}): Metadata {
+  const dobRaw = Array.isArray(searchParams.dob)
+    ? searchParams.dob[0]
+    : searchParams.dob;
+  const asOfRaw = Array.isArray(searchParams.asOf)
+    ? searchParams.asOf[0]
+    : searchParams.asOf;
+  const dob = parseISODate(dobRaw);
+  const asOf = parseISODate(asOfRaw) ?? todayUTC();
+
+  if (!dob) {
+    return {
+      title: AGE_DEFAULT_TITLE,
+      description: AGE_DEFAULT_DESC,
+      alternates: { canonical: `${SITE_URL}/age-calculator` },
+      openGraph: {
+        type: "website",
+        url: `${SITE_URL}/age-calculator`,
+        title: AGE_DEFAULT_TITLE,
+        description: AGE_DEFAULT_DESC,
+        siteName: SITE_NAME,
+        images: [
+          {
+            url: `${SITE_URL}/age-calculator/opengraph-image`,
+            width: 1200,
+            height: 630,
+            alt: "How Old Am I? — BirthdayLab",
+          },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: AGE_DEFAULT_TITLE,
+        description: AGE_DEFAULT_DESC,
+      },
+    };
+  }
+
+  // Future DOB — fall back to default messaging
+  if (
+    dob.year * 10000 + dob.month * 100 + dob.day >
+    asOf.year * 10000 + asOf.month * 100 + asOf.day
+  ) {
+    return {
+      title: AGE_DEFAULT_TITLE,
+      description: AGE_DEFAULT_DESC,
+      alternates: { canonical: `${SITE_URL}/age-calculator` },
+    };
+  }
+
+  const age = exactAge(dob, asOf);
+  const ageStr =
+    `${age.years} years, ${age.months} months, ${age.days} days`;
+  const title = `${ageStr} old — Age from ${formatHumanDate(dob)}`;
+  const description = `Born ${formatHumanDate(dob)}, you are ${ageStr} old as of ${formatHumanDate(asOf)}. See life expectancy at your age, your generation, and the weekday you were born.`;
+
+  const dobIso = `${dob.year}-${String(dob.month).padStart(2, "0")}-${String(dob.day).padStart(2, "0")}`;
+  const pageUrl = `${SITE_URL}/age-calculator?dob=${dobIso}`;
+  const ogUrl = `${SITE_URL}/age-calculator/og?dob=${dobIso}`;
 
   return {
     title,

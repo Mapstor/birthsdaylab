@@ -68,6 +68,75 @@ export function webApplicationRarity(): JsonLd {
   };
 }
 
+export function webApplicationAge(): JsonLd {
+  return {
+    "@type": "WebApplication",
+    "@id": `${SITE_URL}/age-calculator#tool`,
+    name: "Age Calculator",
+    url: `${SITE_URL}/age-calculator`,
+    applicationCategory: "UtilityApplication",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description:
+      "Calculate your exact age in years, months, and days from your date of birth — plus days, hours, and minutes alive, the weekday you were born, your generation, and life expectancy at your age.",
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+export function datasetSsa(): JsonLd {
+  return {
+    "@type": "Dataset",
+    "@id": `${SITE_URL}/age-calculator#dataset-ssa`,
+    name: "U.S. Social Security Period Life Table, 2023",
+    description:
+      "Average remaining years of life and number of survivors (out of 100,000 born alive) by exact age and sex, on a period basis using 2023 mortality. Published by the U.S. Social Security Administration in the 2026 Trustees Report.",
+    license: "https://www.ssa.gov/policy/about/disclaimer.html",
+    creator: {
+      "@type": "Organization",
+      name: "U.S. Social Security Administration",
+      url: "https://www.ssa.gov/",
+    },
+    temporalCoverage: "2023/2023",
+    spatialCoverage: { "@type": "Place", name: "United States" },
+    isAccessibleForFree: true,
+    keywords: [
+      "life expectancy",
+      "United States",
+      "Social Security Administration",
+      "period life table",
+      "mortality",
+    ],
+  };
+}
+
+export function articleAge({
+  title,
+  description,
+  url,
+}: {
+  title: string;
+  description: string;
+  url: string;
+}): JsonLd {
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: title,
+    description,
+    mainEntityOfPage: url,
+    datePublished: PUBLISHED,
+    dateModified: LAST_UPDATED,
+    author:
+      AUTHOR.type === "Organization"
+        ? { "@type": "Organization", name: AUTHOR.name, url: AUTHOR.url }
+        : (AUTHOR as unknown as JsonLd),
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": SITE_ID },
+    citation:
+      "Life-expectancy figures: SSA Period Life Table, 2023 (2026 Trustees Report).",
+  };
+}
+
 export function datasetFte(): JsonLd {
   return {
     "@type": "Dataset",

@@ -1,0 +1,735 @@
+{
+  "source": {
+    "name": "U.S. Social Security Period Life Table, 2023 (2026 Trustees Report)",
+    "creator": "Social Security Administration",
+    "url": "https://www.ssa.gov/oact/STATS/table4c6.html",
+    "license": "public-domain",
+    "licenseUrl": "https://www.ssa.gov/policy/about/disclaimer.html",
+    "retrieved": "2026-06-14",
+    "temporalCoverage": "2023/2023",
+    "geographicCoverage": "United States",
+    "attribution": "Life-expectancy figures: SSA Period Life Table, 2023 (2026 Trustees Report).",
+    "note": "Period basis — assumes 2023 mortality rates hold for life. Population average for the Social Security area; not a personal prediction."
+  },
+  "generated": "2026-06-15",
+  "maxAge": 100,
+  "rows": [
+    {
+      "age": 0,
+      "maleLE": 75.79,
+      "femaleLE": 81.06,
+      "maleSurv": 100000,
+      "femaleSurv": 100000
+    },
+    {
+      "age": 1,
+      "maleLE": 75.25,
+      "femaleLE": 80.48,
+      "maleSurv": 99399,
+      "femaleSurv": 99487
+    },
+    {
+      "age": 2,
+      "maleLE": 74.28,
+      "femaleLE": 79.51,
+      "maleSurv": 99351,
+      "femaleSurv": 99448
+    },
+    {
+      "age": 3,
+      "maleLE": 73.31,
+      "femaleLE": 78.53,
+      "maleSurv": 99319,
+      "femaleSurv": 99426
+    },
+    {
+      "age": 4,
+      "maleLE": 72.33,
+      "femaleLE": 77.54,
+      "maleSurv": 99294,
+      "femaleSurv": 99407
+    },
+    {
+      "age": 5,
+      "maleLE": 71.34,
+      "femaleLE": 76.55,
+      "maleSurv": 99275,
+      "femaleSurv": 99392
+    },
+    {
+      "age": 6,
+      "maleLE": 70.35,
+      "femaleLE": 75.56,
+      "maleSurv": 99259,
+      "femaleSurv": 99378
+    },
+    {
+      "age": 7,
+      "maleLE": 69.36,
+      "femaleLE": 74.57,
+      "maleSurv": 99246,
+      "femaleSurv": 99367
+    },
+    {
+      "age": 8,
+      "maleLE": 68.37,
+      "femaleLE": 73.58,
+      "maleSurv": 99233,
+      "femaleSurv": 99357
+    },
+    {
+      "age": 9,
+      "maleLE": 67.38,
+      "femaleLE": 72.59,
+      "maleSurv": 99221,
+      "femaleSurv": 99347
+    },
+    {
+      "age": 10,
+      "maleLE": 66.39,
+      "femaleLE": 71.59,
+      "maleSurv": 99210,
+      "femaleSurv": 99337
+    },
+    {
+      "age": 11,
+      "maleLE": 65.39,
+      "femaleLE": 70.6,
+      "maleSurv": 99197,
+      "femaleSurv": 99327
+    },
+    {
+      "age": 12,
+      "maleLE": 64.4,
+      "femaleLE": 69.61,
+      "maleSurv": 99183,
+      "femaleSurv": 99316
+    },
+    {
+      "age": 13,
+      "maleLE": 63.41,
+      "femaleLE": 68.62,
+      "maleSurv": 99166,
+      "femaleSurv": 99303
+    },
+    {
+      "age": 14,
+      "maleLE": 62.43,
+      "femaleLE": 67.63,
+      "maleSurv": 99143,
+      "femaleSurv": 99288
+    },
+    {
+      "age": 15,
+      "maleLE": 61.45,
+      "femaleLE": 66.64,
+      "maleSurv": 99111,
+      "femaleSurv": 99270
+    },
+    {
+      "age": 16,
+      "maleLE": 60.48,
+      "femaleLE": 65.66,
+      "maleSurv": 99065,
+      "femaleSurv": 99247
+    },
+    {
+      "age": 17,
+      "maleLE": 59.51,
+      "femaleLE": 64.67,
+      "maleSurv": 99002,
+      "femaleSurv": 99220
+    },
+    {
+      "age": 18,
+      "maleLE": 58.56,
+      "femaleLE": 63.69,
+      "maleSurv": 98921,
+      "femaleSurv": 99188
+    },
+    {
+      "age": 19,
+      "maleLE": 57.62,
+      "femaleLE": 62.72,
+      "maleSurv": 98822,
+      "femaleSurv": 99151
+    },
+    {
+      "age": 20,
+      "maleLE": 56.69,
+      "femaleLE": 61.74,
+      "maleSurv": 98709,
+      "femaleSurv": 99110
+    },
+    {
+      "age": 21,
+      "maleLE": 55.76,
+      "femaleLE": 60.77,
+      "maleSurv": 98588,
+      "femaleSurv": 99066
+    },
+    {
+      "age": 22,
+      "maleLE": 54.83,
+      "femaleLE": 59.8,
+      "maleSurv": 98458,
+      "femaleSurv": 99019
+    },
+    {
+      "age": 23,
+      "maleLE": 53.9,
+      "femaleLE": 58.83,
+      "maleSurv": 98322,
+      "femaleSurv": 98968
+    },
+    {
+      "age": 24,
+      "maleLE": 52.98,
+      "femaleLE": 57.86,
+      "maleSurv": 98181,
+      "femaleSurv": 98914
+    },
+    {
+      "age": 25,
+      "maleLE": 52.06,
+      "femaleLE": 56.9,
+      "maleSurv": 98033,
+      "femaleSurv": 98857
+    },
+    {
+      "age": 26,
+      "maleLE": 51.14,
+      "femaleLE": 55.93,
+      "maleSurv": 97876,
+      "femaleSurv": 98797
+    },
+    {
+      "age": 27,
+      "maleLE": 50.23,
+      "femaleLE": 54.97,
+      "maleSurv": 97711,
+      "femaleSurv": 98733
+    },
+    {
+      "age": 28,
+      "maleLE": 49.32,
+      "femaleLE": 54,
+      "maleSurv": 97537,
+      "femaleSurv": 98666
+    },
+    {
+      "age": 29,
+      "maleLE": 48.41,
+      "femaleLE": 53.04,
+      "maleSurv": 97354,
+      "femaleSurv": 98593
+    },
+    {
+      "age": 30,
+      "maleLE": 47.5,
+      "femaleLE": 52.08,
+      "maleSurv": 97162,
+      "femaleSurv": 98513
+    },
+    {
+      "age": 31,
+      "maleLE": 46.6,
+      "femaleLE": 51.13,
+      "maleSurv": 96960,
+      "femaleSurv": 98427
+    },
+    {
+      "age": 32,
+      "maleLE": 45.7,
+      "femaleLE": 50.18,
+      "maleSurv": 96746,
+      "femaleSurv": 98333
+    },
+    {
+      "age": 33,
+      "maleLE": 44.81,
+      "femaleLE": 49.23,
+      "maleSurv": 96523,
+      "femaleSurv": 98233
+    },
+    {
+      "age": 34,
+      "maleLE": 43.91,
+      "femaleLE": 48.28,
+      "maleSurv": 96291,
+      "femaleSurv": 98126
+    },
+    {
+      "age": 35,
+      "maleLE": 43.02,
+      "femaleLE": 47.34,
+      "maleSurv": 96051,
+      "femaleSurv": 98013
+    },
+    {
+      "age": 36,
+      "maleLE": 42.13,
+      "femaleLE": 46.39,
+      "maleSurv": 95803,
+      "femaleSurv": 97895
+    },
+    {
+      "age": 37,
+      "maleLE": 41.24,
+      "femaleLE": 45.45,
+      "maleSurv": 95548,
+      "femaleSurv": 97771
+    },
+    {
+      "age": 38,
+      "maleLE": 40.36,
+      "femaleLE": 44.51,
+      "maleSurv": 95284,
+      "femaleSurv": 97639
+    },
+    {
+      "age": 39,
+      "maleLE": 39.47,
+      "femaleLE": 43.58,
+      "maleSurv": 95011,
+      "femaleSurv": 97499
+    },
+    {
+      "age": 40,
+      "maleLE": 38.59,
+      "femaleLE": 42.64,
+      "maleSurv": 94727,
+      "femaleSurv": 97350
+    },
+    {
+      "age": 41,
+      "maleLE": 37.71,
+      "femaleLE": 41.71,
+      "maleSurv": 94432,
+      "femaleSurv": 97190
+    },
+    {
+      "age": 42,
+      "maleLE": 36.83,
+      "femaleLE": 40.78,
+      "maleSurv": 94125,
+      "femaleSurv": 97020
+    },
+    {
+      "age": 43,
+      "maleLE": 35.95,
+      "femaleLE": 39.86,
+      "maleSurv": 93803,
+      "femaleSurv": 96841
+    },
+    {
+      "age": 44,
+      "maleLE": 35.08,
+      "femaleLE": 38.93,
+      "maleSurv": 93465,
+      "femaleSurv": 96652
+    },
+    {
+      "age": 45,
+      "maleLE": 34.21,
+      "femaleLE": 38.01,
+      "maleSurv": 93112,
+      "femaleSurv": 96452
+    },
+    {
+      "age": 46,
+      "maleLE": 33.34,
+      "femaleLE": 37.1,
+      "maleSurv": 92746,
+      "femaleSurv": 96241
+    },
+    {
+      "age": 47,
+      "maleLE": 32.48,
+      "femaleLE": 36.18,
+      "maleSurv": 92369,
+      "femaleSurv": 96019
+    },
+    {
+      "age": 48,
+      "maleLE": 31.62,
+      "femaleLE": 35.27,
+      "maleSurv": 91977,
+      "femaleSurv": 95785
+    },
+    {
+      "age": 49,
+      "maleLE": 30.76,
+      "femaleLE": 34.36,
+      "maleSurv": 91565,
+      "femaleSurv": 95536
+    },
+    {
+      "age": 50,
+      "maleLE": 29.9,
+      "femaleLE": 33.45,
+      "maleSurv": 91126,
+      "femaleSurv": 95269
+    },
+    {
+      "age": 51,
+      "maleLE": 29.05,
+      "femaleLE": 32.55,
+      "maleSurv": 90659,
+      "femaleSurv": 94981
+    },
+    {
+      "age": 52,
+      "maleLE": 28.21,
+      "femaleLE": 31.66,
+      "maleSurv": 90160,
+      "femaleSurv": 94668
+    },
+    {
+      "age": 53,
+      "maleLE": 27.38,
+      "femaleLE": 30.77,
+      "maleSurv": 89627,
+      "femaleSurv": 94332
+    },
+    {
+      "age": 54,
+      "maleLE": 26.55,
+      "femaleLE": 29.89,
+      "maleSurv": 89053,
+      "femaleSurv": 93969
+    },
+    {
+      "age": 55,
+      "maleLE": 25.73,
+      "femaleLE": 29.01,
+      "maleSurv": 88436,
+      "femaleSurv": 93577
+    },
+    {
+      "age": 56,
+      "maleLE": 24.92,
+      "femaleLE": 28.14,
+      "maleSurv": 87774,
+      "femaleSurv": 93153
+    },
+    {
+      "age": 57,
+      "maleLE": 24.12,
+      "femaleLE": 27.28,
+      "maleSurv": 87056,
+      "femaleSurv": 92694
+    },
+    {
+      "age": 58,
+      "maleLE": 23.34,
+      "femaleLE": 26.42,
+      "maleSurv": 86278,
+      "femaleSurv": 92197
+    },
+    {
+      "age": 59,
+      "maleLE": 22.56,
+      "femaleLE": 25.57,
+      "maleSurv": 85440,
+      "femaleSurv": 91661
+    },
+    {
+      "age": 60,
+      "maleLE": 21.79,
+      "femaleLE": 24.73,
+      "maleSurv": 84544,
+      "femaleSurv": 91080
+    },
+    {
+      "age": 61,
+      "maleLE": 21.04,
+      "femaleLE": 23.9,
+      "maleSurv": 83585,
+      "femaleSurv": 90450
+    },
+    {
+      "age": 62,
+      "maleLE": 20.29,
+      "femaleLE": 23.08,
+      "maleSurv": 82563,
+      "femaleSurv": 89767
+    },
+    {
+      "age": 63,
+      "maleLE": 19.56,
+      "femaleLE": 22.27,
+      "maleSurv": 81473,
+      "femaleSurv": 89029
+    },
+    {
+      "age": 64,
+      "maleLE": 18.83,
+      "femaleLE": 21.46,
+      "maleSurv": 80314,
+      "femaleSurv": 88238
+    },
+    {
+      "age": 65,
+      "maleLE": 18.12,
+      "femaleLE": 20.66,
+      "maleSurv": 79084,
+      "femaleSurv": 87399
+    },
+    {
+      "age": 66,
+      "maleLE": 17.41,
+      "femaleLE": 19.87,
+      "maleSurv": 77783,
+      "femaleSurv": 86508
+    },
+    {
+      "age": 67,
+      "maleLE": 16.71,
+      "femaleLE": 19.08,
+      "maleSurv": 76416,
+      "femaleSurv": 85567
+    },
+    {
+      "age": 68,
+      "maleLE": 16.02,
+      "femaleLE": 18.3,
+      "maleSurv": 74984,
+      "femaleSurv": 84569
+    },
+    {
+      "age": 69,
+      "maleLE": 15.34,
+      "femaleLE": 17.53,
+      "maleSurv": 73486,
+      "femaleSurv": 83509
+    },
+    {
+      "age": 70,
+      "maleLE": 14.66,
+      "femaleLE": 16.76,
+      "maleSurv": 71916,
+      "femaleSurv": 82374
+    },
+    {
+      "age": 71,
+      "maleLE": 14,
+      "femaleLE": 16.01,
+      "maleSurv": 70269,
+      "femaleSurv": 81158
+    },
+    {
+      "age": 72,
+      "maleLE": 13.34,
+      "femaleLE": 15.26,
+      "maleSurv": 68539,
+      "femaleSurv": 79847
+    },
+    {
+      "age": 73,
+      "maleLE": 12.69,
+      "femaleLE": 14.53,
+      "maleSurv": 66722,
+      "femaleSurv": 78433
+    },
+    {
+      "age": 74,
+      "maleLE": 12.05,
+      "femaleLE": 13.81,
+      "maleSurv": 64811,
+      "femaleSurv": 76904
+    },
+    {
+      "age": 75,
+      "maleLE": 11.42,
+      "femaleLE": 13.1,
+      "maleSurv": 62797,
+      "femaleSurv": 75248
+    },
+    {
+      "age": 76,
+      "maleLE": 10.8,
+      "femaleLE": 12.41,
+      "maleSurv": 60675,
+      "femaleSurv": 73454
+    },
+    {
+      "age": 77,
+      "maleLE": 10.19,
+      "femaleLE": 11.73,
+      "maleSurv": 58429,
+      "femaleSurv": 71510
+    },
+    {
+      "age": 78,
+      "maleLE": 9.61,
+      "femaleLE": 11.08,
+      "maleSurv": 56024,
+      "femaleSurv": 69387
+    },
+    {
+      "age": 79,
+      "maleLE": 9.04,
+      "femaleLE": 10.44,
+      "maleSurv": 53477,
+      "femaleSurv": 67087
+    },
+    {
+      "age": 80,
+      "maleLE": 8.5,
+      "femaleLE": 9.82,
+      "maleSurv": 50785,
+      "femaleSurv": 64606
+    },
+    {
+      "age": 81,
+      "maleLE": 7.97,
+      "femaleLE": 9.22,
+      "maleSurv": 47960,
+      "femaleSurv": 61946
+    },
+    {
+      "age": 82,
+      "maleLE": 7.46,
+      "femaleLE": 8.64,
+      "maleSurv": 44998,
+      "femaleSurv": 59099
+    },
+    {
+      "age": 83,
+      "maleLE": 6.97,
+      "femaleLE": 8.08,
+      "maleSurv": 41922,
+      "femaleSurv": 56068
+    },
+    {
+      "age": 84,
+      "maleLE": 6.5,
+      "femaleLE": 7.54,
+      "maleSurv": 38760,
+      "femaleSurv": 52857
+    },
+    {
+      "age": 85,
+      "maleLE": 6.04,
+      "femaleLE": 7.02,
+      "maleSurv": 35529,
+      "femaleSurv": 49469
+    },
+    {
+      "age": 86,
+      "maleLE": 5.61,
+      "femaleLE": 6.53,
+      "maleSurv": 32236,
+      "femaleSurv": 45919
+    },
+    {
+      "age": 87,
+      "maleLE": 5.2,
+      "femaleLE": 6.05,
+      "maleSurv": 28901,
+      "femaleSurv": 42223
+    },
+    {
+      "age": 88,
+      "maleLE": 4.81,
+      "femaleLE": 5.61,
+      "maleSurv": 25563,
+      "femaleSurv": 38399
+    },
+    {
+      "age": 89,
+      "maleLE": 4.45,
+      "femaleLE": 5.19,
+      "maleSurv": 22265,
+      "femaleSurv": 34475
+    },
+    {
+      "age": 90,
+      "maleLE": 4.11,
+      "femaleLE": 4.8,
+      "maleSurv": 19063,
+      "femaleSurv": 30504
+    },
+    {
+      "age": 91,
+      "maleLE": 3.8,
+      "femaleLE": 4.44,
+      "maleSurv": 16023,
+      "femaleSurv": 26564
+    },
+    {
+      "age": 92,
+      "maleLE": 3.5,
+      "femaleLE": 4.1,
+      "maleSurv": 13194,
+      "femaleSurv": 22732
+    },
+    {
+      "age": 93,
+      "maleLE": 3.23,
+      "femaleLE": 3.79,
+      "maleSurv": 10617,
+      "femaleSurv": 19087
+    },
+    {
+      "age": 94,
+      "maleLE": 2.99,
+      "femaleLE": 3.5,
+      "maleSurv": 8320,
+      "femaleSurv": 15697
+    },
+    {
+      "age": 95,
+      "maleLE": 2.77,
+      "femaleLE": 3.23,
+      "maleSurv": 6333,
+      "femaleSurv": 12612
+    },
+    {
+      "age": 96,
+      "maleLE": 2.58,
+      "femaleLE": 2.99,
+      "maleSurv": 4672,
+      "femaleSurv": 9877
+    },
+    {
+      "age": 97,
+      "maleLE": 2.41,
+      "femaleLE": 2.77,
+      "maleSurv": 3335,
+      "femaleSurv": 7519
+    },
+    {
+      "age": 98,
+      "maleLE": 2.27,
+      "femaleLE": 2.57,
+      "maleSurv": 2298,
+      "femaleSurv": 5554
+    },
+    {
+      "age": 99,
+      "maleLE": 2.15,
+      "femaleLE": 2.39,
+      "maleSurv": 1534,
+      "femaleSurv": 3977
+    },
+    {
+      "age": 100,
+      "maleLE": 2.04,
+      "femaleLE": 2.23,
+      "maleSurv": 999,
+      "femaleSurv": 2758
+    }
+  ],
+  "survival": {
+    "age65": {
+      "malePct": 79.084,
+      "femalePct": 87.399
+    },
+    "age90": {
+      "malePct": 19.063,
+      "femalePct": 30.503999999999998
+    }
+  }
+}

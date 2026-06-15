@@ -586,16 +586,23 @@ export default async function HomePage({
         <div className="mx-auto max-w-3xl">
           <h2 className="h2-section">Related on BirthdayLab</h2>
           <p className="mt-3 prose-body">
-            Pages in the Phase-1 natality cluster are in progress and will
-            link from here automatically as they ship. For now, the live
-            destinations from this page are{" "}
+            The{" "}
+            <Link
+              href="/age-calculator"
+              className="underline decoration-ink-300 hover:decoration-ink-700"
+            >
+              Age Calculator
+            </Link>{" "}
+            takes a full date of birth and returns your exact age in years,
+            months and days plus life expectancy at your age. For sources
+            and refresh cadence, see the{" "}
             <Link
               href="/methodology"
               className="underline decoration-ink-300 hover:decoration-ink-700"
             >
-              the methodology
+              methodology
             </Link>
-            ,{" "}
+            ; the{" "}
             <Link
               href="/about"
               className="underline decoration-ink-300 hover:decoration-ink-700"
@@ -608,15 +615,15 @@ export default async function HomePage({
               className="underline decoration-ink-300 hover:decoration-ink-700"
             >
               privacy
-            </Link>
-            , and{" "}
+            </Link>{" "}
+            and{" "}
             <Link
               href="/contact"
               className="underline decoration-ink-300 hover:decoration-ink-700"
             >
               contact
-            </Link>
-            . The natality cluster —{" "}
+            </Link>{" "}
+            pages cover the rest. The natality cluster —{" "}
             <span className="font-medium text-ink-900">/birth-month</span>,{" "}
             <span className="font-medium text-ink-900">
               /day-of-week-born
