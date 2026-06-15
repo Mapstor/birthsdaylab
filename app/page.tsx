@@ -594,8 +594,17 @@ export default async function HomePage({
               Age Calculator
             </Link>{" "}
             takes a full date of birth and returns your exact age in years,
-            months and days plus life expectancy at your age. For sources
-            and refresh cadence, see the{" "}
+            months and days plus life expectancy at your age. The{" "}
+            <Link
+              href="/birthday-paradox"
+              className="underline decoration-ink-300 hover:decoration-ink-700"
+            >
+              Birthday Paradox
+            </Link>{" "}
+            page explains why a room of 23 people has a 50/50 chance of a
+            shared birthday — and uses this site's own rarity data to show
+            the real-world figure is a touch higher than the textbook
+            number. For sources and refresh cadence, see the{" "}
             <Link
               href="/methodology"
               className="underline decoration-ink-300 hover:decoration-ink-700"

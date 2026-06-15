@@ -68,6 +68,49 @@ export function webApplicationRarity(): JsonLd {
   };
 }
 
+export function webApplicationParadox(): JsonLd {
+  return {
+    "@type": "WebApplication",
+    "@id": `${SITE_URL}/birthday-paradox#tool`,
+    name: "Birthday Paradox Calculator",
+    url: `${SITE_URL}/birthday-paradox`,
+    applicationCategory: "UtilityApplication",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description:
+      "Interactive birthday-paradox simulator. Computes the probability that at least two of n people share a birthday, with a runnable room-simulation, the 23-vs-253 misconception explained, the real-US-distribution result, and the cryptographic birthday attack.",
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+export function articleParadox({
+  title,
+  description,
+  url,
+}: {
+  title: string;
+  description: string;
+  url: string;
+}): JsonLd {
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: title,
+    description,
+    mainEntityOfPage: url,
+    datePublished: PUBLISHED,
+    dateModified: LAST_UPDATED,
+    author:
+      AUTHOR.type === "Organization"
+        ? { "@type": "Organization", name: AUTHOR.name, url: AUTHOR.url }
+        : (AUTHOR as unknown as JsonLd),
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": SITE_ID },
+    citation:
+      "Probabilities computed in code (P(no shared) = ∏ (365−k)/365). Real-distribution figure from a seeded Monte Carlo over the BirthdayLab rarity dataset (FiveThirtyEight, CC BY 4.0).",
+  };
+}
+
 export function webApplicationAge(): JsonLd {
   return {
     "@type": "WebApplication",

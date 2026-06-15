@@ -15,6 +15,7 @@ import {
   parseISODate,
   todayUTC,
 } from "./age";
+import { formatProb, pAtLeastTwoShare, parseN } from "./paradox";
 
 const DEFAULT_TITLE = "How Rare Is Your Birthday? US Birthday Rarity Tool";
 const DEFAULT_DESC =
@@ -171,6 +172,80 @@ export function buildAgeMetadata(searchParams: {
   const dobIso = `${dob.year}-${String(dob.month).padStart(2, "0")}-${String(dob.day).padStart(2, "0")}`;
   const pageUrl = `${SITE_URL}/age-calculator?dob=${dobIso}`;
   const ogUrl = `${SITE_URL}/age-calculator/og?dob=${dobIso}`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: pageUrl },
+    openGraph: {
+      type: "article",
+      url: pageUrl,
+      title,
+      description,
+      siteName: SITE_NAME,
+      images: [
+        {
+          url: ogUrl,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogUrl],
+    },
+  };
+}
+
+const PARADOX_DEFAULT_TITLE = "Birthday Paradox Calculator & Explainer";
+const PARADOX_DEFAULT_DESC =
+  "In a room of 23 people there's a 50.7% chance two share a birthday. See the math, an interactive simulator, the 23-vs-253 misconception, and the cryptographic birthday attack.";
+
+export function buildParadoxMetadata(searchParams: {
+  n?: string | string[];
+}): Metadata {
+  const raw = Array.isArray(searchParams.n) ? searchParams.n[0] : searchParams.n;
+  const n = parseN(raw);
+
+  if (n === null) {
+    return {
+      title: PARADOX_DEFAULT_TITLE,
+      description: PARADOX_DEFAULT_DESC,
+      alternates: { canonical: `${SITE_URL}/birthday-paradox` },
+      openGraph: {
+        type: "website",
+        url: `${SITE_URL}/birthday-paradox`,
+        title: PARADOX_DEFAULT_TITLE,
+        description: PARADOX_DEFAULT_DESC,
+        siteName: SITE_NAME,
+        images: [
+          {
+            url: `${SITE_URL}/birthday-paradox/opengraph-image`,
+            width: 1200,
+            height: 630,
+            alt: "The Birthday Paradox — BirthdayLab",
+          },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: PARADOX_DEFAULT_TITLE,
+        description: PARADOX_DEFAULT_DESC,
+      },
+    };
+  }
+
+  const p = pAtLeastTwoShare(n);
+  const pStr = formatProb(p);
+  const title = `In a room of ${n} — ${pStr} chance two share a birthday`;
+  const description = `With ${n} people, the probability that at least two share a birthday is ${pStr} (365 equally likely days). See the simulator, the math, and how the figure changes with real US birth-date frequencies.`;
+
+  const pageUrl = `${SITE_URL}/birthday-paradox?n=${n}`;
+  const ogUrl = `${SITE_URL}/birthday-paradox/og?n=${n}`;
 
   return {
     title,

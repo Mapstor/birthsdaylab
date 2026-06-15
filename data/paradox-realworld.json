@@ -1,0 +1,10 @@
+{
+  "generated": "2026-06-15",
+  "n": 23,
+  "trials": 200000,
+  "seed": 42,
+  "pSharedRealDist": 0.50898,
+  "pSharedUniform": 0.5072972343239857,
+  "liftPp": 0.16827656760143128,
+  "source": "Seeded Mulberry32 Monte Carlo over data/rarity-by-date.json (FiveThirtyEight, CC BY 4.0; Feb 29 excluded, weights renormalised)."
+}

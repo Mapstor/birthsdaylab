@@ -32,6 +32,18 @@ const pages: { name: string; url: string }[] = [
     name: "Age /?dob=1960-06-15 (65yo)",
     url: "http://127.0.0.1:3001/age-calculator?dob=1960-06-15",
   },
+  {
+    name: "Birthday Paradox",
+    url: "http://127.0.0.1:3001/birthday-paradox",
+  },
+  {
+    name: "Paradox /?n=23",
+    url: "http://127.0.0.1:3001/birthday-paradox?n=23",
+  },
+  {
+    name: "Paradox /?n=70",
+    url: "http://127.0.0.1:3001/birthday-paradox?n=70",
+  },
   { name: "Methodology", url: "http://127.0.0.1:3001/methodology" },
   { name: "About", url: "http://127.0.0.1:3001/about" },
   { name: "Privacy", url: "http://127.0.0.1:3001/privacy" },

@@ -21,6 +21,9 @@ export default function Header() {
           <Link href="/age-calculator" className="hover:text-ink-950">
             Age Calculator
           </Link>
+          <Link href="/birthday-paradox" className="hover:text-ink-950">
+            Birthday Paradox
+          </Link>
           <Link href="/methodology" className="hover:text-ink-950">
             Methodology
           </Link>
