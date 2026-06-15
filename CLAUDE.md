@@ -34,7 +34,8 @@ These override convenience, speed, and any prompt phrasing. They exist because t
 
 - [ ] Built only from dossier-verified facts; every number traceable to a cited primary source.
 - [ ] Answer-first capsule: primary query answered completely in the first ~100 words, in extractable form.
-- [ ] Data-heavy, and every number is explained in prose (no naked tables/charts; no orphan stats). Max ~3 sentences per paragraph. No undifferentiated blocks of text.
+- [ ] Data-heavy, and every number is explained in prose (no naked tables/charts; no orphan stats).
+- [ ] No text blocks anywhere: every paragraph ≤ 3–4 sentences, broken by subheadings, tables, lists, or SVGs. Applies to body, methodology, and FAQ answers.
 - [ ] 2–3 inline SVGs that genuinely depict the page's data/subject (not decoration).
 - [ ] For tools: bold input panel + explicit Calculate button; rich results (headline stat, SVG charts, tables, secondary stats) reveal ON calculate, not before.
 - [ ] Primary / secondary / tertiary keywords from the keyword map are addressed naturally (H1 = primary; H2/H3 phrased as real sub-queries).

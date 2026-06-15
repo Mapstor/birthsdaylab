@@ -6,7 +6,7 @@ This is the writing contract for every page. The goal on every page is "best-in-
 
 - **Answer-first.** The first ~100 words answer the page's primary query completely, in plain extractable language. State the headline fact and its source immediately. Everything after expands it.
 - **Data-heavy, but every number is explained.** Never drop a statistic, table, or chart without prose around it telling the reader what the number is, where it comes from, and why it matters. No orphan figures. No naked tables. A chart is always introduced and interpreted in text.
-- **No undifferentiated blocks of text.** Maximum ~3 sentences per paragraph. Break with subheadings, tables, lists, and SVGs. The page should be scannable and visually rhythmic, never a wall.
+- **No undifferentiated blocks of text.** Hard limit: 3–4 sentences per paragraph, no exceptions. Anything longer must be split or broken with a subheading, table, list, or SVG. No walls of text anywhere — body, methodology, and FAQ answers included. The page must stay scannable and visually rhythmic throughout.
 - **Plain, confident, specific.** Short sentences. Concrete nouns and exact figures over vague qualifiers. Name sources in-text ("according to the SSA…", "CDC natality data shows…").
 - **Human editorial voice, never fabricated.** Interpret the data with genuine analysis and a point of view ("the September clustering lines up with a December conception peak"). Do NOT invent personal experience, anecdotes, or credentials. The expertise on display is real analysis of real data.
 - **Reading level:** clear general-audience. Explain any technical term (percentile, crude birth rate) the first time it appears.
