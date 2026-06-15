@@ -234,11 +234,14 @@ export default async function AgeCalculatorPage({
               The curve falls — but it falls slower than the calendar
               advances. That's the counter-intuitive fact at the heart of
               this whole section. A baby boy born in 2023 averages 75.79
-              more years of life. A 65-year-old man averages 18.12 more
-              years — a projected total of about 83, well past the 75.8
-              figure quoted at birth. The "at birth" figure is dragged down
-              by everyone who didn't make it to 65; the "at 65" figure
-              isn't. Older ages condition on the survival you already have.
+              more years of life.
+            </p>
+            <p>
+              A 65-year-old man averages 18.12 more years — a projected
+              total of about 83, well past the 75.8 figure quoted at birth.
+              The "at birth" figure is dragged down by everyone who didn't
+              make it to 65; the "at 65" figure isn't. Older ages condition
+              on the survival you already have.
             </p>
             <p>
               Survival to a given age tells the same story from the other
@@ -253,8 +256,10 @@ export default async function AgeCalculatorPage({
               <strong>{Math.round(LIFE.survival.age90.femalePct)}%</strong>{" "}
               of women are projected to reach 90 (
               {LIFE.rows[90].maleSurv.toLocaleString()} and{" "}
-              {LIFE.rows[90].femaleSurv.toLocaleString()} per 100,000). These
-              are population averages on a 2023 mortality basis. They
+              {LIFE.rows[90].femaleSurv.toLocaleString()} per 100,000).
+            </p>
+            <p>
+              These are population averages on a 2023 mortality basis. They
               describe a cohort, not you.
             </p>
           </section>
