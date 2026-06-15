@@ -1,0 +1,36 @@
+{
+  "fiveThirtyEightBirths": {
+    "name": "U.S. births by date (FiveThirtyEight)",
+    "creator": "FiveThirtyEight",
+    "underlyingSources": [
+      "CDC/NCHS natality (1994–2003)",
+      "U.S. Social Security Administration records (2000–2014)"
+    ],
+    "files": [
+      {
+        "path": "data/raw/US_births_1994-2003_CDC_NCHS.csv",
+        "url": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_1994-2003_CDC_NCHS.csv"
+      },
+      {
+        "path": "data/raw/US_births_2000-2014_SSA.csv",
+        "url": "https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_2000-2014_SSA.csv"
+      }
+    ],
+    "sourceRepository": "https://github.com/fivethirtyeight/data/tree/master/births",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "temporalCoverage": "1994/2014",
+    "geographicCoverage": "United States",
+    "retrieved": "2026-06-14",
+    "attribution": "Birth-date frequency data: FiveThirtyEight, derived from CDC/NCHS (1994–2003) and SSA (2004–2014) records, used under CC BY 4.0. Figures computed by BirthdayLab.",
+    "freshnessNote": "Frozen at 1994–2014; CDC WONDER's public natality no longer exposes day-of-month, so this series cannot be extended. Relative date rankings are highly stable over time."
+  },
+  "nchsDataBrief200": {
+    "name": "NCHS Data Brief No. 200 — Recent Declines in Nonmarital Cesarean Delivery and Related Trends in U.S. Births by Day of Week",
+    "creator": "National Center for Health Statistics (CDC)",
+    "publication": "NCHS Data Brief No. 200, May 2015",
+    "url": "https://www.cdc.gov/nchs/products/databriefs/db200.htm",
+    "usedFor": "Causal explanation for the weekday peak / weekend & holiday dip — most U.S. births are now scheduled, and inductions and cesarean deliveries cluster on weekdays.",
+    "license": "U.S. government public domain"
+  }
+}

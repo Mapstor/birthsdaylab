@@ -1,0 +1,29 @@
+The two CSV files in this directory
+(US_births_1994-2003_CDC_NCHS.csv and US_births_2000-2014_SSA.csv) are
+redistributed from the FiveThirtyEight `data` repository
+(https://github.com/fivethirtyeight/data) under the terms of the Creative
+Commons Attribution 4.0 International License (CC BY 4.0).
+
+Human-readable summary and full legal code:
+  https://creativecommons.org/licenses/by/4.0/
+  https://creativecommons.org/licenses/by/4.0/legalcode
+
+You are free to:
+  - Share — copy and redistribute the material in any medium or format
+  - Adapt — remix, transform, and build upon the material for any purpose,
+    even commercially.
+
+Under the following terms:
+  - Attribution — You must give appropriate credit, provide a link to the
+    license, and indicate if changes were made. You may do so in any
+    reasonable manner, but not in any way that suggests the licensor
+    endorses you or your use.
+  - No additional restrictions — You may not apply legal terms or
+    technological measures that legally restrict others from doing anything
+    the license permits.
+
+BirthdayLab attribution (printed on every page that uses these figures):
+
+  Birth-date frequency data: FiveThirtyEight, derived from CDC/NCHS
+  (1994–2003) and SSA (2004–2014) records, used under CC BY 4.0. Figures
+  computed by BirthdayLab.
