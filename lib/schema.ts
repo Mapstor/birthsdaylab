@@ -391,6 +391,68 @@ export function datasetFte(): JsonLd {
   };
 }
 
+export function datasetBirthsByMonth(): JsonLd {
+  return {
+    "@type": "Dataset",
+    "@id": `${SITE_URL}/birth-month#dataset-births-by-month`,
+    name: "U.S. births by calendar month, 1994–2014 (monthly aggregate)",
+    description:
+      "Average U.S. births per day and total share of all births, by calendar month, aggregated by BirthdayLab from the underlying daily-resolution FiveThirtyEight series (CDC/NCHS 1994–2003 and SSA 2004–2014). A derived monthly dataset — the upstream file is daily.",
+    license: CC_BY_4_URL,
+    creator: {
+      "@type": "Organization",
+      name: "BirthdayLab (aggregated from FiveThirtyEight; CDC/NCHS and SSA source data)",
+      url: SITE_URL,
+    },
+    temporalCoverage: "1994/2014",
+    spatialCoverage: { "@type": "Place", name: "United States" },
+    isAccessibleForFree: true,
+    keywords: [
+      "U.S. births",
+      "birth month",
+      "natality",
+      "calendar month",
+      "CDC",
+      "SSA",
+      "FiveThirtyEight",
+    ],
+    distribution: {
+      "@type": "DataDownload",
+      contentUrl: `${SITE_URL}/data/births-by-month.csv`,
+      encodingFormat: "text/csv",
+      name: "births-by-month.csv",
+    },
+  };
+}
+
+export function articleBirthMonth({
+  title,
+  description,
+  url,
+}: {
+  title: string;
+  description: string;
+  url: string;
+}): JsonLd {
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: title,
+    description,
+    mainEntityOfPage: url,
+    datePublished: PUBLISHED,
+    dateModified: LAST_UPDATED,
+    author:
+      AUTHOR.type === "Organization"
+        ? { "@type": "Organization", name: AUTHOR.name, url: AUTHOR.url }
+        : (AUTHOR as unknown as JsonLd),
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": SITE_ID },
+    citation:
+      "Birth-date frequency data: FiveThirtyEight, derived from CDC/NCHS (1994–2003) and SSA (2004–2014) records, used under CC BY 4.0. Monthly aggregation computed by BirthdayLab.",
+  };
+}
+
 export function articleRarity({
   title,
   description,

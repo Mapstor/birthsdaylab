@@ -276,6 +276,39 @@ export function buildParadoxMetadata(searchParams: {
   };
 }
 
+const BIRTH_MONTH_TITLE = "The Most Common Birth Month (US Data)";
+const BIRTH_MONTH_DESC =
+  "September is the most common month to be born per day; August has the most births overall. The full 12-month US ranking and why late summer peaks — from 85M births, 1994–2014.";
+
+export function buildBirthMonthMetadata(): Metadata {
+  const pageUrl = `${SITE_URL}/birth-month`;
+  return {
+    title: BIRTH_MONTH_TITLE,
+    description: BIRTH_MONTH_DESC,
+    alternates: { canonical: pageUrl },
+    openGraph: {
+      type: "article",
+      url: pageUrl,
+      title: BIRTH_MONTH_TITLE,
+      description: BIRTH_MONTH_DESC,
+      siteName: SITE_NAME,
+      images: [
+        {
+          url: `${pageUrl}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: "The Most Common Birth Month — BirthdayLab",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: BIRTH_MONTH_TITLE,
+      description: BIRTH_MONTH_DESC,
+    },
+  };
+}
+
 const DOW_NAMES = [
   "Monday",
   "Tuesday",

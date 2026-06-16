@@ -523,12 +523,16 @@ export default async function HomePage({
               </strong>{" "}
               than September. The full month-by-month picture mirrors the
               calendar curve: a broad late-summer hump, a long late-autumn
-              decline, and a winter floor. The monthly story is covered in
-              more depth on{" "}
-              <span className="font-medium text-ink-900">
-                /birth-month
-              </span>{" "}
-              (in progress).
+              decline, and a winter floor. The 12-month ranking and the
+              per-day-vs-total split (September leads per day; August by
+              total because it has 31 days) lives on{" "}
+              <Link
+                href="/birth-month"
+                className="underline decoration-ink-300 hover:decoration-ink-700"
+              >
+                the Birth Month page
+              </Link>
+              .
             </p>
           </section>
 
@@ -665,13 +669,17 @@ export default async function HomePage({
             </Link>{" "}
             takes any date of birth and tells you the exact weekday,
             then puts it in the U.S. weekday-births ranking — Tuesday
-            is the peak, weekends are quietest. Other natality spokes
-            —{" "}
-            <span className="font-medium text-ink-900">/birth-month</span>{" "}
-            and{" "}
+            is the peak, weekends are quietest.{" "}
+            <Link
+              href="/birth-month"
+              className="underline decoration-ink-300 hover:decoration-ink-700"
+            >
+              Birth Month
+            </Link>{" "}
+            covers the 12-month ranking and the September-per-day vs
+            August-by-total split.{" "}
             <span className="font-medium text-ink-900">/birthday-twins</span>{" "}
-            — are in progress and will link from here as each one
-            ships.
+            is in progress and will link from here as it ships.
           </p>
         </div>
       </section>

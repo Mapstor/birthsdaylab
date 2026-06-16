@@ -491,7 +491,15 @@ export default function BirthRateTrendsPage() {
             >
               Birthday Rarity Calculator
             </Link>{" "}
-            shows how rare a specific U.S. calendar date is; the{" "}
+            shows how rare a specific U.S. calendar date is, and{" "}
+            <Link
+              href="/birth-month"
+              className="underline decoration-ink-300 hover:decoration-ink-700"
+            >
+              Birth Month
+            </Link>{" "}
+            ranks the 12 months and addresses the
+            September-per-day vs August-by-total question. The{" "}
             <Link
               href="/age-calculator"
               className="underline decoration-ink-300 hover:decoration-ink-700"

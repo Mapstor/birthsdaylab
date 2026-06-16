@@ -48,6 +48,7 @@ const pages: { name: string; url: string }[] = [
     name: "Day /?dob=2000-12-01",
     url: "http://127.0.0.1:3001/day-of-week-born?dob=2000-12-01",
   },
+  { name: "Birth Month", url: "http://127.0.0.1:3001/birth-month" },
   {
     name: "Birthday Paradox",
     url: "http://127.0.0.1:3001/birthday-paradox",

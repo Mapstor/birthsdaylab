@@ -279,6 +279,25 @@ check(
   11_764,
   monthly.find((m) => m.month === 9)!.avgPerDay
 );
+check(
+  "January avg/day",
+  10_678,
+  monthly.find((m) => m.month === 1)!.avgPerDay
+);
+// Aug/Feb total-share figures are quoted to two decimals in dossiers/birth-month.md;
+// compare in absolute percentage points (±0.05pp), not relative.
+check(
+  "August total share %",
+  8.90,
+  monthly.find((m) => m.month === 8)!.share * 100,
+  { kind: "absPp", value: 0.05 }
+);
+check(
+  "February total share %",
+  7.60,
+  monthly.find((m) => m.month === 2)!.share * 100,
+  { kind: "absPp", value: 0.05 }
+);
 
 let failed = 0;
 for (const a of anchors) {
@@ -375,3 +394,24 @@ const sizeKb = (JSON.stringify(summary).length / 1024).toFixed(1);
 console.log(
   `\nWrote ${OUT_PATH} (${sizeKb} KB, ${summary.dates.length} dates, ${summary.weekday.bars.length} weekdays, ${summary.monthly.length} months).`
 );
+
+// ---------- Write the 12-row derived monthly CSV ----------
+// This is consumed by /birth-month as a DataDownload — a genuinely derived
+// dataset (monthly aggregation; the upstream FiveThirtyEight file is daily).
+const CSV_PATH = resolve(ROOT, "public/data/births-by-month.csv");
+const csvHeader =
+  "month,month_name,days_in_period,total_births,avg_births_per_day,share_pct";
+const csvRows = monthly.map((m) => {
+  const occ = rows.filter((r) => r.month === m.month).length;
+  return [
+    m.month,
+    m.name,
+    occ,
+    m.totalBirths,
+    Math.round(m.avgPerDay),
+    (m.share * 100).toFixed(2),
+  ].join(",");
+});
+const csv = [csvHeader, ...csvRows, ""].join("\n");
+writeFileSync(CSV_PATH, csv);
+console.log(`Wrote ${CSV_PATH} (${monthly.length} rows).`);

@@ -529,12 +529,18 @@ export default function BirthStatisticsPage() {
               Day of the Week Born
             </Link>{" "}
             answers the personal weekday question and puts a single
-            date into the U.S. weekday ranking. Remaining spokes —{" "}
-            <span className="font-medium text-ink-900">/birth-month</span>{" "}
-            and{" "}
+            date into the U.S. weekday ranking.{" "}
+            <Link
+              href="/birth-month"
+              className="underline decoration-ink-300 hover:decoration-ink-700"
+            >
+              Birth Month
+            </Link>{" "}
+            ranks the 12 months and answers the two-senses "most common
+            birth month" question (September per day; August by total
+            count).{" "}
             <span className="font-medium text-ink-900">/birthday-twins</span>{" "}
-            — are in progress and will link from this hub as each one
-            ships.
+            is in progress and will link from this hub as it ships.
           </p>
         </div>
       </section>

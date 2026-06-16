@@ -421,11 +421,21 @@ export default async function ParadoxPage({
             >
               methodology page
             </Link>
-            . Pages on{" "}
+.
+          </p>
+          <p className="mt-3 prose-body">
+            For the monthly view of the same data — the 12-month
+            ranking and the two-senses "most common birth month"
+            answer — see{" "}
+            <Link
+              href="/birth-month"
+              className="underline decoration-ink-300 hover:decoration-ink-700"
+            >
+              Birth Month
+            </Link>
+            .{" "}
             <span className="font-medium text-ink-900">/birthday-twins</span>{" "}
-            and{" "}
-            <span className="font-medium text-ink-900">/birth-month</span>{" "}
-            are in progress and will link from here as they ship.
+            is in progress and will link from here as it ships.
           </p>
         </div>
       </section>

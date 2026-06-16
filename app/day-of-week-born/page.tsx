@@ -335,14 +335,22 @@ export default async function DayOfWeekBornPage({
             >
               Birthday Rarity Calculator
             </Link>
-            . The per-day, per-hour, per-second framing is on the{" "}
+. The per-day, per-hour, per-second framing is on the{" "}
             <Link
               href="/birth-statistics"
               className="underline decoration-ink-300 hover:decoration-ink-700"
             >
               Birth Statistics
             </Link>{" "}
-            hub.
+            hub; the 12-month ranking and the September-per-day vs
+            August-by-total split lives on{" "}
+            <Link
+              href="/birth-month"
+              className="underline decoration-ink-300 hover:decoration-ink-700"
+            >
+              Birth Month
+            </Link>
+            .
           </p>
           <p className="mt-3 prose-body">
             For the historical arc and the cited reasons U.S.
