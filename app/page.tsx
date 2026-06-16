@@ -604,7 +604,18 @@ export default async function HomePage({
             page explains why a room of 23 people has a 50/50 chance of a
             shared birthday — and uses this site's own rarity data to show
             the real-world figure is a touch higher than the textbook
-            number. For sources and refresh cadence, see the{" "}
+            number.
+          </p>
+          <p className="mt-3 prose-body">
+            The{" "}
+            <Link
+              href="/birth-statistics"
+              className="underline decoration-ink-300 hover:decoration-ink-700"
+            >
+              Birth Statistics
+            </Link>{" "}
+            hub gives the per-day / per-year / per-region picture for the
+            U.S. and the world. For sources and refresh cadence, see the{" "}
             <Link
               href="/methodology"
               className="underline decoration-ink-300 hover:decoration-ink-700"
@@ -632,19 +643,21 @@ export default async function HomePage({
             >
               contact
             </Link>{" "}
-            pages cover the rest. The natality cluster —{" "}
+            pages cover the rest.
+          </p>
+          <p className="mt-3 prose-body">
+            The remaining natality spokes —{" "}
             <span className="font-medium text-ink-900">/birth-month</span>,{" "}
             <span className="font-medium text-ink-900">
               /day-of-week-born
             </span>
             ,{" "}
-            <span className="font-medium text-ink-900">/birthday-twins</span>,{" "}
+            <span className="font-medium text-ink-900">/birthday-twins</span>{" "}
+            and{" "}
             <span className="font-medium text-ink-900">
-              /birthday-paradox
-            </span>
-            , and{" "}
-            <span className="font-medium text-ink-900">/birth-statistics</span>{" "}
-            — joins this graph as each page is built and reviewed.
+              /birth-rate-trends
+            </span>{" "}
+            are in progress and will link from here as each one ships.
           </p>
         </div>
       </section>

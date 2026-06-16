@@ -68,6 +68,86 @@ export function webApplicationRarity(): JsonLd {
   };
 }
 
+export function datasetCdcNatality(): JsonLd {
+  return {
+    "@type": "Dataset",
+    "@id": `${SITE_URL}/birth-statistics#dataset-cdc`,
+    name: "U.S. births, 2024 final and 2025 provisional",
+    description:
+      "Number of U.S. births by year, published by the National Center for Health Statistics (NCHS) of the U.S. Centers for Disease Control and Prevention (CDC). 2024 final from NCHS Data Brief No. 535 (July 2025); 2025 provisional from Vital Statistics Rapid Release No. 43 (April 2026).",
+    license: "https://www.cdc.gov/nchs/data_access/restrictions.htm",
+    creator: {
+      "@type": "Organization",
+      name: "U.S. National Center for Health Statistics (CDC)",
+      url: "https://www.cdc.gov/nchs/",
+    },
+    temporalCoverage: "2024/2025",
+    spatialCoverage: { "@type": "Place", name: "United States" },
+    isAccessibleForFree: true,
+    keywords: [
+      "U.S. births",
+      "natality",
+      "CDC",
+      "NCHS",
+      "National Vital Statistics System",
+    ],
+  };
+}
+
+export function datasetUnWpp(): JsonLd {
+  return {
+    "@type": "Dataset",
+    "@id": `${SITE_URL}/birth-statistics#dataset-un-wpp`,
+    name: "Global births and crude birth rate (UN WPP, 2024 Revision)",
+    description:
+      "Global and regional births, crude birth rate, and total fertility rate from the United Nations World Population Prospects, 2024 Revision.",
+    license: "https://population.un.org/wpp/terms-of-use",
+    creator: {
+      "@type": "Organization",
+      name: "United Nations Department of Economic and Social Affairs, Population Division",
+      url: "https://population.un.org/wpp/",
+    },
+    temporalCoverage: "2024/2024",
+    spatialCoverage: { "@type": "Place", name: "Worldwide" },
+    isAccessibleForFree: true,
+    keywords: [
+      "global births",
+      "United Nations",
+      "World Population Prospects",
+      "crude birth rate",
+      "total fertility rate",
+    ],
+  };
+}
+
+export function articleBirthStats({
+  title,
+  description,
+  url,
+}: {
+  title: string;
+  description: string;
+  url: string;
+}): JsonLd {
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: title,
+    description,
+    mainEntityOfPage: url,
+    datePublished: PUBLISHED,
+    dateModified: LAST_UPDATED,
+    author:
+      AUTHOR.type === "Organization"
+        ? { "@type": "Organization", name: AUTHOR.name, url: AUTHOR.url }
+        : (AUTHOR as unknown as JsonLd),
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": SITE_ID },
+    citation:
+      "U.S. births: CDC/NCHS, National Vital Statistics System (NCHS Data Brief No. 535, July 2025; Vital Statistics Rapid Release No. 43, April 2026). Global births: UN World Population Prospects, 2024 Revision.",
+  };
+}
+
 export function webApplicationParadox(): JsonLd {
   return {
     "@type": "WebApplication",

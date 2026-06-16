@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "data:build": "tsx scripts/build-rarity-data.ts && tsx scripts/build-life-table.ts && tsx scripts/build-paradox-data.ts",
+    "data:build": "tsx scripts/build-rarity-data.ts && tsx scripts/build-life-table.ts && tsx scripts/build-paradox-data.ts && tsx scripts/check-birth-stats.ts",
     "dev": "next dev",
-    "build": "tsx scripts/build-rarity-data.ts && tsx scripts/build-life-table.ts && tsx scripts/build-paradox-data.ts && next build",
+    "build": "tsx scripts/build-rarity-data.ts && tsx scripts/build-life-table.ts && tsx scripts/build-paradox-data.ts && tsx scripts/check-birth-stats.ts && next build",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit"

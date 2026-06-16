@@ -33,6 +33,10 @@ const pages: { name: string; url: string }[] = [
     url: "http://127.0.0.1:3001/age-calculator?dob=1960-06-15",
   },
   {
+    name: "Birth Statistics",
+    url: "http://127.0.0.1:3001/birth-statistics",
+  },
+  {
     name: "Birthday Paradox",
     url: "http://127.0.0.1:3001/birthday-paradox",
   },

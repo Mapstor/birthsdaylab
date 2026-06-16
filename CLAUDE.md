@@ -37,6 +37,7 @@ These override convenience, speed, and any prompt phrasing. They exist because t
 - [ ] Data-heavy, and every number is explained in prose (no naked tables/charts; no orphan stats).
 - [ ] **No text blocks anywhere: hard limit 3–4 sentences per paragraph**, broken by subheadings, tables, lists, or SVGs. Applies to body, methodology, AND FAQ answers. The page must stay scannable, never a wall.
 - [ ] 2–3 inline SVGs that genuinely depict the page's data/subject (not decoration).
+- [ ] **Visual engagement (docs/08): real chart forms (not labeled progress bars), scroll-triggered entrance + count-up stats, a live/ticking element where the data is a rate or time, and interactive hover/tap states — all with reduced-motion fallback, zero CLS, accessible, performant, honest. The page must not feel like the bare minimum.**
 - [ ] For tools: bold input panel + explicit Calculate button; rich results (headline stat, SVG charts, tables, secondary stats) reveal ON calculate, not before.
 - [ ] Primary / secondary / tertiary keywords from the keyword map are addressed naturally (H1 = primary; H2/H3 phrased as real sub-queries).
 - [ ] Correct schema for the template, matching visible content; per-result or per-page OG image present.
@@ -57,6 +58,7 @@ These override convenience, speed, and any prompt phrasing. They exist because t
 - `docs/05-interlink-map.md` — internal-linking scheme + the profile mesh + anchor guidance.
 - `docs/06-onpage-serp-ai-playbook.md` — per-page SEO + AI-visibility implementation spec.
 - `docs/07-sitemap.md` — the full URL architecture + Next.js route mapping.
+- `docs/08-visual-interaction-standards.md` — the "above and beyond" visual/motion bar every page must hit.
 - `docs/birthdaylab_keyword_map.xlsx` — full keyword data (Pillar / Page / Tier / Volume / Competition).
 - `templates/template-1-tool.md` — Tool/Calculator pages.
 - `templates/template-2-data-hub.md` — Data/Hub article pages.

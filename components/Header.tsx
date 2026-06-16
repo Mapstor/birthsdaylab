@@ -18,6 +18,9 @@ export default function Header() {
           aria-label="Primary"
           className="text-sm text-ink-700 flex items-center gap-5"
         >
+          <Link href="/birth-statistics" className="hover:text-ink-950">
+            Birth Statistics
+          </Link>
           <Link href="/age-calculator" className="hover:text-ink-950">
             Age Calculator
           </Link>
