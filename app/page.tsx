@@ -647,17 +647,24 @@ export default async function HomePage({
           </p>
           <p className="mt-3 prose-body">
             The remaining natality spokes —{" "}
+            The full historical arc — births by year since 1909, the 1957
+            Baby Boom peak, the 2007 number peak, and the post-2007
+            decline — lives on the{" "}
+            <Link
+              href="/birth-rate-trends"
+              className="underline decoration-ink-300 hover:decoration-ink-700"
+            >
+              Birth-Rate Trends
+            </Link>{" "}
+            spoke. The remaining natality spokes —{" "}
             <span className="font-medium text-ink-900">/birth-month</span>,{" "}
             <span className="font-medium text-ink-900">
               /day-of-week-born
-            </span>
-            ,{" "}
-            <span className="font-medium text-ink-900">/birthday-twins</span>{" "}
-            and{" "}
-            <span className="font-medium text-ink-900">
-              /birth-rate-trends
             </span>{" "}
-            are in progress and will link from here as each one ships.
+            and{" "}
+            <span className="font-medium text-ink-900">/birthday-twins</span>{" "}
+            — are in progress and will link from here as each one
+            ships.
           </p>
         </div>
       </section>

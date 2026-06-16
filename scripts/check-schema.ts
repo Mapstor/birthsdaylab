@@ -37,6 +37,10 @@ const pages: { name: string; url: string }[] = [
     url: "http://127.0.0.1:3001/birth-statistics",
   },
   {
+    name: "Birth-Rate Trends",
+    url: "http://127.0.0.1:3001/birth-rate-trends",
+  },
+  {
     name: "Birthday Paradox",
     url: "http://127.0.0.1:3001/birthday-paradox",
   },

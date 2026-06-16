@@ -94,7 +94,7 @@ export default function USInContextChart() {
                 fill="#6b7383"
                 fontFamily="ui-sans-serif, system-ui"
               >
-                See /birth-rate-trends for the full multi-year series (in progress).
+                See /birth-rate-trends for the full multi-year series.
               </text>
 
               {[0, 1_000_000, 2_000_000, 3_000_000, 4_000_000, 5_000_000].map(

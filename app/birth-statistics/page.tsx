@@ -217,11 +217,14 @@ export default function BirthStatisticsPage() {
             <p>
               The annual <em>trend</em> is its own subject. The full
               multi-year U.S. series, the year-over-year rate of change,
-              and the global trajectory by region live on{" "}
-              <span className="font-medium text-ink-900">
-                /birth-rate-trends
-              </span>{" "}
-              (in progress).
+              and the deeper "why" live on{" "}
+              <Link
+                href="/birth-rate-trends"
+                className="underline decoration-ink-300 hover:decoration-ink-700"
+              >
+                Birth-Rate Trends
+              </Link>
+              .
             </p>
           </section>
 
@@ -394,12 +397,15 @@ export default function BirthStatisticsPage() {
           </p>
           <p className="mt-3 prose-body">
             The hub stays summary by design. The multi-year U.S. series,
-            year-over-year rate of change, state-level breakdowns, and
-            the downloadable CSV live on{" "}
-            <span className="font-medium text-ink-900">
-              /birth-rate-trends
-            </span>{" "}
-            (in progress) — the natality cluster's deep-dive spoke.
+            year-over-year rate of change, and the downloadable CSV live
+            on{" "}
+            <Link
+              href="/birth-rate-trends"
+              className="underline decoration-ink-300 hover:decoration-ink-700"
+            >
+              Birth-Rate Trends
+            </Link>{" "}
+            — the natality cluster's deep-dive spoke.
           </p>
 
           <div className="mt-6 rounded-xl bg-ink-50 border border-ink-100 p-4 sm:p-5">
@@ -500,13 +506,21 @@ export default function BirthStatisticsPage() {
             .
           </p>
           <p className="mt-3 prose-body">
-            The natality cluster's spokes —{" "}
-            <span className="font-medium text-ink-900">/birth-rate-trends</span>,{" "}
+            The deep-dive spoke is{" "}
+            <Link
+              href="/birth-rate-trends"
+              className="underline decoration-ink-300 hover:decoration-ink-700"
+            >
+              Birth-Rate Trends
+            </Link>{" "}
+            — the full 1909–2025 series and the "why". The remaining
+            cluster spokes —{" "}
             <span className="font-medium text-ink-900">/birth-month</span>,{" "}
             <span className="font-medium text-ink-900">/day-of-week-born</span>{" "}
             and{" "}
             <span className="font-medium text-ink-900">/birthday-twins</span>{" "}
-            — are in progress and will link from this hub as each one ships.
+            — are in progress and will link from this hub as each one
+            ships.
           </p>
         </div>
       </section>

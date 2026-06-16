@@ -1,0 +1,751 @@
+{
+  "source": {
+    "name": "U.S. births, general fertility rate, and crude birth rate by year",
+    "creator": "U.S. National Center for Health Statistics (CDC)",
+    "license": "public-domain",
+    "licenseUrl": "https://www.cdc.gov/nchs/data_access/restrictions.htm",
+    "sourceUrl": "https://www.cdc.gov/nchs/data-visualization/natality-trends/index.htm",
+    "csvUrl": "/data/us-births-by-year.csv",
+    "attribution": "U.S. births and rates: CDC/NCHS, National Vital Statistics System.",
+    "coverage": "Annual U.S. births 1909–2025; general fertility rate and crude birth rate where primary-verified. 2025 is provisional (CDC VSRR No. 43, April 2026). GFR / crude birth rate cells are blank where not primary-verified.",
+    "notes": [
+      "1909–1958 births are adjusted for under-registration; 1959+ are registered live births (NCHS Natality Trends).",
+      "Total fertility rate (TFR) is not included in this dataset — it's a separate NCHS series. TFR milestones on the page are sourced prose, not CSV-derived."
+    ]
+  },
+  "generated": "2026-06-16",
+  "yearRange": {
+    "min": 1909,
+    "max": 2025
+  },
+  "provisionalYear": 2025,
+  "rows": [
+    {
+      "year": 1909,
+      "births": 2718000,
+      "gfr": 126.8,
+      "cbr": 30
+    },
+    {
+      "year": 1910,
+      "births": 2777000,
+      "gfr": 126.8,
+      "cbr": 30.1
+    },
+    {
+      "year": 1911,
+      "births": 2809000,
+      "gfr": 126.3,
+      "cbr": 29.9
+    },
+    {
+      "year": 1912,
+      "births": 2840000,
+      "gfr": 125.8,
+      "cbr": 29.8
+    },
+    {
+      "year": 1913,
+      "births": 2869000,
+      "gfr": 124.7,
+      "cbr": 29.5
+    },
+    {
+      "year": 1914,
+      "births": 2986000,
+      "gfr": 126.6,
+      "cbr": 29.9
+    },
+    {
+      "year": 1915,
+      "births": 2965000,
+      "gfr": 125,
+      "cbr": 29.5
+    },
+    {
+      "year": 1916,
+      "births": 2964000,
+      "gfr": 123.4,
+      "cbr": 29.1
+    },
+    {
+      "year": 1917,
+      "births": 2944000,
+      "gfr": 121,
+      "cbr": 28.5
+    },
+    {
+      "year": 1918,
+      "births": 2948000,
+      "gfr": 119.8,
+      "cbr": 28.2
+    },
+    {
+      "year": 1919,
+      "births": 2740000,
+      "gfr": 111.2,
+      "cbr": 26.1
+    },
+    {
+      "year": 1920,
+      "births": 2950000,
+      "gfr": 117.9,
+      "cbr": 27.7
+    },
+    {
+      "year": 1921,
+      "births": 3055000,
+      "gfr": 119.8,
+      "cbr": 28.1
+    },
+    {
+      "year": 1922,
+      "births": 2882000,
+      "gfr": 111.2,
+      "cbr": 26.2
+    },
+    {
+      "year": 1923,
+      "births": 2910000,
+      "gfr": 110.5,
+      "cbr": 26
+    },
+    {
+      "year": 1924,
+      "births": 2979000,
+      "gfr": 110.9,
+      "cbr": 26.1
+    },
+    {
+      "year": 1925,
+      "births": 2909000,
+      "gfr": 106.6,
+      "cbr": 25.1
+    },
+    {
+      "year": 1926,
+      "births": 2839000,
+      "gfr": 102.6,
+      "cbr": 24.2
+    },
+    {
+      "year": 1927,
+      "births": 2802000,
+      "gfr": 99.8,
+      "cbr": 23.5
+    },
+    {
+      "year": 1928,
+      "births": 2674000,
+      "gfr": 93.8,
+      "cbr": 22.2
+    },
+    {
+      "year": 1929,
+      "births": 2582000,
+      "gfr": 89.3,
+      "cbr": 21.2
+    },
+    {
+      "year": 1930,
+      "births": 2618000,
+      "gfr": 89.2,
+      "cbr": 21.3
+    },
+    {
+      "year": 1931,
+      "births": 2506000,
+      "gfr": 84.6,
+      "cbr": 20.2
+    },
+    {
+      "year": 1932,
+      "births": 2440000,
+      "gfr": 81.7,
+      "cbr": 19.5
+    },
+    {
+      "year": 1933,
+      "births": 2307000,
+      "gfr": 76.3,
+      "cbr": 18.4
+    },
+    {
+      "year": 1934,
+      "births": 2396000,
+      "gfr": 78.5,
+      "cbr": 19
+    },
+    {
+      "year": 1935,
+      "births": 2377000,
+      "gfr": 77.2,
+      "cbr": 18.7
+    },
+    {
+      "year": 1936,
+      "births": 2355000,
+      "gfr": 75.8,
+      "cbr": 18.4
+    },
+    {
+      "year": 1937,
+      "births": 2413000,
+      "gfr": 77.1,
+      "cbr": 18.7
+    },
+    {
+      "year": 1938,
+      "births": 2496000,
+      "gfr": 79.1,
+      "cbr": 19.2
+    },
+    {
+      "year": 1939,
+      "births": 2466000,
+      "gfr": 77.6,
+      "cbr": 18.8
+    },
+    {
+      "year": 1940,
+      "births": 2559000,
+      "gfr": 79.9,
+      "cbr": 19.4
+    },
+    {
+      "year": 1941,
+      "births": 2703000,
+      "gfr": 83.4,
+      "cbr": 20.3
+    },
+    {
+      "year": 1942,
+      "births": 2989000,
+      "gfr": 91.5,
+      "cbr": 22.2
+    },
+    {
+      "year": 1943,
+      "births": 3104000,
+      "gfr": 94.3,
+      "cbr": 22.7
+    },
+    {
+      "year": 1944,
+      "births": 2939000,
+      "gfr": 88.8,
+      "cbr": 21.2
+    },
+    {
+      "year": 1945,
+      "births": 2858000,
+      "gfr": 85.9,
+      "cbr": 20.4
+    },
+    {
+      "year": 1946,
+      "births": 3411000,
+      "gfr": 101.9,
+      "cbr": 24.1
+    },
+    {
+      "year": 1947,
+      "births": 3817000,
+      "gfr": 113.3,
+      "cbr": 26.6
+    },
+    {
+      "year": 1948,
+      "births": 3637000,
+      "gfr": 107.3,
+      "cbr": 24.9
+    },
+    {
+      "year": 1949,
+      "births": 3649000,
+      "gfr": 107.1,
+      "cbr": 24.5
+    },
+    {
+      "year": 1950,
+      "births": 3632000,
+      "gfr": 106.2,
+      "cbr": 24.1
+    },
+    {
+      "year": 1951,
+      "births": 3820000,
+      "gfr": 111.5,
+      "cbr": 24.9
+    },
+    {
+      "year": 1952,
+      "births": 3909000,
+      "gfr": 113.9,
+      "cbr": 25.1
+    },
+    {
+      "year": 1953,
+      "births": 3959000,
+      "gfr": 115.2,
+      "cbr": 25.1
+    },
+    {
+      "year": 1954,
+      "births": 4071000,
+      "gfr": 118.1,
+      "cbr": 25.3
+    },
+    {
+      "year": 1955,
+      "births": 4097000,
+      "gfr": 118.3,
+      "cbr": 25
+    },
+    {
+      "year": 1956,
+      "births": 4210000,
+      "gfr": 121.2,
+      "cbr": 25.2
+    },
+    {
+      "year": 1957,
+      "births": 4300000,
+      "gfr": 122.9,
+      "cbr": 25.3
+    },
+    {
+      "year": 1958,
+      "births": 4246000,
+      "gfr": 120.2,
+      "cbr": 24.6
+    },
+    {
+      "year": 1959,
+      "births": 4244796,
+      "gfr": 118.8,
+      "cbr": 24
+    },
+    {
+      "year": 1960,
+      "births": 4257850,
+      "gfr": 118,
+      "cbr": 23.7
+    },
+    {
+      "year": 1961,
+      "births": 4268326,
+      "gfr": 117.1,
+      "cbr": 23.3
+    },
+    {
+      "year": 1962,
+      "births": 4167362,
+      "gfr": 112,
+      "cbr": 22.4
+    },
+    {
+      "year": 1963,
+      "births": 4098020,
+      "gfr": 108.3,
+      "cbr": 21.7
+    },
+    {
+      "year": 1964,
+      "births": 4027490,
+      "gfr": 104.7,
+      "cbr": 21.1
+    },
+    {
+      "year": 1965,
+      "births": 3760358,
+      "gfr": 96.3,
+      "cbr": 19.4
+    },
+    {
+      "year": 1966,
+      "births": 3606274,
+      "gfr": 90.8,
+      "cbr": 18.4
+    },
+    {
+      "year": 1967,
+      "births": 3520959,
+      "gfr": 87.2,
+      "cbr": 17.8
+    },
+    {
+      "year": 1968,
+      "births": 3501564,
+      "gfr": 85.2,
+      "cbr": 17.6
+    },
+    {
+      "year": 1969,
+      "births": 3600206,
+      "gfr": 86.1,
+      "cbr": 17.9
+    },
+    {
+      "year": 1970,
+      "births": 3731386,
+      "gfr": 87.9,
+      "cbr": 18.4
+    },
+    {
+      "year": 1971,
+      "births": 3555970,
+      "gfr": 81.6,
+      "cbr": 17.2
+    },
+    {
+      "year": 1972,
+      "births": 3258411,
+      "gfr": 73.1,
+      "cbr": 15.6
+    },
+    {
+      "year": 1973,
+      "births": 3136965,
+      "gfr": 68.8,
+      "cbr": 14.8
+    },
+    {
+      "year": 1974,
+      "births": 3159958,
+      "gfr": 67.8,
+      "cbr": 14.8
+    },
+    {
+      "year": 1975,
+      "births": 3144198,
+      "gfr": 66,
+      "cbr": 14.6
+    },
+    {
+      "year": 1976,
+      "births": 3167788,
+      "gfr": 65,
+      "cbr": 14.6
+    },
+    {
+      "year": 1977,
+      "births": 3326632,
+      "gfr": 66.8,
+      "cbr": 15.1
+    },
+    {
+      "year": 1978,
+      "births": 3333279,
+      "gfr": 65.5,
+      "cbr": 15
+    },
+    {
+      "year": 1979,
+      "births": 3494398,
+      "gfr": 67.2,
+      "cbr": 15.6
+    },
+    {
+      "year": 1980,
+      "births": 3612258,
+      "gfr": 68.4,
+      "cbr": 15.9
+    },
+    {
+      "year": 1981,
+      "births": 3629238,
+      "gfr": 67.3,
+      "cbr": 15.8
+    },
+    {
+      "year": 1982,
+      "births": 3680537,
+      "gfr": 67.3,
+      "cbr": 15.9
+    },
+    {
+      "year": 1983,
+      "births": 3638933,
+      "gfr": 65.7,
+      "cbr": 15.6
+    },
+    {
+      "year": 1984,
+      "births": 3669141,
+      "gfr": 65.5,
+      "cbr": 15.6
+    },
+    {
+      "year": 1985,
+      "births": 3760561,
+      "gfr": 66.3,
+      "cbr": 15.8
+    },
+    {
+      "year": 1986,
+      "births": 3756547,
+      "gfr": 65.4,
+      "cbr": 15.6
+    },
+    {
+      "year": 1987,
+      "births": 3809394,
+      "gfr": 65.8,
+      "cbr": 15.7
+    },
+    {
+      "year": 1988,
+      "births": 3909510,
+      "gfr": 67.3,
+      "cbr": 16
+    },
+    {
+      "year": 1989,
+      "births": 4040958,
+      "gfr": 69.2,
+      "cbr": 16.4
+    },
+    {
+      "year": 1990,
+      "births": 4158212,
+      "gfr": 70.9,
+      "cbr": 16.7
+    },
+    {
+      "year": 1991,
+      "births": 4110907,
+      "gfr": 69.3,
+      "cbr": 16.2
+    },
+    {
+      "year": 1992,
+      "births": 4065014,
+      "gfr": 68.4,
+      "cbr": 15.8
+    },
+    {
+      "year": 1993,
+      "births": 4000240,
+      "gfr": 67,
+      "cbr": 15.4
+    },
+    {
+      "year": 1994,
+      "births": 3952767,
+      "gfr": 65.9,
+      "cbr": 15
+    },
+    {
+      "year": 1995,
+      "births": 3899589,
+      "gfr": 64.6,
+      "cbr": 14.6
+    },
+    {
+      "year": 1996,
+      "births": 3891494,
+      "gfr": 64.1,
+      "cbr": 14.4
+    },
+    {
+      "year": 1997,
+      "births": 3880894,
+      "gfr": 63.6,
+      "cbr": 14.2
+    },
+    {
+      "year": 1998,
+      "births": 3941553,
+      "gfr": 64.3,
+      "cbr": 14.3
+    },
+    {
+      "year": 1999,
+      "births": 3959417,
+      "gfr": 64.4,
+      "cbr": 14.2
+    },
+    {
+      "year": 2000,
+      "births": 4058814,
+      "gfr": 65.9,
+      "cbr": 14.4
+    },
+    {
+      "year": 2001,
+      "births": 4025933,
+      "gfr": 65.1,
+      "cbr": 14.1
+    },
+    {
+      "year": 2002,
+      "births": 4021726,
+      "gfr": 65,
+      "cbr": 14
+    },
+    {
+      "year": 2003,
+      "births": 4089950,
+      "gfr": 66.1,
+      "cbr": 14.1
+    },
+    {
+      "year": 2004,
+      "births": 4112052,
+      "gfr": 66.4,
+      "cbr": 14
+    },
+    {
+      "year": 2005,
+      "births": 4138349,
+      "gfr": 66.7,
+      "cbr": 14
+    },
+    {
+      "year": 2006,
+      "births": 4265555,
+      "gfr": 68.6,
+      "cbr": 14.3
+    },
+    {
+      "year": 2007,
+      "births": 4316233,
+      "gfr": 69.3,
+      "cbr": 14.3
+    },
+    {
+      "year": 2008,
+      "births": 4247694,
+      "gfr": 68.1,
+      "cbr": 14
+    },
+    {
+      "year": 2009,
+      "births": 4130665,
+      "gfr": 66.2,
+      "cbr": 13.5
+    },
+    {
+      "year": 2010,
+      "births": 3999386,
+      "gfr": 64.1,
+      "cbr": 13
+    },
+    {
+      "year": 2011,
+      "births": 3953590,
+      "gfr": 63.2,
+      "cbr": 12.7
+    },
+    {
+      "year": 2012,
+      "births": 3952841,
+      "gfr": 63,
+      "cbr": 12.6
+    },
+    {
+      "year": 2013,
+      "births": 3932181,
+      "gfr": 62.5,
+      "cbr": 12.4
+    },
+    {
+      "year": 2014,
+      "births": 3988076,
+      "gfr": 62.9,
+      "cbr": 12.5
+    },
+    {
+      "year": 2015,
+      "births": 3978497,
+      "gfr": 62.5,
+      "cbr": 12.4
+    },
+    {
+      "year": 2016,
+      "births": 3945875,
+      "gfr": 62,
+      "cbr": 12.2
+    },
+    {
+      "year": 2017,
+      "births": 3855500,
+      "gfr": 60.3,
+      "cbr": 11.8
+    },
+    {
+      "year": 2018,
+      "births": 3791712,
+      "gfr": 59.1,
+      "cbr": 11.6
+    },
+    {
+      "year": 2019,
+      "births": 3747540,
+      "gfr": 58.3,
+      "cbr": 11.4
+    },
+    {
+      "year": 2020,
+      "births": 3613647,
+      "gfr": 55.7,
+      "cbr": 10.9
+    },
+    {
+      "year": 2021,
+      "births": 3664292,
+      "gfr": 56.3,
+      "cbr": 11
+    },
+    {
+      "year": 2022,
+      "births": 3667758,
+      "gfr": 56,
+      "cbr": null
+    },
+    {
+      "year": 2023,
+      "births": 3596017,
+      "gfr": null,
+      "cbr": null
+    },
+    {
+      "year": 2024,
+      "births": 3628934,
+      "gfr": 53.8,
+      "cbr": null
+    },
+    {
+      "year": 2025,
+      "births": 3606400,
+      "gfr": 53.1,
+      "cbr": null
+    }
+  ],
+  "derived": {
+    "maxBirths": {
+      "year": 2007,
+      "births": 4316233
+    },
+    "minBirths": {
+      "year": 1933,
+      "births": 2307000
+    },
+    "maxGfr": {
+      "year": 1909,
+      "gfr": 126.8
+    },
+    "minGfr": {
+      "year": 2025,
+      "gfr": 53.1
+    },
+    "peak2024PctBelow": 15.923584292136223,
+    "currentBirthsYear": 2024,
+    "currentBirths": 3628934,
+    "currentGfr": 53.8,
+    "provisionalBirths": 3606400,
+    "peakBirthsYear": 2007,
+    "peakBirths": 4316233
+  }
+}

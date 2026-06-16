@@ -68,6 +68,67 @@ export function webApplicationRarity(): JsonLd {
   };
 }
 
+export function datasetCdcTrends(): JsonLd {
+  return {
+    "@type": "Dataset",
+    "@id": `${SITE_URL}/birth-rate-trends#dataset-cdc-trends`,
+    name: "U.S. annual births, general fertility rate, and crude birth rate, 1909–2025",
+    description:
+      "Annual U.S. births 1909–2025 from the CDC/NCHS Natality Trends data-visualization series, supplemented with general fertility rate and crude birth rate where primary-verified. 2025 figure is provisional (CDC Vital Statistics Rapid Release No. 43, April 2026). 1909–1958 are adjusted for under-registration; 1959+ are registered live births.",
+    license: "https://www.cdc.gov/nchs/data_access/restrictions.htm",
+    creator: {
+      "@type": "Organization",
+      name: "U.S. National Center for Health Statistics (CDC)",
+      url: "https://www.cdc.gov/nchs/",
+    },
+    temporalCoverage: "1909/2025",
+    spatialCoverage: { "@type": "Place", name: "United States" },
+    isAccessibleForFree: true,
+    keywords: [
+      "U.S. births",
+      "natality",
+      "general fertility rate",
+      "crude birth rate",
+      "CDC",
+      "NCHS",
+    ],
+    distribution: {
+      "@type": "DataDownload",
+      contentUrl: `${SITE_URL}/data/us-births-by-year.csv`,
+      encodingFormat: "text/csv",
+      name: "us-births-by-year.csv",
+    },
+  };
+}
+
+export function articleTrends({
+  title,
+  description,
+  url,
+}: {
+  title: string;
+  description: string;
+  url: string;
+}): JsonLd {
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: title,
+    description,
+    mainEntityOfPage: url,
+    datePublished: PUBLISHED,
+    dateModified: LAST_UPDATED,
+    author:
+      AUTHOR.type === "Organization"
+        ? { "@type": "Organization", name: AUTHOR.name, url: AUTHOR.url }
+        : (AUTHOR as unknown as JsonLd),
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": SITE_ID },
+    citation:
+      "U.S. births and rates: CDC/NCHS, National Vital Statistics System (Natality Trends data-visualization series and Vital Statistics Rapid Release No. 43, April 2026).",
+  };
+}
+
 export function datasetCdcNatality(): JsonLd {
   return {
     "@type": "Dataset",
