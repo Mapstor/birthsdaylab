@@ -32,6 +32,12 @@
 **Crude birth rate (per 1,000 population):**
 - 23.7 (1960) → 14.6 (2000) → ~11.8 (2010) → 10.7 (2023) → ~10.4 (2024) — each recent year a record low.
 
+**Composition shift / decline drivers (verified, primary):**
+- **Mean age at first birth: 21.4 (1970) → 24.9 (2000) → 27.5 (2023)** — up ~6 years; the long delayed-childbearing trend. Sources: NVSR 74-9 "Trends in Mean Age of Mothers, 2016–2023" (June 2025) for 27.5; NVSR 51-1 "Mean Age of Mother 1970–2000" / NCHS Data Brief 21 for 21.4 and 24.9.
+- **Teen birth rate (15–19): 61.8 per 1,000 at the 1991 peak → 13.1 in 2023 (a record low), about a 79% decline** (continuing to ~12.7 in 2024 and a provisional 11.7 in 2025). Source: NCHS NVSS / CRS R45184 (citing NCHS); db535.
+- Women 30–34 are now the largest birth-age group (~28.9% of births).
+- **Crude-rate trajectory — use the vendored CSV's own values for prose/chart consistency:** 23.7 (1960) → 14.4 (2000) → 13.0 (2010) → 10.9 (2020). (Do NOT use recalled 14.6/11.8 — match the CSV.)
+
 ## 4. The narrative (prose-able — every figure explained, 3–4 sentence paragraphs)
 - **Capsule (draft):** "U.S. births have fallen about 16% from their 2007 all-time peak of 4,316,233 to roughly 3.6 million today, and the total fertility rate — 1.6 births per woman — is the lowest in the nation's history. The decline isn't new: fertility dropped below the replacement level of 2.1 in 1972 and has stayed there for over 50 years. What changed after 2007 is that the *number* of births started falling too."
 - **The arc:** Baby Boom (1957 peak, 4M+/yr through the early 60s) → the 1970s collapse (trough ~3.1M in 1973/75; TFR below replacement from 1972) → the echo boom (~4.2M by 1990) → the 2007 peak → the post-2007 decline. Each turning point a sentence or two, every number sourced.

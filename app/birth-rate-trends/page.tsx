@@ -219,37 +219,80 @@ export default function BirthRateTrendsPage() {
             <p className="mt-3">
               Researchers consistently name several factors together,
               not a single cause. CDC/NCHS data briefs and academic
-              demographers point to <strong>later childbearing</strong>:
-              the mean age at first birth has risen about six years over
-              five decades, and the largest single age group of new
-              mothers is now women aged 30–34.
+              demographers point first to <strong>later childbearing</strong>:
+              women are starting families further into their lives than
+              their mothers or grandmothers did.
             </p>
             <p>
-              <strong>Record-low teen birth rates</strong> are a second
-              major contributor — falling teen fertility removes births
-              from the youngest cohort, where fertility historically
-              ran highest. More women are also remaining{" "}
-              <strong>childless</strong> at older ages than in earlier
-              cohorts, which lowers the period rate further.
+              The numbers are sharp. The mean age at first birth in the
+              United States was <strong>21.4 years in 1970</strong>; it
+              rose to <strong>24.9 by 2000</strong>, and most recently
+              to <strong>27.5 in 2023</strong> — a shift of about{" "}
+              <strong>6.1 years</strong> over roughly five decades. The
+              endpoint is from NVSR 74-9 ("Trends in Mean Age of
+              Mothers, 2016–2023," June 2025); the 1970 and 2000 values
+              are from the earlier NCHS Mean Age of Mother series.
             </p>
             <p>
-              <strong>Economic factors</strong> appear repeatedly in the
-              literature too — housing costs, student debt, and
+              The composition of new mothers has shifted with that age.
+              Women aged <strong>30–34</strong> are now the single
+              largest age group of mothers in the U.S., accounting for
+              about <strong>28.9%</strong> of births — a position that
+              age cohort did not hold a generation ago. Later first
+              births mechanically lower a period fertility rate, because
+              a smaller share of any given year's reproductive-age women
+              are actively having children.
+            </p>
+            <p>
+              <strong>Record-low teen birth rates</strong> are the
+              second major contributor. The rate for women aged 15–19
+              has fallen from a modern peak of <strong>61.8 per 1,000</strong>{" "}
+              in 1991 to <strong>13.1 in 2023</strong> — about a{" "}
+              <strong>79% decline</strong> over a single generation.
+              The fall continued in the latest CDC releases:{" "}
+              <strong>12.7</strong> per 1,000 in 2024 (final) and a
+              provisional <strong>11.7</strong> in 2025 (down another
+              7%, per CDC NVSS).
+            </p>
+            <p>
+              That decline removes births from the youngest cohort,
+              where fertility historically ran highest. More women are
+              also remaining <strong>childless</strong> at older ages
+              than in earlier cohorts — a third compositional shift
+              that pushes the period rate further down.
+            </p>
+            <p>
+              <strong>Economic factors</strong> appear repeatedly in
+              the literature too. Housing costs, student debt, and
               childcare costs are all named by CDC briefs and
               demographic-research summaries as plausible drivers of
-              delayed or foregone childbearing. None of these is offered
-              as a settled single-cause explanation; the consistent
-              framing is that several mutually reinforcing factors are
-              acting at once.
+              delayed or foregone childbearing. None of these is
+              offered as a settled single-cause explanation; the
+              consistent framing is that several mutually reinforcing
+              factors are acting at once.
             </p>
             <p>
-              The earlier <strong>1970s decline</strong> — the one that
-              first carried the U.S. below replacement — is most often
-              attributed to expanded contraception access and women
-              entering the workforce in greater numbers. That framing is
-              widely cited in demographic histories, and it's the right
-              one to read as "the factors researchers point to," not as
-              a single-cause claim.
+              The earlier <strong>1970s decline</strong> — the one
+              that first carried the U.S. below replacement — is most
+              often attributed to expanded contraception access and
+              women entering the workforce in larger numbers. The 2002
+              NCHS release accompanying the Mean Age of Mother report
+              framed it as "educational opportunities and career
+              choices for women," noting that women's college
+              completion roughly doubled between 1970 and 2000 and
+              that female labor-force participation rose by about{" "}
+              <strong>40%</strong> over the same span.
+            </p>
+            <p>
+              That framing is widely cited in demographic histories,
+              and it's the right one to read as "the factors
+              researchers point to," not as a single-cause claim. The
+              throughline across both eras — the 1970s drop and the
+              post-2007 decline — is the same: U.S. women, on average,
+              are choosing to have children later, fewer of them, or
+              not at all, and a combination of educational, economic,
+              and cultural shifts is what the evidence keeps pointing
+              to.
             </p>
           </section>
 
@@ -258,20 +301,45 @@ export default function BirthRateTrendsPage() {
               Where does today sit in U.S. history?
             </h2>
             <p className="mt-3">
-              At <strong>1.62</strong> in 2023 — and roughly{" "}
-              <strong>1.60</strong> in 2024 by early estimates — the U.S.
-              total fertility rate is at its lowest recorded level. The
-              crude birth rate has set a new record low almost every
-              recent year: 14.6 per 1,000 in 2000, around 11.8 in 2010,
-              and 10.7 in 2023.
+              At <strong>1.62</strong> births per woman in 2023 — and
+              roughly <strong>1.60</strong> in 2024 by early estimates —
+              the U.S. total fertility rate is at its lowest recorded
+              level. That figure sits well below the{" "}
+              <strong>3.77</strong> Baby Boom peak in 1957 and below
+              the brief <strong>2.12</strong> brush at replacement in
+              2007, the only year since 1972 that the rate touched 2.1
+              at all.
+            </p>
+            <p>
+              The crude birth rate — births per 1,000 total population —
+              traces the same arc on a different scale. From{" "}
+              <strong>23.7</strong> per 1,000 in 1960 it fell to{" "}
+              <strong>14.4</strong> by 2000, <strong>13.0</strong> by
+              2010, and <strong>10.9</strong> by 2020 — each successive
+              decade lower than the last. (Figures from this page's
+              vendored CSV, which carries the primary-verified CDC/NCHS
+              series.)
+            </p>
+            <p>
+              The 2024 final births count — <strong>{TRENDS.derived.currentBirths.toLocaleString()}</strong>{" "}
+              — is still the second-highest annual U.S. births total of
+              the post-2007 decline, but it sits roughly{" "}
+              <strong>{Math.round(TRENDS.derived.peak2024PctBelow)}%</strong>{" "}
+              below the 2007 all-time peak. Provisional 2025 (
+              <strong>{TRENDS.derived.provisionalBirths.toLocaleString()}</strong>
+              ) drifted back down. Whether the 2024 uptick was a
+              one-year fluctuation or the start of a turn won't be
+              clear until the next full NVSR release.
             </p>
             <p>
               This is a developed-world pattern, broadly. Most
-              high-income countries are below replacement, several
-              dramatically so. The international comparison is out of
-              scope for this U.S. page — the Birth Statistics hub
-              touches the global picture briefly — but the U.S. is not
-              alone in its trajectory.
+              high-income countries are below replacement; South
+              Korea, the most dramatic case, has the lowest national
+              total fertility rate on record — around{" "}
+              <strong>0.7</strong> births per woman per the UN World
+              Population Prospects 2024 Revision. The U.S. is not
+              alone in its trajectory, and is not at the extreme of
+              the global distribution.
             </p>
             <p className="text-sm text-ink-500">
               For the current-snapshot framing (how many U.S. babies
