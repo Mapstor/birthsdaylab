@@ -1,7 +1,10 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import LifeExpectancyCurveSVG from "./LifeExpectancyCurveSVG";
 import AgeUnitsBarsSVG from "./AgeUnitsBarsSVG";
+import SecondsAliveTicker from "./SecondsAliveTicker";
+import CountUp from "@/components/anim/CountUp";
 import {
   type DateParts,
   daysAlive,
@@ -10,6 +13,7 @@ import {
   generationFor,
   isLeapYear,
   nextBirthday,
+  toUTCms,
   weekdayName,
 } from "@/lib/age";
 import { lookupLifeRow } from "@/lib/lifeExpectancy";
@@ -29,6 +33,20 @@ export default function AgeResultBlock({ dob, asOf, emphasis, shareUrl }: Props)
   const totalWeeks = Math.floor(totalDays / 7);
   const totalHours = totalDays * 24;
   const totalMinutes = totalHours * 60;
+
+  // SSR-computed seconds since DOB midnight (UTC). Floored so the
+  // hydration hand-off doesn't visibly tick.
+  const initialSecondsAlive = Math.floor(
+    (Date.now() - toUTCms(dob)) / 1000
+  );
+
+  // Count-up trigger: one frame after mount so SSR HTML carries the
+  // final values for crawlers and the CountUp eases up on hydration.
+  const [revealed, setRevealed] = useState(false);
+  useEffect(() => {
+    const r = requestAnimationFrame(() => setRevealed(true));
+    return () => cancelAnimationFrame(r);
+  }, []);
   const next = nextBirthday(dob, asOf);
   const weekday = weekdayName(dob);
   const isFeb29 = dob.month === 2 && dob.day === 29;
@@ -49,17 +67,34 @@ export default function AgeResultBlock({ dob, asOf, emphasis, shareUrl }: Props)
           You are
         </p>
         <p className="mt-1 text-3xl sm:text-4xl font-semibold leading-tight tracking-tight text-ink-950">
-          <span className="text-accent">{age.years}</span> years,{" "}
-          <span className="text-accent">{age.months}</span> months, and{" "}
-          <span className="text-accent">{age.days}</span> days old.
+          <span className="text-accent tabular-nums">
+            <CountUp to={age.years} trigger={revealed} />
+          </span>{" "}
+          years,{" "}
+          <span className="text-accent tabular-nums">
+            <CountUp to={age.months} trigger={revealed} />
+          </span>{" "}
+          months, and{" "}
+          <span className="text-accent tabular-nums">
+            <CountUp to={age.days} trigger={revealed} />
+          </span>{" "}
+          days old.
         </p>
         <p className="mt-3 text-base sm:text-lg text-ink-700 max-w-2xl">
           Born <strong>{formatHumanDate(dob)}</strong> ({weekday}), as of{" "}
           <strong>{formatHumanDate(asOf)}</strong>. That's{" "}
-          <strong>{totalDays.toLocaleString()}</strong> days,{" "}
-          <strong>{totalHours.toLocaleString()}</strong> hours,{" "}
-          <strong>{totalMinutes.toLocaleString()}</strong> minutes since
-          midnight on your birthday (UTC).
+          <strong className="tabular-nums">
+            <CountUp to={totalDays} trigger={revealed} />
+          </strong>{" "}
+          days,{" "}
+          <strong className="tabular-nums">
+            <CountUp to={totalHours} trigger={revealed} />
+          </strong>{" "}
+          hours,{" "}
+          <strong className="tabular-nums">
+            <CountUp to={totalMinutes} trigger={revealed} />
+          </strong>{" "}
+          minutes since midnight on your birthday (UTC).
         </p>
         {isFeb29 && (
           <p className="mt-3 text-sm rounded-md border border-accent-300/60 bg-accent-100/40 px-3 py-2 text-ink-800">
@@ -70,6 +105,9 @@ export default function AgeResultBlock({ dob, asOf, emphasis, shareUrl }: Props)
           </p>
         )}
       </div>
+
+      {/* Live signature element — seconds-alive ticker */}
+      <SecondsAliveTicker dob={dob} initialSeconds={initialSecondsAlive} />
 
       {/* Units bars */}
       <div className="card p-4 sm:p-6">
@@ -96,37 +134,39 @@ export default function AgeResultBlock({ dob, asOf, emphasis, shareUrl }: Props)
                   <span aria-hidden className="mr-1.5">▸</span>Years / months / days
                 </td>
                 <td className="text-right tabular-nums">
-                  {age.years} / {age.months} / {age.days}
+                  <CountUp to={age.years} trigger={revealed} /> /{" "}
+                  <CountUp to={age.months} trigger={revealed} /> /{" "}
+                  <CountUp to={age.days} trigger={revealed} />
                 </td>
               </tr>
               <tr>
                 <td>Total months alive</td>
                 <td className="text-right tabular-nums">
-                  {totalMonths.toLocaleString()}
+                  <CountUp to={totalMonths} trigger={revealed} />
                 </td>
               </tr>
               <tr>
                 <td>Total weeks alive</td>
                 <td className="text-right tabular-nums">
-                  {totalWeeks.toLocaleString()}
+                  <CountUp to={totalWeeks} trigger={revealed} />
                 </td>
               </tr>
               <tr>
                 <td>Total days alive</td>
                 <td className="text-right tabular-nums">
-                  {totalDays.toLocaleString()}
+                  <CountUp to={totalDays} trigger={revealed} />
                 </td>
               </tr>
               <tr>
                 <td>Total hours alive</td>
                 <td className="text-right tabular-nums">
-                  {totalHours.toLocaleString()}
+                  <CountUp to={totalHours} trigger={revealed} />
                 </td>
               </tr>
               <tr>
                 <td>Total minutes alive</td>
                 <td className="text-right tabular-nums">
-                  {totalMinutes.toLocaleString()}
+                  <CountUp to={totalMinutes} trigger={revealed} />
                 </td>
               </tr>
             </tbody>

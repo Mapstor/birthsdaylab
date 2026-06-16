@@ -1,11 +1,25 @@
+"use client";
+
+import { useEffect, useLayoutEffect, useState } from "react";
 import type { DateEntry } from "@/lib/rarity";
+import { prefersReducedMotion } from "@/lib/anim";
+
+// Safe useLayoutEffect for SSR (no-op on the server).
+const useIsoLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 type Props = { entry: DateEntry };
 
 /**
  * Semicircular gauge: where the date sits between "rarer" (left) and "more
- * common" (right). For Feb 29 the rank is null — we render the gauge pinned
- * to the rare end with the share framing instead.
+ * common" (right). On render the needle sweeps from the leftmost ("rarer")
+ * rest position to its final angle; the segmented arcs and labels fade in.
+ *
+ * Feb 29 pins the needle to the rarest extreme (pct=0) — that's the
+ * structural framing: leap day is the rarest birthday to have, not a
+ * mid-pack date.
+ *
+ * Reduced-motion: snap to the final angle on mount, no sweep.
  */
 export default function RankGaugeSVG({ entry }: Props) {
   const W = 520;
@@ -17,17 +31,18 @@ export default function RankGaugeSVG({ entry }: Props) {
   // Percentile drives the needle angle. Higher percentile → more common → right.
   let pct: number;
   if (entry.isLeap) {
-    pct = 0.5; // pin to rarest extreme
+    pct = 0; // pin to rarest extreme (leftmost)
   } else {
     pct = (entry.percentile ?? 0) / 100;
   }
 
-  const start = Math.PI; // 180°
-  const end = 0; //   0°
-  const angle = start + (end - start) * pct; // start→end as pct: 0→1
-
-  const px = CX + R * Math.cos(angle);
-  const py = CY - R * Math.sin(angle);
+  const start = Math.PI; // 180°  (leftmost / rarer)
+  const end = 0; //   0°  (rightmost / more common)
+  const angleRad = start + (end - start) * pct;
+  // SVG rotate is clockwise from +x; map mathematical angle θ → SVG rotate(-θ).
+  const finalRotateDeg = -(angleRad * 180) / Math.PI;
+  // Rest position: leftmost (rarer). pct = 0 → angleRad = π → rotate(-180°).
+  const restRotateDeg = -180;
 
   // Arc segments: rare (left, red), middle, common (right, teal)
   function arcPath(t0: number, t1: number, r: number) {
@@ -48,6 +63,29 @@ export default function RankGaugeSVG({ entry }: Props) {
   const sub = entry.isLeap
     ? "Feb 29 — once every 4 years"
     : `Rank ${entry.rank} of 365 (Feb 29 = 366th)`;
+
+  // Sweep on mount. SSR ships armed=true (final position) so crawlers
+  // and no-JS readers see the correct gauge. On the client, a
+  // synchronous-before-paint effect flips to rest, then a RAF arms
+  // the transition to the final angle — producing the visible sweep
+  // for JS users without breaking the SSR/no-JS picture.
+  const [armed, setArmed] = useState(true);
+  const [hydrated, setHydrated] = useState(false);
+  useIsoLayoutEffect(() => {
+    setHydrated(true);
+  }, []);
+  useEffect(() => {
+    if (!hydrated) return;
+    if (prefersReducedMotion()) return; // stay final
+    setArmed(false);
+    const r1 = requestAnimationFrame(() => {
+      const r2 = requestAnimationFrame(() => setArmed(true));
+      (r1 as unknown as { _r2?: number })._r2 = r2;
+    });
+    return () => cancelAnimationFrame(r1);
+  }, [hydrated]);
+
+  const rotateNow = armed ? finalRotateDeg : restRotateDeg;
 
   return (
     <figure>
@@ -72,7 +110,6 @@ export default function RankGaugeSVG({ entry }: Props) {
           fill="none"
           strokeLinecap="round"
         />
-        {/* Coloured segments (legible without colour: labels below mark left/right meaning) */}
         <path
           d={arcPath(0, 0.33, R)}
           stroke="#e94a2c"
@@ -141,40 +178,58 @@ export default function RankGaugeSVG({ entry }: Props) {
           more common →
         </text>
 
-        {/* Needle */}
-        <line
-          x1={CX}
-          y1={CY}
-          x2={px}
-          y2={py}
-          stroke="#0b0f1a"
-          strokeWidth={4}
-          strokeLinecap="round"
-        />
+        {/* Needle — drawn as a horizontal segment from (CX, CY) toward +x,
+            rotated to its target angle. Transition the rotation transform
+            so the sweep is GPU-cheap. */}
+        <g
+          style={{
+            transformBox: "fill-box",
+            transformOrigin: `${CX}px ${CY}px`,
+            transform: `rotate(${rotateNow}deg)`,
+            transition: "transform 1100ms cubic-bezier(0.22, 1, 0.36, 1)",
+          }}
+        >
+          <line
+            x1={CX}
+            y1={CY}
+            x2={CX + R}
+            y2={CY}
+            stroke="#0b0f1a"
+            strokeWidth={4}
+            strokeLinecap="round"
+          />
+        </g>
         <circle cx={CX} cy={CY} r={9} fill="#0b0f1a" />
 
-        {/* Headline */}
-        <text
-          x={CX}
-          y={CY - R / 2}
-          textAnchor="middle"
-          fontSize={28}
-          fontWeight={700}
-          fill="#0b0f1a"
-          fontFamily="ui-sans-serif, system-ui"
+        {/* Headline — fades in after the sweep starts. */}
+        <g
+          style={{
+            opacity: armed ? 1 : 0,
+            transition: "opacity 700ms ease 300ms",
+          }}
         >
-          {headline}
-        </text>
-        <text
-          x={CX}
-          y={CY - R / 2 + 24}
-          textAnchor="middle"
-          fontSize={14}
-          fill="#4a5366"
-          fontFamily="ui-sans-serif, system-ui"
-        >
-          {sub}
-        </text>
+          <text
+            x={CX}
+            y={CY - R / 2}
+            textAnchor="middle"
+            fontSize={28}
+            fontWeight={700}
+            fill="#0b0f1a"
+            fontFamily="ui-sans-serif, system-ui"
+          >
+            {headline}
+          </text>
+          <text
+            x={CX}
+            y={CY - R / 2 + 24}
+            textAnchor="middle"
+            fontSize={14}
+            fill="#4a5366"
+            fontFamily="ui-sans-serif, system-ui"
+          >
+            {sub}
+          </text>
+        </g>
       </svg>
     </figure>
   );

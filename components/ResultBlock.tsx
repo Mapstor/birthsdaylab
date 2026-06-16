@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import DistributionCurveSVG from "./DistributionCurveSVG";
 import RankGaugeSVG from "./RankGaugeSVG";
 import ComparisonMiniBar from "./ComparisonMiniBar";
+import CountUp from "@/components/anim/CountUp";
 import {
   RARITY,
   type DateEntry,
@@ -36,6 +37,15 @@ export default function ResultBlock({ entry, year, shareUrl }: Props) {
   const least = getLeastCommonDayBornOn();
   const long = formatLongDate(entry.month, entry.day);
   const mean = RARITY.totals.meanPerDay;
+
+  // Trigger count-ups one frame after mount so SSR HTML shows final
+  // values for crawlers, then hydration eases them up. Reduced-motion
+  // snaps to final inside the CountUp primitive.
+  const [revealed, setRevealed] = useState(false);
+  useEffect(() => {
+    const r = requestAnimationFrame(() => setRevealed(true));
+    return () => cancelAnimationFrame(r);
+  }, []);
 
   const dowName = useMemo(() => {
     if (year === null) return null;
@@ -180,10 +190,14 @@ export default function ResultBlock({ entry, year, shareUrl }: Props) {
                   )}
                 </td>
                 <td className="text-right tabular-nums">
-                  {entry.isLeap
-                    ? sharedPerYear.toLocaleString() +
-                      " (on leap years only)"
-                    : entry.avgPerYear.toLocaleString()}
+                  {entry.isLeap ? (
+                    <>
+                      <CountUp to={sharedPerYear} trigger={revealed} /> (on
+                      leap years only)
+                    </>
+                  ) : (
+                    <CountUp to={entry.avgPerYear} trigger={revealed} />
+                  )}
                 </td>
                 <td>
                   <ComparisonMiniBar
@@ -201,7 +215,7 @@ export default function ResultBlock({ entry, year, shareUrl }: Props) {
               <tr>
                 <td>September 9 (most common)</td>
                 <td className="text-right tabular-nums">
-                  {most.avgPerYear.toLocaleString()}
+                  <CountUp to={most.avgPerYear} trigger={revealed} />
                 </td>
                 <td>
                   <ComparisonMiniBar value={most.avgPerYear} max={tableMax} />
@@ -213,7 +227,7 @@ export default function ResultBlock({ entry, year, shareUrl }: Props) {
               <tr>
                 <td>Average day</td>
                 <td className="text-right tabular-nums">
-                  {Math.round(mean).toLocaleString()}
+                  <CountUp to={Math.round(mean)} trigger={revealed} />
                 </td>
                 <td>
                   <ComparisonMiniBar value={mean} max={tableMax} />
@@ -223,7 +237,7 @@ export default function ResultBlock({ entry, year, shareUrl }: Props) {
               <tr>
                 <td>December 25 (least common day born on)</td>
                 <td className="text-right tabular-nums">
-                  {least.avgPerYear.toLocaleString()}
+                  <CountUp to={least.avgPerYear} trigger={revealed} />
                 </td>
                 <td>
                   <ComparisonMiniBar value={least.avgPerYear} max={tableMax} />
@@ -249,7 +263,7 @@ export default function ResultBlock({ entry, year, shareUrl }: Props) {
             People who share your birthday
           </p>
           <p className="mt-1 text-2xl font-semibold tabular-nums text-ink-950">
-            ~{sharedPerYear.toLocaleString()} Americans / year
+            ~<CountUp to={sharedPerYear} trigger={revealed} /> Americans / year
           </p>
           <p className="mt-2 text-sm text-ink-700">
             Across the 21-year window analysed,{" "}

@@ -7,6 +7,7 @@ import {
   pAtLeastTwoShare,
   pSomeoneSharesYours,
 } from "@/lib/paradox";
+import SlideCountUp from "@/components/anim/SlideCountUp";
 import ParadoxResultBlock from "./ParadoxResultBlock";
 
 type Props = {
@@ -94,7 +95,9 @@ export default function ParadoxTool({ initialN }: Props) {
                 P(at least two share)
               </p>
               <p className="mt-1 text-3xl font-semibold tabular-nums text-ink-950">
-                {formatProb(p)}
+                {/* SlideCountUp: chases the live target so the slider
+                    drag reads as smooth follow, not a chain of resets. */}
+                <SlideCountUp to={p} format={(v) => formatProb(v)} />
               </p>
               <p className="mt-1 text-sm text-ink-700">
                 In a room of {n}, that's the chance some pair matches.
@@ -105,7 +108,7 @@ export default function ParadoxTool({ initialN }: Props) {
                 P(someone matches you)
               </p>
               <p className="mt-1 text-3xl font-semibold tabular-nums text-ink-950">
-                {formatProb(pYours)}
+                <SlideCountUp to={pYours} format={(v) => formatProb(v)} />
               </p>
               <p className="mt-1 text-sm text-ink-700">
                 A fundamentally different — and much smaller — number among

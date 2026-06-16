@@ -1,4 +1,8 @@
+"use client";
+
+import { useRef } from "react";
 import { LIFE } from "@/lib/lifeExpectancy";
+import { useScrollReveal } from "@/components/anim/useScrollReveal";
 
 type Props = {
   markedAge?: number;
@@ -15,6 +19,10 @@ type Props = {
  * (with the user's age marked + callouts). Per the life-expectancy framing
  * memory: this is population data, not a personal prediction — that caveat
  * lives in the surrounding prose.
+ *
+ * Animations: paths draw in via stroke-dashoffset on scroll-into-view;
+ * the marker group (line + dots + callouts) fades + slides in when set.
+ * Reduced-motion: final state immediately.
  */
 export default function LifeExpectancyCurveSVG({
   markedAge,
@@ -56,8 +64,19 @@ export default function LifeExpectancyCurveSVG({
     ariaDescription ??
     "Life expectancy by exact age in the United States, 2023. Two lines: average remaining years of life for men (solid) and women (dashed), falling from about 76 and 81 at birth to single digits past age 90.";
 
+  // Estimated path length for stroke-dasharray. Upper bound is fine —
+  // any extra dash sits offscreen.
+  const PATH_LEN = innerW + 300;
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  // When markedAge is set (result block), skip the scroll-in: the
+  // user triggered the result and expects the chart immediately.
+  const revealed = useScrollReveal(containerRef, {
+    skip: markedAge !== undefined,
+  });
+
   return (
-    <figure className={className}>
+    <figure ref={containerRef} className={className}>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
@@ -135,14 +154,27 @@ export default function LifeExpectancyCurveSVG({
           Exact age
         </text>
 
-        {/* Female (dashed, sea) */}
+        {/* Female (dashed pattern). The native "6 5" dash collides with
+            the path-reveal dashoffset, so we draw the dash pattern by
+            picking a long single dash whose length matches PATH_LEN at
+            full reveal and animate that. To keep the visible dashed
+            appearance we render the dash-pattern path twice: a guide
+            (the dashed pattern, animated in) on top of an invisible
+            full-length stroke. Simpler approach: use one solid stroke
+            for reveal, switch to dashed pattern via CSS once revealed. */}
         <path
           d={femalePath}
           fill="none"
           stroke="#0e6b78"
           strokeWidth={emphasis === "male" ? 1.5 : 2.5}
-          strokeDasharray="6 5"
           opacity={emphasis === "male" ? 0.55 : 1}
+          strokeDasharray={revealed ? "6 5" : `${PATH_LEN} ${PATH_LEN}`}
+          strokeDashoffset={revealed ? 0 : PATH_LEN}
+          style={{
+            transition:
+              "stroke-dashoffset 1300ms cubic-bezier(0.22, 1, 0.36, 1)",
+            transitionDelay: "150ms",
+          }}
         />
         {/* Male (solid, accent) */}
         <path
@@ -151,6 +183,12 @@ export default function LifeExpectancyCurveSVG({
           stroke="#e94a2c"
           strokeWidth={emphasis === "female" ? 1.5 : 2.5}
           opacity={emphasis === "female" ? 0.55 : 1}
+          strokeDasharray={PATH_LEN}
+          strokeDashoffset={revealed ? 0 : PATH_LEN}
+          style={{
+            transition:
+              "stroke-dashoffset 1300ms cubic-bezier(0.22, 1, 0.36, 1)",
+          }}
         />
 
         {/* Legend, top-right */}
@@ -173,9 +211,16 @@ export default function LifeExpectancyCurveSVG({
           </text>
         </g>
 
-        {/* Marked age + callouts */}
+        {/* Marked age + callouts — fade + slide in when set + revealed. */}
         {markedRow && (
-          <g>
+          <g
+            style={{
+              opacity: revealed ? 1 : 0,
+              transform: revealed ? "translateY(0)" : "translateY(-6px)",
+              transition:
+                "opacity 600ms ease 1000ms, transform 600ms cubic-bezier(0.22, 1, 0.36, 1) 1000ms",
+            }}
+          >
             <line
               x1={xOf(markedRow.age)}
               x2={xOf(markedRow.age)}

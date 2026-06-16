@@ -1,62 +1,29 @@
 "use client";
 
-import {
-  type ReactNode,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type ReactNode, useRef } from "react";
+import { useScrollReveal } from "./useScrollReveal";
 
 type Props = {
   children: (visible: boolean) => ReactNode;
-  /** Threshold: how much of the element must be in view to fire. */
   threshold?: number;
-  /** Margin (rootMargin) — negative values fire earlier. */
-  rootMargin?: string;
   className?: string;
 };
 
 /**
- * IntersectionObserver-driven scroll-into-view trigger. Fires once when
- * the element first becomes visible (per the threshold). Renders the
- * children with `visible: boolean` so they can use it as a trigger for
- * count-ups, CSS-animation classes, or anything else.
+ * Render-prop wrapper around useScrollReveal. SSR-renders the final
+ * state; on client mount, if the section is below the fold and motion
+ * is not reduced, flips the children to "not visible" briefly and
+ * animates back in when the user scrolls to it.
  *
- * On servers / pre-hydration `visible` is false; children should still
- * render their final-state SSR HTML (the entrance animation is a pure
- * enhancement on top of working HTML).
+ * See useScrollReveal.ts for the full pattern explanation.
  */
 export default function ScrollReveal({
   children,
   threshold = 0.2,
-  rootMargin = "0px",
   className,
 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    // If IntersectionObserver isn't available (older browsers, prerender),
-    // mark visible immediately so nothing's stuck offscreen.
-    if (typeof IntersectionObserver === "undefined") {
-      setVisible(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          io.disconnect();
-        }
-      },
-      { threshold, rootMargin }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [threshold, rootMargin]);
-
+  const visible = useScrollReveal(ref, { threshold });
   return (
     <div ref={ref} className={className}>
       {children(visible)}

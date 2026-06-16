@@ -1,4 +1,8 @@
+"use client";
+
+import { useRef } from "react";
 import { RARITY, type DateEntry } from "@/lib/rarity";
+import { useScrollReveal } from "@/components/anim/useScrollReveal";
 
 type Props = {
   /** Date to mark with a vertical needle + label (used in result reveal). */
@@ -15,9 +19,11 @@ type Props = {
  * the result as a separate annotation when relevant).
  * Y axis: avg births / year on that date.
  *
- * Used in two places:
- *   - In the editorial body, with no markedDate (annotated peaks/dips only).
- *   - In the result reveal, with the user's date marked.
+ * Animations:
+ *   - On scroll-into-view, the curve path (line + filled area) draws in via
+ *     stroke-dashoffset / opacity transitions. One-shot per mount.
+ *   - When `markedDate` becomes set, the marker group fades + slides in.
+ *   - Both honor prefers-reduced-motion (final state immediately).
  */
 export default function DistributionCurveSVG({
   markedDate,
@@ -87,8 +93,17 @@ export default function DistributionCurveSVG({
     ariaDescription ??
     "Curve of average U.S. births per day across the year, peaking in mid-September around 12,300 and dipping below 7,000 on December 25.";
 
+  // Scroll-reveal: estimate line length for stroke-dasharray. Using an
+  // upper bound (the path is roughly innerW + verticalVariance long).
+  const LINE_LEN = innerW + 200;
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  // If a markedDate is set, the chart is shown as a result reveal —
+  // skip the scroll-in animation (user already triggered the result).
+  const revealed = useScrollReveal(containerRef, { skip: !!markedDate });
+
   return (
-    <figure className={className}>
+    <figure ref={containerRef} className={className}>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
@@ -135,8 +150,18 @@ export default function DistributionCurveSVG({
           Avg births / year
         </text>
 
-        {/* Area + line */}
-        <path d={areaPath} fill="#13a3b3" fillOpacity={0.14} />
+        {/* Area — fades in. */}
+        <path
+          d={areaPath}
+          fill="#13a3b3"
+          fillOpacity={0.14}
+          style={{
+            opacity: revealed ? 1 : 0,
+            transition: "opacity 900ms cubic-bezier(0.22, 1, 0.36, 1)",
+            transitionDelay: "200ms",
+          }}
+        />
+        {/* Line — draws in via stroke-dashoffset. */}
         <path
           d={linePath}
           fill="none"
@@ -144,6 +169,12 @@ export default function DistributionCurveSVG({
           strokeWidth={2}
           strokeLinejoin="round"
           strokeLinecap="round"
+          style={{
+            strokeDasharray: LINE_LEN,
+            strokeDashoffset: revealed ? 0 : LINE_LEN,
+            transition:
+              "stroke-dashoffset 1400ms cubic-bezier(0.22, 1, 0.36, 1)",
+          }}
         />
 
         {/* Month ticks */}
@@ -170,34 +201,49 @@ export default function DistributionCurveSVG({
           </g>
         ))}
 
-        {/* Annotated peaks/dips */}
-        {annotations.map((a) => {
-          const p = pointFor(a.mmdd);
-          if (!p) return null;
-          const x = xOf(p.doy);
-          const y = yOf(p.avg);
-          const ly = a.align === "above" ? y - 16 : y + 26;
-          return (
-            <g key={a.mmdd}>
-              <circle cx={x} cy={y} r={3.5} fill="#0e6b78" />
-              <text
-                x={x}
-                y={ly}
-                textAnchor="middle"
-                fontSize={11}
-                fill="#1a2030"
-                fontWeight={600}
-                fontFamily="ui-sans-serif, system-ui"
-              >
-                {a.label}
-              </text>
-            </g>
-          );
-        })}
+        {/* Annotated peaks/dips — fade in after the line draws. */}
+        <g
+          style={{
+            opacity: revealed ? 1 : 0,
+            transition: "opacity 600ms ease",
+            transitionDelay: "1100ms",
+          }}
+        >
+          {annotations.map((a) => {
+            const p = pointFor(a.mmdd);
+            if (!p) return null;
+            const x = xOf(p.doy);
+            const y = yOf(p.avg);
+            const ly = a.align === "above" ? y - 16 : y + 26;
+            return (
+              <g key={a.mmdd}>
+                <circle cx={x} cy={y} r={3.5} fill="#0e6b78" />
+                <text
+                  x={x}
+                  y={ly}
+                  textAnchor="middle"
+                  fontSize={11}
+                  fill="#1a2030"
+                  fontWeight={600}
+                  fontFamily="ui-sans-serif, system-ui"
+                >
+                  {a.label}
+                </text>
+              </g>
+            );
+          })}
+        </g>
 
-        {/* Marked date (user input) */}
+        {/* Marked date (user input) — fades and slides in when set. */}
         {markedPt && (
-          <g>
+          <g
+            style={{
+              opacity: revealed ? 1 : 0,
+              transform: revealed ? "translateY(0)" : "translateY(-8px)",
+              transition:
+                "opacity 600ms ease 200ms, transform 600ms cubic-bezier(0.22, 1, 0.36, 1) 200ms",
+            }}
+          >
             <line
               x1={xOf(markedPt.doy)}
               x2={xOf(markedPt.doy)}

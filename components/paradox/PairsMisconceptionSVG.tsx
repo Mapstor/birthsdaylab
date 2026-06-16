@@ -1,3 +1,8 @@
+"use client";
+
+import { useRef } from "react";
+import { useScrollReveal } from "@/components/anim/useScrollReveal";
+
 /**
  * The 23-vs-253 contrast — the centrepiece visual that makes the paradox
  * click. Two side-by-side panels:
@@ -7,9 +12,13 @@
  *          someone shares YOUR specific date, you need ~253 others".
  *
  * The 253-line fan is rendered at low opacity (≈0.18) so it reads as a
- * cloud of connections rather than a hairball. The conceptual claim
- * "both 253s come from the same combinatorics" is stated in the surrounding
- * prose.
+ * cloud of connections rather than a hairball. On scroll-into-view the
+ * lines fan in via staggered opacity transitions (i·2ms, capped); under
+ * prefers-reduced-motion the stagger is skipped and all 253 lines are
+ * rendered in final state immediately.
+ *
+ * The conceptual claim "both 253s come from the same combinatorics" is
+ * stated in the surrounding prose.
  */
 export default function PairsMisconceptionSVG() {
   const W = 1100;
@@ -71,8 +80,15 @@ export default function PairsMisconceptionSVG() {
   const crowdGapX = crowdW / crowdCols;
   const crowdGapY = crowdH / crowdRows;
 
+  // Scroll-reveal for the pair-line fan. SSR ships with lines visible
+  // (revealed=true); for motion-ok users below the fold the hook flips
+  // to hidden, then IO restores on scroll-in with a staggered transition.
+  // Reduced motion stays at revealed=true → no animation fires.
+  const containerRef = useRef<HTMLDivElement>(null);
+  const revealed = useScrollReveal(containerRef, { threshold: 0.25 });
+
   return (
-    <figure>
+    <figure ref={containerRef}>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
@@ -123,7 +139,9 @@ export default function PairsMisconceptionSVG() {
           Every pair is a chance to match — 23 → 50.7%
         </text>
 
-        {/* 253 pair lines, low opacity so they read as a cloud not a tangle */}
+        {/* 253 pair lines, low opacity so they read as a cloud not a
+            tangle. Stagger the fan-in by i·2ms (capped ≈600ms total).
+            Reduced-motion: all lines at final opacity from first paint. */}
         <g opacity={0.18}>
           {pairLines.map((l, i) => (
             <line
@@ -134,6 +152,11 @@ export default function PairsMisconceptionSVG() {
               y2={l.y2}
               stroke="#e94a2c"
               strokeWidth={0.7}
+              style={{
+                opacity: revealed ? 1 : 0,
+                transition: "opacity 320ms ease-out",
+                transitionDelay: `${Math.min(i * 2, 600)}ms`,
+              }}
             />
           ))}
         </g>

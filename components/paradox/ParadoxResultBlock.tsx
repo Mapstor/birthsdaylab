@@ -9,6 +9,7 @@ import {
   pAtLeastTwoShare,
   pSomeoneSharesYours,
 } from "@/lib/paradox";
+import SlideCountUp from "@/components/anim/SlideCountUp";
 import { SITE_URL } from "@/lib/constants";
 
 type Props = {
@@ -212,7 +213,15 @@ export default function ParadoxResultBlock({ n, shareUrl }: Props) {
                 Simulations run
               </p>
               <p className="mt-1 text-2xl font-semibold text-ink-950 tabular-nums">
-                {totalRuns.toLocaleString()}
+                {/* SlideCountUp: the +100/+1000 buttons jump the total,
+                    SlideCountUp eases the displayed value to the new
+                    target so the change reads as a live count-up, not
+                    a snap. */}
+                <SlideCountUp
+                  to={totalRuns}
+                  format={(v) => Math.round(v).toLocaleString()}
+                  epsilon={0.4}
+                />
               </p>
             </div>
             <div>
@@ -220,7 +229,10 @@ export default function ParadoxResultBlock({ n, shareUrl }: Props) {
                 Empirical rate
               </p>
               <p className="mt-1 text-2xl font-semibold text-accent-600 tabular-nums">
-                {empiricalPct}%
+                <SlideCountUp
+                  to={(totalHits / totalRuns) * 100}
+                  format={(v) => v.toFixed(2) + "%"}
+                />
               </p>
               <p className="text-xs text-ink-500">
                 {totalHits.toLocaleString()} of{" "}
