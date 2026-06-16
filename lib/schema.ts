@@ -252,6 +252,49 @@ export function articleParadox({
   };
 }
 
+export function webApplicationDow(): JsonLd {
+  return {
+    "@type": "WebApplication",
+    "@id": `${SITE_URL}/day-of-week-born#tool`,
+    name: "Day of the Week Calculator",
+    url: `${SITE_URL}/day-of-week-born`,
+    applicationCategory: "UtilityApplication",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description:
+      "Find the exact day of the week you were born from your date of birth, plus how that weekday ranks among U.S. births — Tuesday is the peak; weekends are about 34% lower.",
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+export function articleDow({
+  title,
+  description,
+  url,
+}: {
+  title: string;
+  description: string;
+  url: string;
+}): JsonLd {
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: title,
+    description,
+    mainEntityOfPage: url,
+    datePublished: PUBLISHED,
+    dateModified: LAST_UPDATED,
+    author:
+      AUTHOR.type === "Organization"
+        ? { "@type": "Organization", name: AUTHOR.name, url: AUTHOR.url }
+        : (AUTHOR as unknown as JsonLd),
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": SITE_ID },
+    citation:
+      "Birth-date frequency data: FiveThirtyEight, derived from CDC/NCHS (1994–2003) and SSA (2004–2014) records, used under CC BY 4.0. Figures computed by BirthdayLab.",
+  };
+}
+
 export function webApplicationAge(): JsonLd {
   return {
     "@type": "WebApplication",

@@ -656,11 +656,18 @@ export default async function HomePage({
             >
               Birth-Rate Trends
             </Link>{" "}
-            spoke. The remaining natality spokes —{" "}
-            <span className="font-medium text-ink-900">/birth-month</span>,{" "}
-            <span className="font-medium text-ink-900">
-              /day-of-week-born
-            </span>{" "}
+            spoke. The{" "}
+            <Link
+              href="/day-of-week-born"
+              className="underline decoration-ink-300 hover:decoration-ink-700"
+            >
+              Day of the Week Calculator
+            </Link>{" "}
+            takes any date of birth and tells you the exact weekday,
+            then puts it in the U.S. weekday-births ranking — Tuesday
+            is the peak, weekends are quietest. Other natality spokes
+            —{" "}
+            <span className="font-medium text-ink-900">/birth-month</span>{" "}
             and{" "}
             <span className="font-medium text-ink-900">/birthday-twins</span>{" "}
             — are in progress and will link from here as each one

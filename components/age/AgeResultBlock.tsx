@@ -204,8 +204,14 @@ export default function AgeResultBlock({ dob, asOf, emphasis, shareUrl }: Props)
           </p>
           <p className="mt-1 text-2xl font-semibold text-ink-950">{weekday}</p>
           <p className="mt-2 text-sm text-ink-700">
-            See <span className="font-medium text-ink-900">/day-of-week-born</span>{" "}
-            (in progress) for the full picture on weekday birth patterns.
+            See{" "}
+            <Link
+              href="/day-of-week-born"
+              className="underline decoration-ink-300 hover:decoration-ink-700"
+            >
+              Day of the Week Born
+            </Link>{" "}
+            for the full weekday-of-birth picture.
           </p>
         </div>
         <div className="card p-4 sm:p-6">
@@ -297,8 +303,14 @@ export default function AgeResultBlock({ dob, asOf, emphasis, shareUrl }: Props)
           >
             Birthday Rarity Calculator
           </Link>{" "}
-          tells you how common your specific date is in the U.S. Pages for{" "}
-          <span className="font-medium text-ink-900">/day-of-week-born</span>,{" "}
+          tells you how common your specific date is in the U.S. The{" "}
+          <Link
+            href="/day-of-week-born"
+            className="underline decoration-ink-300 hover:decoration-ink-700"
+          >
+            Day of the Week Calculator
+          </Link>{" "}
+          covers the weekday-of-birth pattern in depth. Pages for{" "}
           <span className="font-medium text-ink-900">/birthday-countdown</span>,{" "}
           <span className="font-medium text-ink-900">/generation-calculator</span>{" "}
           and{" "}

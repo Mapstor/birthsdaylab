@@ -254,8 +254,13 @@ export default function BirthStatisticsPage() {
                 the rarity calculator
               </Link>{" "}
               and{" "}
-              <span className="font-medium text-ink-900">/day-of-week-born</span>{" "}
-              (in progress) for the day-of-week pattern.
+              <Link
+                href="/day-of-week-born"
+                className="underline decoration-ink-300 hover:decoration-ink-700"
+              >
+                Day of the Week Born
+              </Link>{" "}
+              for the day-of-week pattern.
             </p>
           </section>
 
@@ -311,10 +316,13 @@ export default function BirthStatisticsPage() {
               >
                 rarity calculator
               </Link>{" "}
-              and (when it ships) on{" "}
-              <span className="font-medium text-ink-900">
-                /day-of-week-born
-              </span>
+              and on{" "}
+              <Link
+                href="/day-of-week-born"
+                className="underline decoration-ink-300 hover:decoration-ink-700"
+              >
+                Day of the Week Born
+              </Link>
               .
             </p>
           </section>
@@ -513,10 +521,16 @@ export default function BirthStatisticsPage() {
             >
               Birth-Rate Trends
             </Link>{" "}
-            — the full 1909–2025 series and the "why". The remaining
-            cluster spokes —{" "}
-            <span className="font-medium text-ink-900">/birth-month</span>,{" "}
-            <span className="font-medium text-ink-900">/day-of-week-born</span>{" "}
+            — the full 1909–2025 series and the "why".{" "}
+            <Link
+              href="/day-of-week-born"
+              className="underline decoration-ink-300 hover:decoration-ink-700"
+            >
+              Day of the Week Born
+            </Link>{" "}
+            answers the personal weekday question and puts a single
+            date into the U.S. weekday ranking. Remaining spokes —{" "}
+            <span className="font-medium text-ink-900">/birth-month</span>{" "}
             and{" "}
             <span className="font-medium text-ink-900">/birthday-twins</span>{" "}
             — are in progress and will link from this hub as each one

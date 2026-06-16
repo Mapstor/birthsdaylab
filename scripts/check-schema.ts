@@ -41,6 +41,14 @@ const pages: { name: string; url: string }[] = [
     url: "http://127.0.0.1:3001/birth-rate-trends",
   },
   {
+    name: "Day of the Week Born",
+    url: "http://127.0.0.1:3001/day-of-week-born",
+  },
+  {
+    name: "Day /?dob=2000-12-01",
+    url: "http://127.0.0.1:3001/day-of-week-born?dob=2000-12-01",
+  },
+  {
     name: "Birthday Paradox",
     url: "http://127.0.0.1:3001/birthday-paradox",
   },

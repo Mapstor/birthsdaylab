@@ -15,6 +15,7 @@ import {
   parseISODate,
   todayUTC,
 } from "./age";
+import { dayOfWeekFor } from "./rarity";
 import { formatProb, pAtLeastTwoShare, parseN } from "./paradox";
 
 const DEFAULT_TITLE = "How Rare Is Your Birthday? US Birthday Rarity Tool";
@@ -246,6 +247,92 @@ export function buildParadoxMetadata(searchParams: {
 
   const pageUrl = `${SITE_URL}/birthday-paradox?n=${n}`;
   const ogUrl = `${SITE_URL}/birthday-paradox/og?n=${n}`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: pageUrl },
+    openGraph: {
+      type: "article",
+      url: pageUrl,
+      title,
+      description,
+      siteName: SITE_NAME,
+      images: [
+        {
+          url: ogUrl,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogUrl],
+    },
+  };
+}
+
+const DOW_NAMES = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+];
+
+const DOW_DEFAULT_TITLE = "What Day of the Week Were You Born?";
+const DOW_DEFAULT_DESC =
+  "Find the exact day of the week you were born from your date of birth — plus why Tuesday is the most common US birth day and weekends have ~34% fewer births.";
+
+export function buildDowMetadata(searchParams: {
+  dob?: string | string[];
+}): Metadata {
+  const raw = Array.isArray(searchParams.dob)
+    ? searchParams.dob[0]
+    : searchParams.dob;
+  const dob = parseISODate(raw);
+
+  if (!dob) {
+    return {
+      title: DOW_DEFAULT_TITLE,
+      description: DOW_DEFAULT_DESC,
+      alternates: { canonical: `${SITE_URL}/day-of-week-born` },
+      openGraph: {
+        type: "website",
+        url: `${SITE_URL}/day-of-week-born`,
+        title: DOW_DEFAULT_TITLE,
+        description: DOW_DEFAULT_DESC,
+        siteName: SITE_NAME,
+        images: [
+          {
+            url: `${SITE_URL}/day-of-week-born/opengraph-image`,
+            width: 1200,
+            height: 630,
+            alt: "What Day of the Week Were You Born? — BirthdayLab",
+          },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: DOW_DEFAULT_TITLE,
+        description: DOW_DEFAULT_DESC,
+      },
+    };
+  }
+
+  const weekday = DOW_NAMES[dayOfWeekFor(dob.year, dob.month, dob.day) - 1];
+  const title = `You were born on a ${weekday}`;
+  const description = `${formatHumanDate(dob)} was a ${weekday}. The most common U.S. birth day is Tuesday (~12,800/day); weekends average ~34% fewer births.`;
+
+  const dobIso = `${dob.year}-${String(dob.month).padStart(2, "0")}-${String(dob.day).padStart(2, "0")}`;
+  const pageUrl = `${SITE_URL}/day-of-week-born?dob=${dobIso}`;
+  const ogUrl = `${SITE_URL}/day-of-week-born/og?dob=${dobIso}`;
 
   return {
     title,

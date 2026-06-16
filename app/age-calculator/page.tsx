@@ -453,11 +453,15 @@ export default async function AgeCalculatorPage({
             >
               methodology
             </Link>{" "}
-            for sources and refresh cadence. Pages on{" "}
-            <span className="font-medium text-ink-900">
-              /day-of-week-born
-            </span>
-            ,{" "}
+            for sources and refresh cadence. The{" "}
+            <Link
+              href="/day-of-week-born"
+              className="underline decoration-ink-300 hover:decoration-ink-700"
+            >
+              Day of the Week Calculator
+            </Link>{" "}
+            answers the weekday question with the surrounding U.S.
+            data. Pages on{" "}
             <span className="font-medium text-ink-900">
               /birthday-countdown
             </span>
