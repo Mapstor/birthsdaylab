@@ -43,6 +43,29 @@ export const AUTHOR = {
   url: SITE_URL,
 } as const;
 
+// Birthday-twins population constants. Verified in
+// dossiers/birthday-twins.md §3. Framed as approximate — every number on
+// /birthday-twins is a population-derived estimate.
+//
+// World: UN World Population Prospects 2024 Revision — mid-2024 estimate
+// is ~8.16B, rising ~75M/year (mid-2026 ~8.27B per UN medium projection).
+// We use 8.2B as the dossier-verified headline figure.
+//
+// US: U.S. Census Bureau recent estimates (Vintage 2024 ~340.1M; the
+// dossier's 342M tracks the 2025 estimate). Cited "per recent U.S. Census
+// Bureau estimates" without pinning a Vintage year the sandbox can't
+// verify.
+//
+// Leaplings: ~5M worldwide is the commonly cited estimate (AP / dossier
+// §3 of /birthday-twins and /leap-year). Used directly for Feb 29 rather
+// than derived from the rarity multiplier (the calendar-occurrence rate
+// dominates, not the natural distribution).
+export const UN_WORLD_POPULATION_2024 = 8_200_000_000;
+export const US_POPULATION_2025 = 342_000_000;
+export const LEAPLINGS_WORLDWIDE = 5_000_000;
+export const UN_WPP_URL: string | null = null;
+export const US_CENSUS_URL: string | null = null;
+
 // Leap-year constants. All figures verified in dossiers/leap-year.md.
 // - Earth's tropical year per NIST: 365.2422 (NIST gives 365.24219; we use the
 //   widely-cited 4-decimal form on-page).

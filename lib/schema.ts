@@ -252,6 +252,49 @@ export function articleParadox({
   };
 }
 
+export function webApplicationTwins(): JsonLd {
+  return {
+    "@type": "WebApplication",
+    "@id": `${SITE_URL}/birthday-twins#tool`,
+    name: "Birthday Twins Estimator",
+    url: `${SITE_URL}/birthday-twins`,
+    applicationCategory: "UtilityApplication",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description:
+      "Estimate how many people share your birthday — about 22 million worldwide and ~930,000 in the U.S. on a typical date, scaled by the date's actual frequency. Sep 9 has more, Dec 25 has fewer, and Feb 29 leaplings number only ~5 million worldwide.",
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+export function articleTwins({
+  title,
+  description,
+  url,
+}: {
+  title: string;
+  description: string;
+  url: string;
+}): JsonLd {
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: title,
+    description,
+    mainEntityOfPage: url,
+    datePublished: PUBLISHED,
+    dateModified: LAST_UPDATED,
+    author:
+      AUTHOR.type === "Organization"
+        ? { "@type": "Organization", name: AUTHOR.name, url: AUTHOR.url }
+        : (AUTHOR as unknown as JsonLd),
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": SITE_ID },
+    citation:
+      "Populations: United Nations World Population Prospects 2024 Revision (~8.2B world) and U.S. Census Bureau recent estimates (~342M U.S.). Per-day births: CDC/NCHS final 2024 natality (~9,900/day U.S.) and UN WPP (~370,000/day world). Date-level frequency multiplier: FiveThirtyEight U.S. birth records 1994–2014, reused from the rarity tool. Probability framing reuses the figures on /birthday-paradox.",
+  };
+}
+
 export function webApplicationBirthdayCountdown(): JsonLd {
   return {
     "@type": "WebApplication",

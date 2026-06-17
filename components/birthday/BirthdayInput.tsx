@@ -9,6 +9,9 @@ type Props = {
   onMonthChange: (m: number | null) => void;
   onDayChange: (d: number | null) => void;
   onYearChange: (y: number | null) => void;
+  /** When false, the year field is hidden — used on /birthday-twins where
+   *  only month + day are needed. Default true (/birthday-countdown uses it). */
+  showYear?: boolean;
 };
 
 const DAYS_IN_MONTH = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
@@ -30,12 +33,19 @@ export default function BirthdayInput({
   onMonthChange,
   onDayChange,
   onYearChange,
+  showYear = true,
 }: Props) {
   const todayYear = new Date().getUTCFullYear();
   const maxDay = month === null ? 31 : DAYS_IN_MONTH[month - 1];
 
   return (
-    <div className="grid gap-4 sm:grid-cols-[1fr_120px_140px]">
+    <div
+      className={
+        showYear
+          ? "grid gap-4 sm:grid-cols-[1fr_120px_140px]"
+          : "grid gap-4 sm:grid-cols-[1fr_120px]"
+      }
+    >
       <div>
         <label
           htmlFor="bd-month"
@@ -98,6 +108,7 @@ export default function BirthdayInput({
           className="mt-2 block w-full rounded-md border border-ink-200 bg-white px-3 py-3 text-lg tabular-nums text-ink-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-500"
         />
       </div>
+      {showYear ? (
       <div>
         <label
           htmlFor="bd-year"
@@ -126,6 +137,7 @@ export default function BirthdayInput({
           className="mt-2 block w-full rounded-md border border-ink-200 bg-white px-3 py-3 text-lg tabular-nums text-ink-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-500"
         />
       </div>
+      ) : null}
     </div>
   );
 }

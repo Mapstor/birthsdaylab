@@ -562,16 +562,22 @@ export default async function HomePage({
             <p>
               Multiply any of those by the population alive at any given time
               and you get a sense of how many same-birthday people are walking
-              around the country today. The page on{" "}
-              <span className="font-medium text-ink-900">
-                /birthday-twins
-              </span>{" "}
-              (in progress) goes deeper on shared-birthday counts and the
-              math of the{" "}
-              <span className="font-medium text-ink-900">
-                /birthday-paradox
-              </span>{" "}
-              (also in progress).
+              around the country today.{" "}
+              <Link
+                href="/birthday-twins"
+                className="underline decoration-ink-300 hover:decoration-ink-700"
+              >
+                Birthday Twins
+              </Link>{" "}
+              estimates that count for any date (about 22 million worldwide,
+              ~930k in the U.S. on a typical date), and{" "}
+              <Link
+                href="/birthday-paradox"
+                className="underline decoration-ink-300 hover:decoration-ink-700"
+              >
+                the Birthday Paradox
+              </Link>{" "}
+              page covers the odds of meeting one.
             </p>
           </section>
         </div>
@@ -685,8 +691,14 @@ export default async function HomePage({
             </Link>{" "}
             covers the 12-month ranking and the September-per-day vs
             August-by-total split.{" "}
-            <span className="font-medium text-ink-900">/birthday-twins</span>{" "}
-            is in progress and will link from here as it ships.
+            <Link
+              href="/birthday-twins"
+              className="underline decoration-ink-300 hover:decoration-ink-700"
+            >
+              Birthday Twins
+            </Link>{" "}
+            estimates how many of the world's 8.2 billion people share
+            your specific date.
           </p>
         </div>
       </section>

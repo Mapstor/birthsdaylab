@@ -91,6 +91,22 @@ const pages: { name: string; url: string }[] = [
     url: "http://127.0.0.1:3001/birthday-countdown?d=02-29",
   },
   {
+    name: "Birthday Twins",
+    url: "http://127.0.0.1:3001/birthday-twins",
+  },
+  {
+    name: "Twins /?d=09-09 (peak)",
+    url: "http://127.0.0.1:3001/birthday-twins?d=09-09",
+  },
+  {
+    name: "Twins /?d=12-25 (low)",
+    url: "http://127.0.0.1:3001/birthday-twins?d=12-25",
+  },
+  {
+    name: "Twins /?d=02-29 (leapling)",
+    url: "http://127.0.0.1:3001/birthday-twins?d=02-29",
+  },
+  {
     name: "Birthday Paradox",
     url: "http://127.0.0.1:3001/birthday-paradox",
   },

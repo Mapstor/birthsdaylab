@@ -434,8 +434,15 @@ export default async function ParadoxPage({
               Birth Month
             </Link>
             .{" "}
-            <span className="font-medium text-ink-900">/birthday-twins</span>{" "}
-            is in progress and will link from here as it ships.
+            <Link
+              href="/birthday-twins"
+              className="underline decoration-ink-300 hover:decoration-ink-700"
+            >
+              Birthday Twins
+            </Link>{" "}
+            estimates the count of people who share a specific date
+            (~22M worldwide on a typical date; scaled by U.S.
+            birth-frequency).
           </p>
         </div>
       </section>

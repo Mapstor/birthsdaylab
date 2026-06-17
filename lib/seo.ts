@@ -34,6 +34,11 @@ import {
   parseBirthdayParams,
 } from "./countdown";
 import { MIN_YEAR as GEN_MIN_YEAR } from "./generations";
+import {
+  computeTwinsForDate,
+  formatApprox,
+  parseTwinsParam,
+} from "./twins";
 
 const DEFAULT_TITLE = "How Rare Is Your Birthday? US Birthday Rarity Tool";
 const DEFAULT_DESC =
@@ -291,6 +296,99 @@ export function buildParadoxMetadata(searchParams: {
       images: [ogUrl],
     },
   };
+}
+
+const TWINS_DEFAULT_TITLE = "How Many People Share My Birthday?";
+const TWINS_DEFAULT_DESC =
+  "About 22 million people worldwide and ~930,000 in the U.S. share your birthday — but it depends on your date. Find your birthday-twin count and the odds of meeting one.";
+
+export function buildTwinsMetadata(searchParams: {
+  d?: string | string[];
+}): Metadata {
+  const rawD = Array.isArray(searchParams.d) ? searchParams.d[0] : searchParams.d;
+  const parsed = parseTwinsParam(rawD ?? null);
+
+  if (!parsed) {
+    return {
+      title: TWINS_DEFAULT_TITLE,
+      description: TWINS_DEFAULT_DESC,
+      alternates: { canonical: `${SITE_URL}/birthday-twins` },
+      openGraph: {
+        type: "website",
+        url: `${SITE_URL}/birthday-twins`,
+        title: TWINS_DEFAULT_TITLE,
+        description: TWINS_DEFAULT_DESC,
+        siteName: SITE_NAME,
+        images: [
+          {
+            url: `${SITE_URL}/birthday-twins/opengraph-image`,
+            width: 1200,
+            height: 630,
+            alt: "How Many People Share My Birthday? — BirthdayLab",
+          },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: TWINS_DEFAULT_TITLE,
+        description: TWINS_DEFAULT_DESC,
+      },
+    };
+  }
+
+  const result = computeTwinsForDate(parsed.month, parsed.day);
+  const short = formatShortDate(parsed.month, parsed.day);
+
+  let title: string;
+  let description: string;
+  if (!result) {
+    title = TWINS_DEFAULT_TITLE;
+    description = TWINS_DEFAULT_DESC;
+  } else if (result.isLeap) {
+    title = `About ${formatApprox(result.worldwide)} leaplings share your Feb 29 birthday worldwide`;
+    description = `Feb 29 occurs once every four years, so only about ${formatApprox(result.worldwide)} people worldwide (roughly ${formatApprox(result.us)} in the U.S.) share this birthday. See the leap-year math behind the 1-in-1,461 odds.`;
+  } else {
+    title = `About ${formatApprox(result.worldwide)} people share your birthday on ${short}`;
+    description = `${formatApprox(result.worldwide)} worldwide, ${formatApprox(result.us)} in the U.S. (${pctVsAverage(result.multiplier)} an average date). Estimated by scaling current populations by the date's actual U.S. birth frequency.`;
+  }
+
+  const qs = `?d=${String(parsed.month).padStart(2, "0")}-${String(parsed.day).padStart(2, "0")}`;
+  const pageUrl = `${SITE_URL}/birthday-twins${qs}`;
+  const ogUrl = `${SITE_URL}/birthday-twins/og${qs}`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: pageUrl },
+    openGraph: {
+      type: "article",
+      url: pageUrl,
+      title,
+      description,
+      siteName: SITE_NAME,
+      images: [
+        {
+          url: ogUrl,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogUrl],
+    },
+  };
+}
+
+function pctVsAverage(mult: number): string {
+  const pct = Math.round((mult - 1) * 100);
+  if (Math.abs(pct) < 2) return "about average for";
+  if (pct > 0) return `${pct}% above`;
+  return `${Math.abs(pct)}% below`;
 }
 
 const BC_DEFAULT_TITLE = "Birthday Countdown — Days Until My Birthday";

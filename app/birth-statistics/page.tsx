@@ -539,8 +539,14 @@ export default function BirthStatisticsPage() {
             ranks the 12 months and answers the two-senses "most common
             birth month" question (September per day; August by total
             count).{" "}
-            <span className="font-medium text-ink-900">/birthday-twins</span>{" "}
-            is in progress and will link from this hub as it ships.
+            <Link
+              href="/birthday-twins"
+              className="underline decoration-ink-300 hover:decoration-ink-700"
+            >
+              Birthday Twins
+            </Link>{" "}
+            puts the per-date framing into population terms — about 22
+            million people worldwide share an average birthday.
           </p>
         </div>
       </section>
