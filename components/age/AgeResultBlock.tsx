@@ -328,9 +328,14 @@ export default function AgeResultBlock({ dob, asOf, emphasis, shareUrl }: Props)
           </Link>{" "}
           maps any birth year to its generation (Pew through Gen Z,
           McCrindle's Alpha and Beta), with the 2010–2012 overlap
-          shown.{" "}
-          <span className="font-medium text-ink-900">/birthday-countdown</span>{" "}
-          is in progress; it'll link from here as it ships.
+          shown, and{" "}
+          <Link
+            href="/birthday-countdown"
+            className="underline decoration-ink-300 hover:decoration-ink-700"
+          >
+            the Birthday Countdown
+          </Link>{" "}
+          ticks down to your next birthday live.
         </p>
       </div>
 

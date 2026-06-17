@@ -84,21 +84,10 @@ export function feb29MsForYear(year: number): number {
   return Date.UTC(year, 1, 29);
 }
 
-/** Days/hours/minutes/seconds between `nowMs` and `targetMs`. Negative if
- *  target is in the past; the consuming UI is responsible for the past-target
- *  fallback (countdown collapses to a static "next leap day" line). */
-export function breakdownToTarget(
-  nowMs: number,
-  targetMs: number
-): { days: number; hours: number; minutes: number; seconds: number; deltaMs: number } {
-  const deltaMs = targetMs - nowMs;
-  const totalSec = Math.max(0, Math.floor(deltaMs / 1000));
-  const days = Math.floor(totalSec / 86_400);
-  const hours = Math.floor((totalSec % 86_400) / 3600);
-  const minutes = Math.floor((totalSec % 3600) / 60);
-  const seconds = totalSec % 60;
-  return { days, hours, minutes, seconds, deltaMs };
-}
+/** Days/hours/minutes/seconds between `nowMs` and `targetMs`. Implementation
+ *  now lives in lib/countdown.ts so /birthday-countdown can share it; this
+ *  re-export keeps the lib/leap.ts surface stable for existing callers. */
+export { breakdownToTarget } from "./countdown";
 
 /** True if the hard-coded NEXT_LEAP_TARGET has passed — the consuming UI
  *  should swap to a static "the next leap day is …" line and the constant

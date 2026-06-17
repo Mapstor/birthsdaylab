@@ -24,6 +24,16 @@ import {
   parseGenYearParam,
   shortLabelForSource,
 } from "./generations";
+import {
+  ageOnNextBirthday,
+  breakdownToTarget,
+  formatLongDateFromMs,
+  formatShortDate,
+  nextBirthdayTargetMs,
+  ordinalSuffix,
+  parseBirthdayParams,
+} from "./countdown";
+import { MIN_YEAR as GEN_MIN_YEAR } from "./generations";
 
 const DEFAULT_TITLE = "How Rare Is Your Birthday? US Birthday Rarity Tool";
 const DEFAULT_DESC =
@@ -254,6 +264,98 @@ export function buildParadoxMetadata(searchParams: {
 
   const pageUrl = `${SITE_URL}/birthday-paradox?n=${n}`;
   const ogUrl = `${SITE_URL}/birthday-paradox/og?n=${n}`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: pageUrl },
+    openGraph: {
+      type: "article",
+      url: pageUrl,
+      title,
+      description,
+      siteName: SITE_NAME,
+      images: [
+        {
+          url: ogUrl,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogUrl],
+    },
+  };
+}
+
+const BC_DEFAULT_TITLE = "Birthday Countdown — Days Until My Birthday";
+const BC_DEFAULT_DESC =
+  "Count down to your next birthday — days, hours, minutes, and seconds. See the exact date, the day of the week it falls on, and the age you'll turn.";
+
+export function buildBirthdayCountdownMetadata(searchParams: {
+  d?: string | string[];
+  y?: string | string[];
+}): Metadata {
+  const rawD = Array.isArray(searchParams.d) ? searchParams.d[0] : searchParams.d;
+  const rawY = Array.isArray(searchParams.y) ? searchParams.y[0] : searchParams.y;
+  const parsed = parseBirthdayParams({ d: rawD ?? null, y: rawY ?? null });
+
+  if (!parsed) {
+    return {
+      title: BC_DEFAULT_TITLE,
+      description: BC_DEFAULT_DESC,
+      alternates: { canonical: `${SITE_URL}/birthday-countdown` },
+      openGraph: {
+        type: "website",
+        url: `${SITE_URL}/birthday-countdown`,
+        title: BC_DEFAULT_TITLE,
+        description: BC_DEFAULT_DESC,
+        siteName: SITE_NAME,
+        images: [
+          {
+            url: `${SITE_URL}/birthday-countdown/opengraph-image`,
+            width: 1200,
+            height: 630,
+            alt: "Birthday Countdown — BirthdayLab",
+          },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: BC_DEFAULT_TITLE,
+        description: BC_DEFAULT_DESC,
+      },
+    };
+  }
+
+  const nowMs = Date.now();
+  const targetMs = nextBirthdayTargetMs(parsed.month, parsed.day, nowMs);
+  const b = breakdownToTarget(nowMs, targetMs);
+  const longDate = formatLongDateFromMs(targetMs);
+  const short = formatShortDate(parsed.month, parsed.day);
+
+  let title: string;
+  let description: string;
+  if (parsed.year) {
+    const age = ageOnNextBirthday(parsed.year, targetMs);
+    const ord = `${age}${ordinalSuffix(age)}`;
+    title = `${b.days.toLocaleString()} days until your ${ord} birthday on ${short}`;
+    description = `${b.days.toLocaleString()} days until ${longDate} (your ${ord} birthday) — plus the exact day of the week and a live hour/minute/second countdown.`;
+  } else {
+    title = `${b.days.toLocaleString()} days until your birthday on ${short}`;
+    description = `${b.days.toLocaleString()} days until ${longDate} — plus the exact day of the week and a live hour/minute/second countdown.`;
+  }
+
+  const qs = parsed.year
+    ? `?d=${String(parsed.month).padStart(2, "0")}-${String(parsed.day).padStart(2, "0")}&y=${parsed.year}`
+    : `?d=${String(parsed.month).padStart(2, "0")}-${String(parsed.day).padStart(2, "0")}`;
+  const pageUrl = `${SITE_URL}/birthday-countdown${qs}`;
+  const ogUrl = `${SITE_URL}/birthday-countdown/og${qs}`;
 
   return {
     title,

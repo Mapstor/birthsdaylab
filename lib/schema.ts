@@ -252,6 +252,48 @@ export function articleParadox({
   };
 }
 
+export function webApplicationBirthdayCountdown(): JsonLd {
+  return {
+    "@type": "WebApplication",
+    "@id": `${SITE_URL}/birthday-countdown#tool`,
+    name: "Birthday Countdown",
+    url: `${SITE_URL}/birthday-countdown`,
+    applicationCategory: "UtilityApplication",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description:
+      "Count down to your next birthday — days, hours, minutes, and seconds until midnight on the date. Shows the next birthday's full date, the day of the week it falls on, the age you'll turn, and an optional leap-day mode for Feb 29 birthdays.",
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+export function articleBirthdayCountdown({
+  title,
+  description,
+  url,
+}: {
+  title: string;
+  description: string;
+  url: string;
+}): JsonLd {
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: title,
+    description,
+    mainEntityOfPage: url,
+    datePublished: PUBLISHED,
+    dateModified: LAST_UPDATED,
+    author:
+      AUTHOR.type === "Organization"
+        ? { "@type": "Organization", name: AUTHOR.name, url: AUTHOR.url }
+        : (AUTHOR as unknown as JsonLd),
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": SITE_ID },
+    citation: "Pure calendar computation; no dataset.",
+  };
+}
+
 export function webApplicationGeneration(): JsonLd {
   return {
     "@type": "WebApplication",
