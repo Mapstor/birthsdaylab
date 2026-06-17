@@ -59,6 +59,22 @@ const pages: { name: string; url: string }[] = [
     url: "http://127.0.0.1:3001/leap-year?year=2100",
   },
   {
+    name: "Generation",
+    url: "http://127.0.0.1:3001/generation-calculator",
+  },
+  {
+    name: "Gen /?year=1989",
+    url: "http://127.0.0.1:3001/generation-calculator?year=1989",
+  },
+  {
+    name: "Gen /?year=2011 (overlap)",
+    url: "http://127.0.0.1:3001/generation-calculator?year=2011",
+  },
+  {
+    name: "Gen /?year=1981 (cusp)",
+    url: "http://127.0.0.1:3001/generation-calculator?year=1981",
+  },
+  {
     name: "Birthday Paradox",
     url: "http://127.0.0.1:3001/birthday-paradox",
   },

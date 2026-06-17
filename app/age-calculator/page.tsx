@@ -469,16 +469,21 @@ export default async function AgeCalculatorPage({
               the Leap Year Calculator
             </Link>{" "}
             handles the Feb 29 / leapling angle (1-in-1,461, the
-            century-rule twist, a live countdown to the next leap day).
-            Pages on{" "}
+            century-rule twist, a live countdown to the next leap day),
+            and{" "}
+            <Link
+              href="/generation-calculator"
+              className="underline decoration-ink-300 hover:decoration-ink-700"
+            >
+              the Generation Calculator
+            </Link>{" "}
+            maps any birth year to its generation (Pew Research ranges
+            plus McCrindle's Gen Alpha and Beta, with the 2010–2012
+            overlap shown).{" "}
             <span className="font-medium text-ink-900">
               /birthday-countdown
             </span>{" "}
-            and{" "}
-            <span className="font-medium text-ink-900">
-              /generation-calculator
-            </span>{" "}
-            are in progress and will link from here as they ship.
+            is in progress and will link from here as it ships.
           </p>
         </div>
       </section>

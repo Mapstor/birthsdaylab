@@ -252,6 +252,49 @@ export function articleParadox({
   };
 }
 
+export function webApplicationGeneration(): JsonLd {
+  return {
+    "@type": "WebApplication",
+    "@id": `${SITE_URL}/generation-calculator#tool`,
+    name: "Generation Calculator",
+    url: `${SITE_URL}/generation-calculator`,
+    applicationCategory: "UtilityApplication",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description:
+      "Enter your birth year to find your generation — Silent, Boomers, Gen X, Millennials, Gen Z (Pew Research Center) or Gen Alpha / Gen Beta (McCrindle Research). With the real birth-year ranges, the 2010–2012 Gen Z / Gen Alpha overlap, and the Xennial / Zillennial cusps clearly labeled informal.",
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+export function articleGeneration({
+  title,
+  description,
+  url,
+}: {
+  title: string;
+  description: string;
+  url: string;
+}): JsonLd {
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: title,
+    description,
+    mainEntityOfPage: url,
+    datePublished: PUBLISHED,
+    dateModified: LAST_UPDATED,
+    author:
+      AUTHOR.type === "Organization"
+        ? { "@type": "Organization", name: AUTHOR.name, url: AUTHOR.url }
+        : (AUTHOR as unknown as JsonLd),
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": SITE_ID },
+    citation:
+      "Generation ranges (Silent through Gen Z): Pew Research Center. Generation Alpha and Generation Beta ranges: McCrindle Research. Greatest / G.I. Generation: pre-Pew convention.",
+  };
+}
+
 export function webApplicationLeapYear(): JsonLd {
   return {
     "@type": "WebApplication",

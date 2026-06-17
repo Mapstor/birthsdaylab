@@ -318,12 +318,19 @@ export default function AgeResultBlock({ dob, asOf, emphasis, shareUrl }: Props)
             The Leap Year Calculator
           </Link>{" "}
           handles Feb 29 / leapling questions (1-in-1,461 odds, the
-          century-rule twist, a live countdown to the next leap day).
-          Pages for{" "}
-          <span className="font-medium text-ink-900">/birthday-countdown</span>{" "}
+          century-rule twist, a live countdown to the next leap day),
           and{" "}
-          <span className="font-medium text-ink-900">/generation-calculator</span>{" "}
-          are in progress; they'll link from here as they ship.
+          <Link
+            href="/generation-calculator"
+            className="underline decoration-ink-300 hover:decoration-ink-700"
+          >
+            the Generation Calculator
+          </Link>{" "}
+          maps any birth year to its generation (Pew through Gen Z,
+          McCrindle's Alpha and Beta), with the 2010–2012 overlap
+          shown.{" "}
+          <span className="font-medium text-ink-900">/birthday-countdown</span>{" "}
+          is in progress; it'll link from here as it ships.
         </p>
       </div>
 

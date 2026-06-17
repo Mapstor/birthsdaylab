@@ -18,6 +18,12 @@ import {
 import { dayOfWeekFor } from "./rarity";
 import { formatProb, pAtLeastTwoShare, parseN } from "./paradox";
 import { isLeapYear, nextLeapYear, parseYearParam } from "./leap";
+import {
+  generationHeadlineFor,
+  lookupGenerations,
+  parseGenYearParam,
+  shortLabelForSource,
+} from "./generations";
 
 const DEFAULT_TITLE = "How Rare Is Your Birthday? US Birthday Rarity Tool";
 const DEFAULT_DESC =
@@ -248,6 +254,95 @@ export function buildParadoxMetadata(searchParams: {
 
   const pageUrl = `${SITE_URL}/birthday-paradox?n=${n}`;
   const ogUrl = `${SITE_URL}/birthday-paradox/og?n=${n}`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: pageUrl },
+    openGraph: {
+      type: "article",
+      url: pageUrl,
+      title,
+      description,
+      siteName: SITE_NAME,
+      images: [
+        {
+          url: ogUrl,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogUrl],
+    },
+  };
+}
+
+const GEN_DEFAULT_TITLE = "What Generation Am I? (Generation Calculator)";
+const GEN_DEFAULT_DESC =
+  "Enter your birth year to find your generation. Boomer, Gen X, Millennial, Gen Z (Pew Research Center) or Gen Alpha / Gen Beta (McCrindle Research) — with the real birth-year ranges and where they overlap.";
+
+export function buildGenerationMetadata(searchParams: {
+  year?: string | string[];
+}): Metadata {
+  const raw = Array.isArray(searchParams.year)
+    ? searchParams.year[0]
+    : searchParams.year;
+  const y = parseGenYearParam(raw);
+
+  if (y === null) {
+    return {
+      title: GEN_DEFAULT_TITLE,
+      description: GEN_DEFAULT_DESC,
+      alternates: { canonical: `${SITE_URL}/generation-calculator` },
+      openGraph: {
+        type: "website",
+        url: `${SITE_URL}/generation-calculator`,
+        title: GEN_DEFAULT_TITLE,
+        description: GEN_DEFAULT_DESC,
+        siteName: SITE_NAME,
+        images: [
+          {
+            url: `${SITE_URL}/generation-calculator/opengraph-image`,
+            width: 1200,
+            height: 630,
+            alt: "What Generation Am I? — BirthdayLab",
+          },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: GEN_DEFAULT_TITLE,
+        description: GEN_DEFAULT_DESC,
+      },
+    };
+  }
+
+  const matches = lookupGenerations(y);
+  const headline = generationHeadlineFor(y);
+  let title: string;
+  let description: string;
+  if (matches.length === 0 || headline === null) {
+    title = `Born in ${y}? No named generation defined.`;
+    description = `For births in ${y}, no labeled generation has been defined on this page. Pew has not named Gen Z's successors past 2012, and McCrindle's most recent label is Generation Beta (2025–2039).`;
+  } else if (matches.length === 1) {
+    const m = matches[0];
+    title = headline;
+    description = `${m.name}: ${m.startYear}–${m.endYear} (${shortLabelForSource(m.source)}). See the full birth-year ranges and where the boundaries are fuzzy.`;
+  } else {
+    title = headline;
+    description = `${matches
+      .map((m) => `${m.name} ${m.startYear}–${m.endYear} (${shortLabelForSource(m.source)})`)
+      .join("; ")}. The 2010–2012 overlap is real — both frameworks apply.`;
+  }
+
+  const pageUrl = `${SITE_URL}/generation-calculator?year=${y}`;
+  const ogUrl = `${SITE_URL}/generation-calculator/og?year=${y}`;
 
   return {
     title,
