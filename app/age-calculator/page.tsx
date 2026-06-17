@@ -461,17 +461,24 @@ export default async function AgeCalculatorPage({
               Day of the Week Calculator
             </Link>{" "}
             answers the weekday question with the surrounding U.S.
-            data. Pages on{" "}
+            data, and{" "}
+            <Link
+              href="/leap-year"
+              className="underline decoration-ink-300 hover:decoration-ink-700"
+            >
+              the Leap Year Calculator
+            </Link>{" "}
+            handles the Feb 29 / leapling angle (1-in-1,461, the
+            century-rule twist, a live countdown to the next leap day).
+            Pages on{" "}
             <span className="font-medium text-ink-900">
               /birthday-countdown
-            </span>
-            ,{" "}
+            </span>{" "}
+            and{" "}
             <span className="font-medium text-ink-900">
               /generation-calculator
             </span>{" "}
-            and{" "}
-            <span className="font-medium text-ink-900">/leap-year</span> are
-            in progress and will link from here as they ship.
+            are in progress and will link from here as they ship.
           </p>
         </div>
       </section>

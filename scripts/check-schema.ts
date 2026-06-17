@@ -49,6 +49,15 @@ const pages: { name: string; url: string }[] = [
     url: "http://127.0.0.1:3001/day-of-week-born?dob=2000-12-01",
   },
   { name: "Birth Month", url: "http://127.0.0.1:3001/birth-month" },
+  { name: "Leap Year", url: "http://127.0.0.1:3001/leap-year" },
+  {
+    name: "Leap /?year=2024",
+    url: "http://127.0.0.1:3001/leap-year?year=2024",
+  },
+  {
+    name: "Leap /?year=2100",
+    url: "http://127.0.0.1:3001/leap-year?year=2100",
+  },
   {
     name: "Birthday Paradox",
     url: "http://127.0.0.1:3001/birthday-paradox",

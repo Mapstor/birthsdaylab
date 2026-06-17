@@ -310,12 +310,20 @@ export default function AgeResultBlock({ dob, asOf, emphasis, shareUrl }: Props)
           >
             Day of the Week Calculator
           </Link>{" "}
-          covers the weekday-of-birth pattern in depth. Pages for{" "}
-          <span className="font-medium text-ink-900">/birthday-countdown</span>,{" "}
-          <span className="font-medium text-ink-900">/generation-calculator</span>{" "}
+          covers the weekday-of-birth pattern in depth.{" "}
+          <Link
+            href="/leap-year"
+            className="underline decoration-ink-300 hover:decoration-ink-700"
+          >
+            The Leap Year Calculator
+          </Link>{" "}
+          handles Feb 29 / leapling questions (1-in-1,461 odds, the
+          century-rule twist, a live countdown to the next leap day).
+          Pages for{" "}
+          <span className="font-medium text-ink-900">/birthday-countdown</span>{" "}
           and{" "}
-          <span className="font-medium text-ink-900">/leap-year</span> are in
-          progress; they'll link from here as they ship.
+          <span className="font-medium text-ink-900">/generation-calculator</span>{" "}
+          are in progress; they'll link from here as they ship.
         </p>
       </div>
 

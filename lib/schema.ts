@@ -252,6 +252,49 @@ export function articleParadox({
   };
 }
 
+export function webApplicationLeapYear(): JsonLd {
+  return {
+    "@type": "WebApplication",
+    "@id": `${SITE_URL}/leap-year#tool`,
+    name: "Leap Year Calculator",
+    url: `${SITE_URL}/leap-year`,
+    applicationCategory: "UtilityApplication",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description:
+      "Find the next leap year (2028), check whether any year is a leap year under the Gregorian rule, and see leap-day birthday stats. Live countdown to the next February 29.",
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+export function articleLeapYear({
+  title,
+  description,
+  url,
+}: {
+  title: string;
+  description: string;
+  url: string;
+}): JsonLd {
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: title,
+    description,
+    mainEntityOfPage: url,
+    datePublished: PUBLISHED,
+    dateModified: LAST_UPDATED,
+    author:
+      AUTHOR.type === "Organization"
+        ? { "@type": "Organization", name: AUTHOR.name, url: AUTHOR.url }
+        : (AUTHOR as unknown as JsonLd),
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": SITE_ID },
+    citation:
+      "Gregorian leap-year rule per the U.S. Naval Observatory; Earth's tropical year (≈365.2422 days) per the National Institute of Standards and Technology.",
+  };
+}
+
 export function webApplicationDow(): JsonLd {
   return {
     "@type": "WebApplication",

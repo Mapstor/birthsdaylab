@@ -286,7 +286,14 @@ export default async function HomePage({
             <p className="mt-3">
               February 29 is roughly <strong>a quarter as common</strong> as
               any other birthday, because it lands only once every four
-              years. That's the answer almost everyone means when they
+              years (
+              <Link
+                href="/leap-year"
+                className="underline decoration-ink-300 hover:decoration-ink-700"
+              >
+                the leap-year rule
+              </Link>
+              ). That's the answer almost everyone means when they
               search for "rarest birthday," and it's the right one — the
               rarity here is structural, not behavioural.
             </p>

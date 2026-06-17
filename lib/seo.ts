@@ -17,6 +17,7 @@ import {
 } from "./age";
 import { dayOfWeekFor } from "./rarity";
 import { formatProb, pAtLeastTwoShare, parseN } from "./paradox";
+import { isLeapYear, nextLeapYear, parseYearParam } from "./leap";
 
 const DEFAULT_TITLE = "How Rare Is Your Birthday? US Birthday Rarity Tool";
 const DEFAULT_DESC =
@@ -247,6 +248,86 @@ export function buildParadoxMetadata(searchParams: {
 
   const pageUrl = `${SITE_URL}/birthday-paradox?n=${n}`;
   const ogUrl = `${SITE_URL}/birthday-paradox/og?n=${n}`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: pageUrl },
+    openGraph: {
+      type: "article",
+      url: pageUrl,
+      title,
+      description,
+      siteName: SITE_NAME,
+      images: [
+        {
+          url: ogUrl,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogUrl],
+    },
+  };
+}
+
+const LEAP_DEFAULT_TITLE =
+  "When Is the Next Leap Year? + Leap Day Facts";
+const LEAP_DEFAULT_DESC =
+  "The next leap year is 2028. See the leap-year rule (divisible by 4, except century years unless 400), why we have leap years, and how rare a leap-day birthday is (~1 in 1,461).";
+
+export function buildLeapYearMetadata(searchParams: {
+  year?: string | string[];
+}): Metadata {
+  const raw = Array.isArray(searchParams.year)
+    ? searchParams.year[0]
+    : searchParams.year;
+  const y = parseYearParam(raw);
+
+  if (y === null) {
+    return {
+      title: LEAP_DEFAULT_TITLE,
+      description: LEAP_DEFAULT_DESC,
+      alternates: { canonical: `${SITE_URL}/leap-year` },
+      openGraph: {
+        type: "website",
+        url: `${SITE_URL}/leap-year`,
+        title: LEAP_DEFAULT_TITLE,
+        description: LEAP_DEFAULT_DESC,
+        siteName: SITE_NAME,
+        images: [
+          {
+            url: `${SITE_URL}/leap-year/opengraph-image`,
+            width: 1200,
+            height: 630,
+            alt: "When Is the Next Leap Year? — BirthdayLab",
+          },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: LEAP_DEFAULT_TITLE,
+        description: LEAP_DEFAULT_DESC,
+      },
+    };
+  }
+
+  const leap = isLeapYear(y);
+  const title = leap
+    ? `${y} is a leap year — Leap Year Calculator`
+    : `${y} is not a leap year — next leap year ${nextLeapYear(y)}`;
+  const description = leap
+    ? `${y} is a leap year under the Gregorian rule. The next leap year after ${y} is ${nextLeapYear(y)}. See the rule, the century-year twist, and how rare a Feb 29 birthday is.`
+    : `${y} is not a leap year — the next leap year after ${y} is ${nextLeapYear(y)}. See the Gregorian rule, the century-year twist (1900 vs 2000), and how often leap years occur.`;
+
+  const pageUrl = `${SITE_URL}/leap-year?year=${y}`;
+  const ogUrl = `${SITE_URL}/leap-year/og?year=${y}`;
 
   return {
     title,

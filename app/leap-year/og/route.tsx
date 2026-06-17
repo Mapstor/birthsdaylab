@@ -1,0 +1,150 @@
+import { ImageResponse } from "next/og";
+import {
+  branchExplanation,
+  isLeapYear,
+  leapRuleBranch,
+  nextLeapYear,
+  parseYearParam,
+} from "@/lib/leap";
+
+export const runtime = "edge";
+
+const size = { width: 1200, height: 630 };
+
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const year = parseYearParam(searchParams.get("year"));
+
+  if (year === null) {
+    // Fall back to the default OG payload — keep the route honest with the
+    // default opengraph-image.tsx rather than rendering something different.
+    return new ImageResponse(
+      (
+        <div
+          style={{
+            width: "100%",
+            height: "100%",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            alignItems: "center",
+            background: "linear-gradient(135deg, #f5f6f8, #ffe2d9)",
+            color: "#0b0f1a",
+            fontFamily:
+              'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial',
+          }}
+        >
+          <div style={{ display: "flex", fontSize: 88, fontWeight: 700 }}>
+            The next leap year is 2028.
+          </div>
+        </div>
+      ),
+      size
+    );
+  }
+
+  const leap = isLeapYear(year);
+  const branch = leapRuleBranch(year);
+  const next = nextLeapYear(year);
+
+  const headline = leap
+    ? `${year} IS a leap year.`
+    : `${year} is NOT a leap year.`;
+  const sub = leap
+    ? `${branchExplanation(branch, year)} The next leap year after ${year} is ${next}.`
+    : `${branchExplanation(branch, year)} The next leap year after ${year} is ${next}.`;
+
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          padding: 72,
+          background:
+            "linear-gradient(135deg, #f5f6f8 0%, #ffffff 55%, #ffe2d9 100%)",
+          color: "#0b0f1a",
+          fontFamily:
+            'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial',
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 16,
+            fontSize: 28,
+            fontWeight: 600,
+          }}
+        >
+          <div
+            style={{
+              width: 28,
+              height: 28,
+              borderRadius: 999,
+              background: "#ff5a3c",
+              display: "flex",
+            }}
+          />
+          <div style={{ display: "flex" }}>BirthdayLab · Leap Year</div>
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <div
+            style={{
+              display: "flex",
+              fontSize: 32,
+              fontWeight: 600,
+              color: leap ? "#e94a2c" : "#4a5366",
+              letterSpacing: 1,
+              textTransform: "uppercase",
+            }}
+          >
+            {year}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              fontSize: 92,
+              fontWeight: 700,
+              lineHeight: 1.04,
+              letterSpacing: -3,
+              maxWidth: 1080,
+            }}
+          >
+            {headline}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              fontSize: 28,
+              color: "#4a5366",
+              maxWidth: 1080,
+              lineHeight: 1.3,
+            }}
+          >
+            {sub}
+          </div>
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-end",
+            fontSize: 22,
+            color: "#6b7383",
+            width: "100%",
+          }}
+        >
+          <div style={{ display: "flex" }}>birthdaylab.com/leap-year?year={year}</div>
+          <div style={{ display: "flex" }}>USNO · NIST · computed</div>
+        </div>
+      </div>
+    ),
+    size
+  );
+}

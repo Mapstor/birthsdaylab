@@ -42,3 +42,18 @@ export const AUTHOR = {
   name: SITE_NAME,
   url: SITE_URL,
 } as const;
+
+// Leap-year constants. All figures verified in dossiers/leap-year.md.
+// - Earth's tropical year per NIST: 365.2422 (NIST gives 365.24219; we use the
+//   widely-cited 4-decimal form on-page).
+// - Next leap day target: Feb 29, 2028 (UTC midnight).
+// - USNO + NIST cited by NAME ONLY — URL verification failed from the sandbox
+//   and the standing rule is "name without link beats a broken link". If a
+//   canonical URL is ever confirmed, set the constant to that string and the
+//   page will hyperlink the citation automatically.
+export const TROPICAL_YEAR_DAYS = 365.2422;
+export const GREGORIAN_AVG_YEAR_DAYS = 365.2425; // 97 leap years per 400
+export const NEXT_LEAP_TARGET_ISO = "2028-02-29";
+export const NEXT_LEAP_TARGET_MS = Date.UTC(2028, 1, 29);
+export const USNO_LEAP_URL: string | null = null;
+export const NIST_TROPICAL_YEAR_URL: string | null = null;
