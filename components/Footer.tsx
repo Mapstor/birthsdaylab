@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LAST_UPDATED, SITE_NAME } from "@/lib/constants";
+import { LAST_UPDATED, OPERATOR_LEGAL_NAME, SITE_NAME } from "@/lib/constants";
 
 export default function Footer() {
   return (
@@ -50,7 +50,14 @@ export default function Footer() {
       </div>
       <div className="border-t border-ink-100">
         <div className="container-page py-4 text-xs text-ink-500 flex flex-wrap items-center justify-between gap-2">
-          <p>© {new Date().getFullYear()} {SITE_NAME}. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
+            Operated by{" "}
+            <span className="font-medium text-ink-700">
+              {OPERATOR_LEGAL_NAME}
+            </span>
+            .
+          </p>
           <p>Built with verified primary sources. No invented facts.</p>
         </div>
       </div>

@@ -10,6 +10,8 @@ import {
   FTE_ATTRIBUTION,
   FTE_REPO_URL,
   LAST_UPDATED,
+  OPERATOR_JURISDICTION,
+  OPERATOR_LEGAL_NAME,
   PUBLISHED,
   SITE_NAME,
   SITE_URL,
@@ -26,8 +28,14 @@ export function siteGraph(): JsonLd[] {
       "@type": "Organization",
       "@id": ORG_ID,
       name: SITE_NAME,
+      legalName: OPERATOR_LEGAL_NAME,
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/logo.svg`,
+      address: {
+        "@type": "PostalAddress",
+        addressCountry: "SI",
+        addressRegion: OPERATOR_JURISDICTION,
+      },
     },
     {
       "@type": "WebSite",
@@ -37,6 +45,30 @@ export function siteGraph(): JsonLd[] {
       publisher: { "@id": ORG_ID },
     },
   ];
+}
+
+export function webPageNode({
+  type,
+  url,
+  title,
+  description,
+}: {
+  type: "WebPage" | "AboutPage";
+  url: string;
+  title: string;
+  description: string;
+}): JsonLd {
+  return {
+    "@type": type,
+    "@id": `${url}#page`,
+    url,
+    name: title,
+    description,
+    datePublished: PUBLISHED,
+    dateModified: LAST_UPDATED,
+    isPartOf: { "@id": SITE_ID },
+    publisher: { "@id": ORG_ID },
+  };
 }
 
 export function breadcrumbList(

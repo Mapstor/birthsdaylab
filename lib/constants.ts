@@ -43,6 +43,24 @@ export const AUTHOR = {
   url: SITE_URL,
 } as const;
 
+// Operator + trust-page constants. The d.o.o. registered business name is a
+// Raptive requirement (also a trust signal); shown sitewide in the footer
+// plus on /about and /privacy. The Slovenian Information Commissioner is the
+// supervisory authority for GDPR complaints since the operator is in
+// Slovenia. URLs left null per the standing "verify-or-omit" rule — the
+// sandbox cannot reach public-internet hosts to confirm the regulator's URL.
+export const OPERATOR_LEGAL_NAME = "Moving Data Systems, d.o.o.";
+export const OPERATOR_JURISDICTION = "Slovenia, EU";
+export const OPERATOR_CONTACT_EMAIL = "hello@birthdaylab.com";
+export const SUPERVISORY_AUTHORITY = {
+  /** English form used in body prose. */
+  nameEn: "Slovenian Information Commissioner",
+  /** Slovenian form so a Slovenian visitor can find the right office. */
+  nameSl: "Informacijski pooblaščenec",
+  /** Null per the standing rule — name without link beats a broken link. */
+  url: null as string | null,
+} as const;
+
 // Birthday-twins population constants. Verified in
 // dossiers/birthday-twins.md §3. Framed as approximate — every number on
 // /birthday-twins is a population-derived estimate.

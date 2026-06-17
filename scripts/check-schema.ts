@@ -230,6 +230,26 @@ function validateLdNode(ctx: string, node: LdNode): void {
         );
       }
       break;
+    case "WebPage":
+    case "AboutPage":
+      checkRequired(ctx, node, [
+        "name",
+        "url",
+        "datePublished",
+        "dateModified",
+        "publisher",
+        "isPartOf",
+      ]);
+      if (!isAbsoluteUrl(node.url)) errors.push(`${ctx}.url: must be absolute`);
+      if (!isIsoDate(node.datePublished))
+        errors.push(`${ctx}.datePublished: must be ISO date`);
+      if (!isIsoDate(node.dateModified))
+        errors.push(`${ctx}.dateModified: must be ISO date`);
+      checkForbidden(ctx, node, ["aggregateRating", "review"]);
+      break;
+    case "PostalAddress":
+      // Validated inside Organization.
+      break;
     case "Article":
       checkRequired(ctx, node, [
         "headline",
