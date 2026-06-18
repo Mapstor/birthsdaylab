@@ -94,10 +94,14 @@ export default function RarityTool({
             Enter your birthday
           </h2>
           <p className="mt-1 text-sm text-ink-500">
-            We'll rank it among the 365 dates that occur every year — with
-            February 29 set apart as the 366th — using 85.4 million U.S.
-            births (1994–2014). Year is optional, used only for the
-            weekday.
+            We'll rank it against the other 365 dates of the year — with
+            February 29 set apart as the 366th — using{" "}
+            <strong className="font-semibold text-ink-700">
+              85.4 million U.S. births
+            </strong>
+            , the most complete public record of when Americans are born by
+            date (CDC/NCHS + SSA via FiveThirtyEight, 1994–2014). Year is
+            optional, used only for the weekday.
           </p>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-3">

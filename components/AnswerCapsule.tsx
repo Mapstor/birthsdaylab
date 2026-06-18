@@ -26,12 +26,21 @@ export default function AnswerCapsule() {
           <p className="lede">
             The most common birthday in the United States is{" "}
             <strong>September 9</strong>, and the rarest is{" "}
-            <strong>February 29</strong> — but among the other 365 dates, the
+            <strong>February 29</strong> — among the other 365 dates, the
             least common day to be born on is <strong>December 25</strong>.
-            These rankings come from{" "}
-            <strong>85.4 million U.S. births</strong> recorded between{" "}
-            <strong>1994 and 2014</strong> (FiveThirtyEight, from CDC/NCHS and
-            Social Security Administration data).
+            The rankings come from{" "}
+            <strong>85.4 million U.S. births</strong> — the most complete
+            public record of when Americans are born by calendar date,
+            compiled from CDC/NCHS and Social Security Administration
+            records (1994–2014, via FiveThirtyEight, CC BY 4.0).
+          </p>
+          <p className="mt-3 text-base leading-relaxed text-ink-800">
+            Exact date-of-birth counts aren't available in CDC's public
+            natality data — they're held in restricted-use files for
+            confidentiality — so this 21-year series remains the most
+            granular public record of when Americans are born by date.
+            The relative rankings are stable across decades, so the
+            ordering doesn't go stale.
           </p>
           <p className="mt-3 text-base leading-relaxed text-ink-800">
             On a typical day about <strong>{mean.toLocaleString()}</strong>{" "}

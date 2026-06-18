@@ -147,10 +147,11 @@ export default async function HomePage({
           </p>
           <h1 className="mt-2 h1-hero">How rare is your birthday?</h1>
           <p className="mt-4 lede mx-auto max-w-2xl">
-            Rank your date among the 365 dates that occur every year — and
-            see how February 29, the 366th, sits apart — using{" "}
-            <strong>{totalBirths.toLocaleString()}</strong> U.S. births
-            recorded between 1994 and 2014.
+            Rank your date against the 365 dates of the year — see how
+            February 29, the 366th, sits apart — using{" "}
+            <strong>{totalBirths.toLocaleString()} U.S. births</strong>, the
+            most complete public record of when Americans are born by
+            calendar date (CDC/NCHS + SSA, 1994–2014).
           </p>
         </div>
       </section>

@@ -10,6 +10,15 @@ type Props = {
   /** Override the default body-context aria description. */
   ariaDescription?: string;
   className?: string;
+  /** External stage gate for the line + area + annotations. When undefined
+   *  (the body-chart caller), falls back to the internal useScrollReveal
+   *  boolean — behavior unchanged. The reveal-result caller passes
+   *  `stage >= 2` to choreograph the line draw separately from the marker. */
+  lineRevealed?: boolean;
+  /** External stage gate for the user's marker. When undefined, falls back
+   *  to the internal useScrollReveal boolean. The reveal-result caller
+   *  passes `stage >= 3` so the marker drops AFTER the line completes. */
+  markerRevealed?: boolean;
 };
 
 /**
@@ -29,6 +38,8 @@ export default function DistributionCurveSVG({
   markedDate,
   ariaDescription,
   className,
+  lineRevealed,
+  markerRevealed,
 }: Props) {
   const W = 1000;
   const H = 360;
@@ -100,7 +111,13 @@ export default function DistributionCurveSVG({
   const containerRef = useRef<HTMLDivElement>(null);
   // If a markedDate is set, the chart is shown as a result reveal —
   // skip the scroll-in animation (user already triggered the result).
-  const revealed = useScrollReveal(containerRef, { skip: !!markedDate });
+  const internalRevealed = useScrollReveal(containerRef, {
+    skip: !!markedDate,
+  });
+  // External stage gates win when provided (the result reveal); otherwise
+  // both line and marker share the internal scroll-reveal state.
+  const lineShown = lineRevealed ?? internalRevealed;
+  const markerShown = markerRevealed ?? internalRevealed;
 
   return (
     <figure ref={containerRef} className={className}>
@@ -156,7 +173,7 @@ export default function DistributionCurveSVG({
           fill="#13a3b3"
           fillOpacity={0.14}
           style={{
-            opacity: revealed ? 1 : 0,
+            opacity: lineShown ? 1 : 0,
             transition: "opacity 900ms cubic-bezier(0.22, 1, 0.36, 1)",
             transitionDelay: "200ms",
           }}
@@ -171,7 +188,7 @@ export default function DistributionCurveSVG({
           strokeLinecap="round"
           style={{
             strokeDasharray: LINE_LEN,
-            strokeDashoffset: revealed ? 0 : LINE_LEN,
+            strokeDashoffset: lineShown ? 0 : LINE_LEN,
             transition:
               "stroke-dashoffset 1400ms cubic-bezier(0.22, 1, 0.36, 1)",
           }}
@@ -204,7 +221,7 @@ export default function DistributionCurveSVG({
         {/* Annotated peaks/dips — fade in after the line draws. */}
         <g
           style={{
-            opacity: revealed ? 1 : 0,
+            opacity: lineShown ? 1 : 0,
             transition: "opacity 600ms ease",
             transitionDelay: "1100ms",
           }}
@@ -234,14 +251,17 @@ export default function DistributionCurveSVG({
           })}
         </g>
 
-        {/* Marked date (user input) — fades and slides in when set. */}
+        {/* Marked date (user input) — fades and slides in when set. The
+            choreographed result reveal passes markerRevealed=true at stage 3,
+            AFTER the line completes drawing (~1820ms vs the line's ~1760ms
+            completion) — so the marker never lands in not-yet-drawn space. */}
         {markedPt && (
           <g
             style={{
-              opacity: revealed ? 1 : 0,
-              transform: revealed ? "translateY(0)" : "translateY(-8px)",
+              opacity: markerShown ? 1 : 0,
+              transform: markerShown ? "translateY(0)" : "translateY(-8px)",
               transition:
-                "opacity 600ms ease 200ms, transform 600ms cubic-bezier(0.22, 1, 0.36, 1) 200ms",
+                "opacity 360ms ease, transform 360ms cubic-bezier(0.22, 1, 0.36, 1)",
             }}
           >
             <line
