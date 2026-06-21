@@ -16,7 +16,16 @@
 
 ## 3. Verified facts & figures
 - **Life expectancy anchors (period, 2023):** at birth M 75.79 / F 81.06; age 18 → 58.6 / 63.7 more yrs; age 30 → 47.5 / 52.1; age 40 → 38.6 / 42.6; age 50 → 29.9 / 33.5; age 65 → 18.1 / 20.7; age 80 → 8.5 / 9.8. (Full table in the CSV.)
-- **Survival-to-age (per 100,000 born):** reach 65 → 79,084 men (79.1%) / 87,399 women (87.4%); reach 90 → 19,063 men (19.1%) / 30,504 women (30.5%). Prose hook: "the older you already are, the older you're expected to reach — a 65-year-old man averages 18 more years (to ~83), well past the 75.8 figure quoted at birth."
+- **Survival-to-age (per 100,000 born) — full milestone series read off the vendored CSV (SSA Period Life Table 2023):**
+  - reach 50 → 91,126 men (91.1%) / 95,269 women (95.3%)
+  - reach 65 → 79,084 men (79.1%) / 87,399 women (87.4%)
+  - reach 75 → 62,797 men (62.8%) / 75,248 women (75.2%)
+  - reach 80 → 50,785 men (50.8%) / 64,606 women (64.6%)
+  - reach 85 → 35,529 men (35.5%) / 49,469 women (49.5%)
+  - reach 90 → 19,063 men (19.1%) / 30,504 women (30.5%)
+  - reach 100 → 999 men (1.0%) / 2,758 women (2.8%)
+- **Median age the original cohort reaches** (linear interpolation between the two ages bracketing lx = 50,000, derived from the same CSV): about **80 for men** (computed 80.28) and about **85 for women** (computed 84.84). Anchored at ±1 yr on each side in the build.
+- Prose hook: "the older you already are, the older you're expected to reach — a 65-year-old man averages 18 more years (to ~83), well past the 75.8 figure quoted at birth."
 - **Age-reckoning example (verified):** a person born December 2000 was, in late 2022, 22 by international age, 23 by counting age, and 24 by Korean age.
 - **Computation facts:** months have 28–31 days and years 365/366, so age must be computed by borrowing across actual month lengths, not by dividing total days by 365.25. The leap-day (Feb 29) "leapling" born has a birthday only once every 4 years on the calendar, though they age normally (in common law / most jurisdictions they're treated as having a birthday on Feb 28 or Mar 1 in common years for legal-age purposes — frame generally, note it varies).
 

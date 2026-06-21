@@ -3,6 +3,8 @@ import Link from "next/link";
 import AgeAnswerCapsule from "@/components/age/AgeAnswerCapsule";
 import AgeTool from "@/components/age/AgeTool";
 import LifeExpectancyCurveSVG from "@/components/age/LifeExpectancyCurveSVG";
+import SurvivorCurveSVG from "@/components/age/SurvivorCurveSVG";
+import SexGapCurveSVG from "@/components/age/SexGapCurveSVG";
 import AgeReckoningTimelineSVG from "@/components/age/AgeReckoningTimelineSVG";
 import {
   type DateParts,
@@ -222,6 +224,19 @@ export default async function AgeCalculatorPage({
               age likely to live for, on average?" — and a population
               average is precisely what it is, never a personal prediction.
             </p>
+
+            <h3 id="life-expectancy-at-your-age" className="h3-sub mt-8">
+              Life expectancy at your age
+            </h3>
+            <p className="mt-3">
+              The life-expectancy curve below comes from the 2023 SSA
+              table. Men's line starts at about 76 average remaining years
+              at birth and women's at about 81; both fall as age advances,
+              but never reach zero — the remaining-years figure stays
+              positive at every age in the table because, demographically,
+              someone is always still expected to live for some
+              non-trivial number of additional years.
+            </p>
             {/* Body LE curve only when no deep-link result is active. The
                 result block carries the marked version when one is — showing
                 both is redundant. */}
@@ -230,37 +245,139 @@ export default async function AgeCalculatorPage({
                 ariaDescription="Life expectancy by age, U.S., 2023. The men's line starts at about 76 and the women's at about 81; both fall through middle age and converge in the high 80s and 90s. The lines do not reach zero; remaining years is always a positive number."
               />
             )}
+
+            <h3 id="how-long" className="h3-sub mt-8">
+              How long does the typical American live?
+            </h3>
+            <p className="mt-3">
+              <strong>Most people born today live well into their 80s.</strong>{" "}
+              The 2023 SSA period table tracks 100,000 newborns of each
+              sex through every age. By 50, more than 95,000 of each
+              cohort are still living. By 65,{" "}
+              <strong>
+                {LIFE.rows[65].maleSurv.toLocaleString()}
+              </strong>{" "}
+              American men and{" "}
+              <strong>
+                {LIFE.rows[65].femaleSurv.toLocaleString()}
+              </strong>{" "}
+              American women remain.
+            </p>
+            <p>
+              By around 80, about half the original cohort is still
+              living. The median expected lifespan, the age at which half
+              the original cohort is still alive, is about{" "}
+              <strong>{Math.round(LIFE.survival.medianMaleAge)}</strong>{" "}
+              for men and{" "}
+              <strong>{Math.round(LIFE.survival.medianFemaleAge)}</strong>{" "}
+              for women, well above the at-birth life-expectancy quotes of
+              75.8 and 81.1.
+            </p>
+            {!initialResult && <SurvivorCurveSVG />}
             <p className="mt-4">
-              The curve falls — but it falls slower than the calendar
-              advances. That's the counter-intuitive fact at the heart of
-              this whole section. A baby boy born in 2023 averages 75.79
-              more years of life.
+              The full milestone series is in the table below. Read down a
+              column to see how each cohort thins through the decades;
+              read across a row to compare men and women at the same age.
+            </p>
+            <div className="mt-4 overflow-x-auto">
+              <table className="data-table">
+                <caption className="sr-only">
+                  Survivors per 100,000 American newborns by exact age,
+                  with percentage of the original cohort still living,
+                  from the SSA 2023 period life table.
+                </caption>
+                <thead>
+                  <tr>
+                    <th>Reach age</th>
+                    <th className="text-right">Men (out of 100k)</th>
+                    <th className="text-right">% of cohort</th>
+                    <th className="text-right">Women (out of 100k)</th>
+                    <th className="text-right">% of cohort</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[50, 65, 75, 80, 85, 90, 100].map((age) => {
+                    const r = LIFE.rows[age];
+                    return (
+                      <tr key={age}>
+                        <td className="font-medium tabular-nums">{age}</td>
+                        <td className="text-right tabular-nums">
+                          {r.maleSurv.toLocaleString()}
+                        </td>
+                        <td className="text-right tabular-nums">
+                          {(r.maleSurv / 1000).toFixed(1)}%
+                        </td>
+                        <td className="text-right tabular-nums">
+                          {r.femaleSurv.toLocaleString()}
+                        </td>
+                        <td className="text-right tabular-nums">
+                          {(r.femaleSurv / 1000).toFixed(1)}%
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="expected-remaining" className="h3-sub mt-8">
+              Why expected remaining rises with current age
+            </h3>
+            <p className="mt-3">
+              The at-birth figure of <strong>75.8 years</strong> for
+              American men averages in <em>everyone</em> — including
+              infant mortality and the full range of risks across a
+              lifetime. Conditional on having already reached your current
+              age, the average expected lifespan rises.
             </p>
             <p>
-              A 65-year-old man averages 18.12 more years — a projected
-              total of about 83, well past the 75.8 figure quoted at birth.
-              The "at birth" figure is dragged down by everyone who didn't
-              make it to 65; the "at 65" figure isn't. Older ages condition
-              on the survival you already have.
+              At 65, the average American man can expect to reach about{" "}
+              <strong>83</strong>. At 80, the average is closer to{" "}
+              <strong>88</strong>. The same pattern holds, slightly
+              higher, for women.
             </p>
             <p>
-              Survival to a given age tells the same story from the other
-              side. About <strong>{Math.round(LIFE.survival.age65.malePct)}%</strong> of
-              men and{" "}
-              <strong>{Math.round(LIFE.survival.age65.femalePct)}%</strong>{" "}
-              of women born in 2023 are projected to reach 65 (per 100,000
-              born: {LIFE.rows[65].maleSurv.toLocaleString()} and{" "}
-              {LIFE.rows[65].femaleSurv.toLocaleString()} respectively).
-              About <strong>{Math.round(LIFE.survival.age90.malePct)}%</strong>{" "}
-              of men and{" "}
-              <strong>{Math.round(LIFE.survival.age90.femalePct)}%</strong>{" "}
-              of women are projected to reach 90 (
-              {LIFE.rows[90].maleSurv.toLocaleString()} and{" "}
-              {LIFE.rows[90].femaleSurv.toLocaleString()} per 100,000).
+              This is a survival-selection effect, not a personal
+              forecast. It's the demographic way of saying that the next
+              decade of life, for anyone already at it, is statistically
+              less eventful than the first decade was for the original
+              cohort. The life-expectancy curve falls as the calendar
+              advances, but it falls more slowly than the calendar does —
+              the gap between "expected remaining years" and "years
+              remaining until you'd reach the at-birth figure" widens
+              with every birthday.
             </p>
-            <p>
-              These are population averages on a 2023 mortality basis. They
-              describe a cohort, not you.
+
+            <h3 id="sex-gap" className="h3-sub mt-8">
+              Why women outlive men, and the gap that narrows
+            </h3>
+            <p className="mt-3">
+              American women have a longer average lifespan than American
+              men at every age in the 2023 SSA table. The gap is widest
+              at birth — about <strong>5.3 years</strong> — and narrows
+              monotonically across the decades. By age 65 the gap is
+              about 2.5 years; by age 90 it's down to roughly 1.3 years.
+              At every age, the women's life-expectancy curve runs above
+              the men's; the chart below subtracts one from the other to
+              show that single gap directly.
+            </p>
+            {!initialResult && <SexGapCurveSVG />}
+            <p className="mt-4">
+              The data on its own doesn't explain the gap — it shows it.
+              Demographers cite a mix of biological factors (the X
+              chromosome, hormonal effects on cardiovascular risk),
+              behavioural factors (occupational hazards, smoking and
+              alcohol patterns across cohorts), and risk exposure
+              (homicide, accident, military service) that have all
+              tracked differently for men and women in the cohorts the
+              2023 period table averages over. None of these is a
+              prediction for any individual.
+            </p>
+
+            <p className="mt-6 text-sm text-ink-500">
+              All figures in this section are population averages on a
+              2023 mortality basis. They describe cohorts, not
+              individuals.
             </p>
           </section>
 
@@ -317,12 +434,15 @@ export default async function AgeCalculatorPage({
             Security Administration's <strong>2023 period life table</strong>{" "}
             (published in the 2026 Trustees Report and vendored into the
             site under U.S. Government public-domain release). The build
-            runs a sanity gate against the dossier-verified anchors —
-            ages 0, 18, 30, 40, 50, 65 and 80 plus survivors at 65 and 90 —
-            and refuses to ship if any drifts beyond ±0.1 years on a life
-            expectancy or ±0.1% on a survivor count. As of this page's last
-            review, every anchor matches the SSA source to better than
-            ±0.05.
+            runs a sanity gate against the dossier-verified anchors — life
+            expectancies at ages 0, 18, 30, 40, 50, 65 and 80; survivors
+            per 100,000 at the milestone ages 50, 65, 75, 80, 85, 90 and
+            100 for both sexes; and the interpolated median-survival age
+            (where the survivor curve crosses 50,000) — and refuses to
+            ship if any drifts beyond ±0.1 years on a life expectancy,
+            ±0.1% on a survivor count, or ±1 year on the median-survival
+            age. As of this page's last review, all anchors pass at
+            ≤0.3 of their tolerance.
           </p>
           <p className="mt-3 prose-body">
             The life table is a <strong>period</strong> table, not a cohort

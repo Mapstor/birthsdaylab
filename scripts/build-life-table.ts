@@ -90,10 +90,40 @@ abs("Age 65 male LE", 18.1, at(65).maleLE);
 abs("Age 65 female LE", 20.7, at(65).femaleLE);
 abs("Age 80 male LE", 8.5, at(80).maleLE);
 abs("Age 80 female LE", 9.8, at(80).femaleLE);
+rel("Survivors to 50, male", 91126, at(50).maleSurv);
+rel("Survivors to 50, female", 95269, at(50).femaleSurv);
 rel("Survivors to 65, male", 79084, at(65).maleSurv);
 rel("Survivors to 65, female", 87399, at(65).femaleSurv);
+rel("Survivors to 75, male", 62797, at(75).maleSurv);
+rel("Survivors to 75, female", 75248, at(75).femaleSurv);
+rel("Survivors to 80, male", 50785, at(80).maleSurv);
+rel("Survivors to 80, female", 64606, at(80).femaleSurv);
+rel("Survivors to 85, male", 35529, at(85).maleSurv);
+rel("Survivors to 85, female", 49469, at(85).femaleSurv);
 rel("Survivors to 90, male", 19063, at(90).maleSurv);
 rel("Survivors to 90, female", 30504, at(90).femaleSurv);
+rel("Survivors to 100, male", 999, at(100).maleSurv);
+rel("Survivors to 100, female", 2758, at(100).femaleSurv);
+
+// ---------- Median-survival age — linear interpolation where lx crosses 50,000 ----------
+function medianAge(getSurv: (r: Row) => number): number {
+  // Find the first row whose survivor count drops below 50,000; interpolate
+  // linearly between that row and the previous one.
+  for (let i = 1; i < rows.length; i++) {
+    const prev = getSurv(rows[i - 1]);
+    const cur = getSurv(rows[i]);
+    if (prev > 50_000 && cur <= 50_000) {
+      return rows[i - 1].age + (prev - 50_000) / (prev - cur);
+    }
+  }
+  // If we never crossed 50,000 within the table (impossible at age 100 in
+  // 2023 data), the median is past the table — clamp to the max age.
+  return rows[rows.length - 1].age;
+}
+const medianMaleAge = medianAge((r) => r.maleSurv);
+const medianFemaleAge = medianAge((r) => r.femaleSurv);
+abs("Median-survival age, male", 80, medianMaleAge, 1.0);
+abs("Median-survival age, female", 85, medianFemaleAge, 1.0);
 
 let failed = 0;
 for (const a of anchors) {
@@ -121,15 +151,22 @@ if (failed > 0) {
 
 // ---------- Survivor percentages for prose convenience ----------
 const total = at(0).maleSurv; // 100,000
+function pctsAt(age: number) {
+  return {
+    malePct: (at(age).maleSurv / total) * 100,
+    femalePct: (at(age).femaleSurv / total) * 100,
+  };
+}
 const survival = {
-  age65: {
-    malePct: (at(65).maleSurv / total) * 100,
-    femalePct: (at(65).femaleSurv / total) * 100,
-  },
-  age90: {
-    malePct: (at(90).maleSurv / total) * 100,
-    femalePct: (at(90).femaleSurv / total) * 100,
-  },
+  age50: pctsAt(50),
+  age65: pctsAt(65),
+  age75: pctsAt(75),
+  age80: pctsAt(80),
+  age85: pctsAt(85),
+  age90: pctsAt(90),
+  age100: pctsAt(100),
+  medianMaleAge,
+  medianFemaleAge,
 };
 
 // ---------- Write output ----------

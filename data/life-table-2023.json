@@ -11,7 +11,7 @@
     "attribution": "Life-expectancy figures: SSA Period Life Table, 2023 (2026 Trustees Report).",
     "note": "Period basis — assumes 2023 mortality rates hold for life. Population average for the Social Security area; not a personal prediction."
   },
-  "generated": "2026-06-15",
+  "generated": "2026-06-21",
   "maxAge": 100,
   "rows": [
     {
@@ -723,13 +723,35 @@
     }
   ],
   "survival": {
+    "age50": {
+      "malePct": 91.12599999999999,
+      "femalePct": 95.269
+    },
     "age65": {
       "malePct": 79.084,
       "femalePct": 87.399
     },
+    "age75": {
+      "malePct": 62.797000000000004,
+      "femalePct": 75.248
+    },
+    "age80": {
+      "malePct": 50.785000000000004,
+      "femalePct": 64.606
+    },
+    "age85": {
+      "malePct": 35.528999999999996,
+      "femalePct": 49.469
+    },
     "age90": {
       "malePct": 19.063,
       "femalePct": 30.503999999999998
-    }
+    },
+    "age100": {
+      "malePct": 0.9990000000000001,
+      "femalePct": 2.758
+    },
+    "medianMaleAge": 80.2778761061947,
+    "medianFemaleAge": 84.84327036599764
   }
 }
