@@ -26,6 +26,24 @@
 - 2025 provisional: **3,606,400** (−1%; the uptick didn't hold).
 - 2024 is roughly **16% below the 2007 peak**.
 
+**Historical-event overlays on the chart (commit a).** Each event is anchored to a CSV value the build script gates exactly — the chart annotation is a label over a real number, not a free-floating claim.
+
+| Year(s) | Annotation kind | Label on chart | Anchored CSV value |
+|---|---|---|---|
+| 1918–1919 | band | "1918-19 flu" | 1918 births = **2,948,000** (exact) |
+| 1936 | (reference only — Depression trough, not labelled on chart) | — | 1936 births = **2,355,000** (exact) |
+| 1942–1947 | band | "WWII / Baby Boom start" | 1946 post-WWII rebound births = **3,411,000** (exact) |
+| 1957 | point | "1957 · Baby Boom peak" | 1957 births ≈ 4,300,000 (existing anchor) |
+| 1972 | point | "1972 · below replacement" | TFR (not in CSV, sourced prose: 2.01 — first year below 2.1) |
+| 1973 | point | "1973 · 1970s trough" | existing anchor |
+| 1990 | point | "1990 · echo boom" | existing anchor |
+| 2007 | point | "2007 · all-time peak" | existing anchor |
+| 2008–2010 | band | "2008-10 recession decline" | 2008 births = **4,247,694** (exact) — first post-peak year |
+| 2020 | point | "2020 · COVID dip" | 2019 births = **3,747,540**; 2020 = **3,613,647**; 2019→2020 delta = **−133,893** (exact) |
+| 2023 | point | "2023" | existing anchor |
+
+All event anchors gated in `scripts/build-birth-rate-trends.ts` at exact equality; the build refuses to ship if any drifts. Total anchor count: **17** (10 existing + 7 new for commit (a)).
+
 **Total fertility rate (TFR, births per woman):**
 - 1957 peak 3.77 → **fell below the 2.1 replacement level in 1972** and has stayed below ever since → 2.12 in 2007 (last at replacement) → **1.62 in 2023, a record low** (~1.60 in 2024).
 

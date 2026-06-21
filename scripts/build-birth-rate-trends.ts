@@ -128,6 +128,24 @@ const peakDrop =
   ((get(2007).births - get(2024).births) / get(2007).births) * 100;
 approxPp("2024 below 2007 peak (% pp)", 16, peakDrop, 1);
 
+// ─── Event-overlay anchors (commit a) ──────────────────────────────
+// These ground the historical-event annotations on the chart against
+// the CSV's own values, so a typo in the CSV that shifted one of these
+// would fail the build before shipping the chart.
+//
+// All values exact from the vendored CSV; no derivations beyond the
+// 2019→2020 delta.
+exact("Births 1918 (flu pandemic year)", 2_948_000, get(1918).births);
+exact("Births 1936 (Depression trough)", 2_355_000, get(1936).births);
+exact("Births 1946 (post-WWII rebound)", 3_411_000, get(1946).births);
+exact("Births 2008 (post-peak decline starts)", 4_247_694, get(2008).births);
+exact("Births 2019 (pre-COVID)", 3_747_540, get(2019).births);
+exact("Births 2020 (COVID year)", 3_613_647, get(2020).births);
+
+// Derived: COVID-year drop (2019 → 2020) ≈ −133,893 births.
+const covidDelta = get(2020).births - get(2019).births;
+exact("2019→2020 COVID delta (births)", -133_893, covidDelta);
+
 // Coverage check — series spans at least 1909 through 2025.
 if (yearMin > 1909) throw new Error(`Series starts at ${yearMin}, expected ≤1909`);
 if (yearMax < 2025) throw new Error(`Series ends at ${yearMax}, expected ≥2025`);

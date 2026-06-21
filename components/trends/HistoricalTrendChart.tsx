@@ -31,14 +31,25 @@ import { useScrollReveal } from "@/components/anim/useScrollReveal";
 
 type Series = "births" | "gfr";
 
-type Anno = { year: number; label: string; align: "above" | "below" };
+type Anno =
+  | { kind: "point"; year: number; label: string; align: "above" | "below" }
+  | { kind: "band"; yearStart: number; yearEnd: number; label: string };
 
 const ANNOTATIONS: Anno[] = [
-  { year: 1957, label: "1957 · Baby Boom peak", align: "above" },
-  { year: 1973, label: "1973 · 1970s trough", align: "below" },
-  { year: 1990, label: "1990 · echo boom", align: "above" },
-  { year: 2007, label: "2007 · all-time peak", align: "above" },
-  { year: 2023, label: "2023", align: "below" },
+  // Point annotations — existing landmarks + 1972 below-replacement + 2020 COVID dip.
+  { kind: "point", year: 1957, label: "1957 · Baby Boom peak", align: "above" },
+  { kind: "point", year: 1972, label: "1972 · below replacement", align: "below" },
+  { kind: "point", year: 1973, label: "1973 · 1970s trough", align: "below" },
+  { kind: "point", year: 1990, label: "1990 · echo boom", align: "above" },
+  { kind: "point", year: 2007, label: "2007 · all-time peak", align: "above" },
+  { kind: "point", year: 2020, label: "2020 · COVID dip", align: "below" },
+  { kind: "point", year: 2023, label: "2023", align: "below" },
+  // Band annotations — events that affect a multi-year window. Rendered as
+  // soft vertical shaded strips behind the line, with a label rotated up
+  // top of the band.
+  { kind: "band", yearStart: 1918, yearEnd: 1919, label: "1918-19 flu" },
+  { kind: "band", yearStart: 1942, yearEnd: 1947, label: "WWII / Baby Boom start" },
+  { kind: "band", yearStart: 2008, yearEnd: 2010, label: "2008-10 recession decline" },
 ];
 
 const W = 1000;
@@ -243,9 +254,14 @@ export default function HistoricalTrendChart() {
           Line chart of U.S. births from {yMin} to {yMax}, with a toggle
           to view the general fertility rate (births per 1,000 women aged
           15–44). Births peak at 4,316,233 in 2007 and decline to about
-          3.6 million by the mid-2020s. 2025 is provisional. Use the
-          arrow keys, Home, End, or pointer to scrub the curve and read
-          any year's value.
+          3.6 million by the mid-2020s. Historical events are overlaid as
+          shaded bands (1918-19 flu pandemic, WWII and the Baby Boom
+          start from 1942 to 1947, 2008-10 post-recession decline) and
+          point markers (1957 Baby Boom peak, 1972 below-replacement
+          crossing, 1973 trough, 1990 echo boom, 2007 all-time peak,
+          2020 COVID dip, 2023). 2025 is provisional. Use the arrow
+          keys, Home, End, or pointer to scrub the curve and read any
+          year's value.
         </desc>
 
         {/* Y gridlines + labels */}
@@ -324,14 +340,56 @@ export default function HistoricalTrendChart() {
           />
         )}
 
-        {/* Annotations — fade in after the line draws */}
+        {/* Band annotations — soft vertical shaded strips behind the line.
+            Drawn BEFORE the line so they sit underneath. */}
+        <g
+          style={{
+            opacity: revealed ? 1 : 0,
+            transition: "opacity 700ms ease 1100ms",
+          }}
+        >
+          {ANNOTATIONS.filter(
+            (a): a is Extract<Anno, { kind: "band" }> => a.kind === "band"
+          ).map((a) => {
+            const x1 = xOf(a.yearStart);
+            const x2 = xOf(a.yearEnd);
+            const bandW = x2 - x1;
+            return (
+              <g key={`band-${a.yearStart}-${a.yearEnd}`}>
+                <rect
+                  x={x1}
+                  y={PAD.top}
+                  width={bandW}
+                  height={innerH}
+                  fill="#9aa1ae"
+                  fillOpacity={0.12}
+                />
+                <text
+                  x={x1 + bandW / 2}
+                  y={PAD.top + 12}
+                  textAnchor="middle"
+                  fontSize={10}
+                  fontWeight={600}
+                  fill="#4b5160"
+                  fontFamily="ui-sans-serif, system-ui"
+                >
+                  {a.label}
+                </text>
+              </g>
+            );
+          })}
+        </g>
+
+        {/* Point annotations — fade in after the line draws */}
         <g
           style={{
             opacity: revealed ? 1 : 0,
             transition: "opacity 600ms ease 1300ms",
           }}
         >
-          {ANNOTATIONS.map((a) => {
+          {ANNOTATIONS.filter(
+            (a): a is Extract<Anno, { kind: "point" }> => a.kind === "point"
+          ).map((a) => {
             const r = TRENDS.rows.find((row) => row.year === a.year);
             if (!r) return null;
             const value = series === "births" ? r.births : r.gfr;
@@ -340,7 +398,7 @@ export default function HistoricalTrendChart() {
             const y = yOf(value);
             const ly = a.align === "above" ? y - 14 : y + 22;
             return (
-              <g key={a.year}>
+              <g key={`point-${a.year}`}>
                 <circle cx={x} cy={y} r={3.5} fill="#0e6b78" />
                 <text
                   x={x}
