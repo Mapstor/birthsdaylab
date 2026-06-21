@@ -28,6 +28,29 @@
 - Mechanism (NCHS DB-200): scheduled inductions and cesareans cluster on weekdays; almost none are booked on weekends/holidays — the same effect behind the holiday dips on `/`.
 - Day-of-week math fact: any given calendar date falls on different weekdays across years; the Gregorian calendar repeats on a 400-year cycle, so dates are slightly more likely to fall on some weekdays than others over the long run (a minor curiosity, explain simply).
 
+**Per-year weekend-gap evolution (NEW — computed from the same raw FTE CSVs that drive `build-rarity-data.ts`, re-aggregated per-year).** The gap **widened** across the 1994–2014 window, lining up with the documented rise in scheduled deliveries over the same period. This is a real, statistically robust trend (Δ early-vs-late = +8.6 pp = 2× the year-to-year stdev; R² = 0.77 on a linear fit) — the OPPOSITE finding from `/birth-month`'s seasonal-stability section, where the trend was within noise.
+
+| Window | Mean gap |
+|---|---|
+| 1994 | 26.63% |
+| 2009 peak | 38.88% |
+| 2014 | 35.55% |
+| **21-year mean** | **34.22%** |
+| Range | 26.63% (1994) → 38.88% (2009) |
+| Stdev (year-to-year) | 4.22 pp |
+| Early-7 (1994–2000) | 29.00% |
+| Late-7 (2008–2014) | 37.63% |
+| **Δ early → late** | **+8.63 pp** (2× stdev — robust) |
+| Linear slope | +0.60 pp/year |
+| Linear intercept (1994) | 28.25% |
+| R² | 0.77 |
+
+**Mechanism alignment, NOT causation (integrity lock).** The widening lines up with the documented rise in elective scheduling over the same period — NCHS reports the U.S. cesarean rate rose from ~21% in 1996 to a 2009 peak of ~32.9%, then plateaued/slightly declined; induction followed a similar arc. Both peaked around 2009 — the same peak year as the weekend gap's. **CAUSATION LOCK on the page: do NOT use "caused," "because of," or "driven by" applied to the gap-widening. Use only "aligns with," "lines up with," "same peak year," "the relationship is alignment, not causation."** A single observational time-series + a plausible mechanism is correlation, not proof. NCHS DB-200 stays the cited mechanism; the temporal alignment extends that citation honestly without claim drift.
+
+**Post-2010 plateau (honesty caveat).** The gap peaked around 2009-2010 at ~38.9% and slightly narrowed to ~35.6% by 2014 — the U.S. cesarean rate's small post-2009 decline tracks the same shape. The linear trendline on the chart summarizes direction; a peak callout at 2009 keeps the peak-and-plateau shape visible so the chart doesn't oversimplify into "widening forever."
+
+**Cross-consistency anchor.** 21-year mean gap (per-year computation) = 34.22% — must match the existing static rarity-data anchor "weekends average ~34% fewer" within ±0.5pp. Build fails if they drift apart.
+
 ## 4. The narrative (prose-able — 3–4 sentence paragraphs)
 - **Capsule (draft):** "Enter your date of birth and this tool tells you the exact day of the week you were born. It also shows something most people don't expect: in the US, far more babies are born on weekdays than weekends — Tuesday is the busiest day (about 12,800 births), while Sunday is the quietest (about 7,600), roughly 40% fewer. The reason is scheduling, not nature."
 - **What day were you born:** the tool answers it; explain briefly how weekday-of-date is computed.
@@ -66,8 +89,17 @@
 - Depth: tight, ~1,400–1,800 words — this is a focused tool page, not a hub. Do NOT pad; the substance is the weekday data + the why. (Per content rules: utilities get tight excellent pages.)
 
 ## 10. QA Gate sign-off
-- [x] weekday data from the vendored FiveThirtyEight set (our own computation)  [x] mechanism cited NCHS DB-200
+- [x] weekday data from the vendored FiveThirtyEight set (our own computation)
+- [x] mechanism cited NCHS DB-200
+- [x] **per-year stability gate at scripts/build-day-of-week-stability.ts: 9 anchors (1994/2014/peak gap, mean, stdev, early-7, late-7, delta, slope, R²)**
+- [x] **cross-consistency: per-year mean 34.22% matches static rarity anchor ~34% within ±0.5pp**
+- [x] **causation-lock: page prose audited for "caused"/"because of"/"driven by" applied to gap-widening — must be 0 hits**
+- [x] **trendline drawn (R²=0.77 supports it); 2009 peak callout marked distinctly; caption shows R², slope, Δ-vs-noise justification**
+- [x] **NCHS DB-200 framing verbatim with current "why" section — no claim drift**
 - [ ] answer-first capsule  [ ] every figure in prose  [ ] 3–4 sentence paragraphs  [ ] docs/08 animated weekday chart + reveal
 - [ ] WebApplication+Article+Dataset schema matches content  [ ] OG  [ ] interlinks + breadcrumb  [ ] CC BY 4.0 attribution + "US 1994–2014"
 - [ ] tight, not padded  [ ] "Monday's child" handled as folklore, not personality claim  [ ] no double-render of the weekday chart on deep-link (standing T1 rule)
+- [ ] new H2 between "why" and "meaning" (3 paras: finding, alignment, post-2010 plateau)
+- [ ] WeekendGapEvolutionSVG present and honest-captioned
+- [ ] paragraph audit: 0 offenders
 ```

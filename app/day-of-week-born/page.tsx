@@ -3,6 +3,7 @@ import Link from "next/link";
 import DowAnswerCapsule from "@/components/dow/DowAnswerCapsule";
 import DowTool from "@/components/dow/DowTool";
 import WeekdayBarsSVG from "@/components/WeekdayBarsSVG";
+import WeekendGapEvolutionSVG from "@/components/dow/WeekendGapEvolutionSVG";
 import FAQ from "@/components/FAQ";
 import {
   type DateParts,
@@ -11,6 +12,7 @@ import {
   todayUTC,
 } from "@/lib/age";
 import { RARITY } from "@/lib/rarity";
+import { DOW_STABILITY } from "@/lib/dayOfWeek";
 import {
   FTE_ATTRIBUTION,
   LAST_UPDATED,
@@ -242,6 +244,61 @@ export default async function DayOfWeekBornPage({
             </p>
           </section>
 
+          <section aria-labelledby="gap-evolution">
+            <h2 id="gap-evolution" className="h2-section">
+              Has the weekend gap widened over time?
+            </h2>
+            <p className="mt-3">
+              Yes, and the trend is real. Computing the per-day weekday
+              and weekend averages year by year, the gap rose from{" "}
+              <strong>{DOW_STABILITY.yearly[0].gapPct.toFixed(1)}%</strong>{" "}
+              in {DOW_STABILITY.yearly[0].year} to a peak of{" "}
+              <strong>{DOW_STABILITY.stats.maxPct.toFixed(1)}%</strong> in{" "}
+              {DOW_STABILITY.stats.maxYear} (the late-2000s
+              cesarean peak), then narrowed slightly to{" "}
+              <strong>{DOW_STABILITY.yearly[20].gapPct.toFixed(1)}%</strong>{" "}
+              by 2014. Splitting the window in halves: 1994–2000 averaged{" "}
+              <strong>{DOW_STABILITY.stats.early7MeanPct.toFixed(1)}%</strong>{" "}
+              and 2008–2014 averaged{" "}
+              <strong>{DOW_STABILITY.stats.late7MeanPct.toFixed(1)}%</strong>{" "}
+              — a{" "}
+              <strong>+{DOW_STABILITY.stats.earlyLateDeltaPp.toFixed(1)} pp</strong>{" "}
+              widening, twice the year-to-year stdev of{" "}
+              {DOW_STABILITY.stats.stdevPct.toFixed(1)} pp.
+            </p>
+            <WeekendGapEvolutionSVG />
+            <p className="mt-4">
+              The widening aligns with the documented rise in elective
+              scheduling over the same period. NCHS reports the U.S.
+              cesarean delivery rate rose from about 21% in 1996 to a
+              2009 peak of about 32.9%, then plateaued and slightly
+              declined; induction followed a similar arc. Both peaked
+              around 2009 — the same peak year as the weekend gap.
+            </p>
+            <p>
+              <strong>The relationship is alignment, not causation</strong>{" "}
+              — a single observational time-series plus a plausible
+              mechanism is correlation, not proof. The same NCHS Data
+              Brief No. 200 cited above for the static gap also
+              documents the temporal arc; this section extends that
+              citation honestly without claim drift.
+            </p>
+            <p>
+              The post-2010 plateau is worth noting honestly. The gap
+              hit its high in 2009–2010 at about{" "}
+              {DOW_STABILITY.stats.maxPct.toFixed(1)}% and slipped back
+              to roughly {DOW_STABILITY.yearly[20].gapPct.toFixed(1)}%
+              by 2014, a shape that lines up with the U.S. cesarean
+              rate's small post-2009 decline. The trendline on the
+              chart summarizes direction (R² ={" "}
+              {DOW_STABILITY.stats.rSquared.toFixed(2)}, slope +
+              {DOW_STABILITY.stats.linearSlopePpPerYear.toFixed(2)} pp
+              per year) while the peak callout keeps the
+              peak-and-plateau shape from being papered over — the
+              direction is up, the path is not strictly monotonic.
+            </p>
+          </section>
+
           <section aria-labelledby="meaning">
             <h2 id="meaning" className="h2-section">
               Does your birth weekday mean anything?
@@ -289,6 +346,23 @@ export default async function DayOfWeekBornPage({
             weekend gap ≈ 34%) and refuses to ship if any drifts. As
             of this page's last review, every anchor matches the
             source within fractions of a percent.
+          </p>
+          <p className="mt-3 prose-body">
+            The per-year gap evolution shown above is computed by{" "}
+            <code className="text-sm bg-ink-100 px-1.5 py-0.5 rounded">
+              scripts/build-day-of-week-stability.ts
+            </code>
+            , which reads the same raw FTE CSVs as the rarity build (same
+            stitching: CDC 1994–2003 + SSA 2004–2014, the 2000–2003 SSA
+            overlap dropped) and re-aggregates per-year. The gate enforces
+            11 anchors — the 1994 start (26.6%), 2014 end (35.6%),
+            2009–2010 peak (38.9%), 21-year mean (34.2%), year-to-year
+            stdev (4.2 pp), early/late 7-year means (29.0% / 37.6%),
+            their +8.6-pp delta, the linear slope (+0.60 pp/year), the
+            fit's R² (0.77), and a cross-consistency check that the
+            per-year mean matches the static rarity-data gap anchor
+            (~34%) within ±0.5 pp. If any drifts the build refuses to
+            ship.
           </p>
           <p className="mt-3 prose-body text-sm text-ink-500">
             Required attribution: {FTE_ATTRIBUTION}

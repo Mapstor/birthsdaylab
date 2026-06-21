@@ -1,0 +1,147 @@
+{
+  "source": "Per-year weekday/weekend aggregation from data/raw/US_births_1994-2003_CDC_NCHS.csv (1994-2003) + data/raw/US_births_2000-2014_SSA.csv (2004-2014). Same stitching as scripts/build-rarity-data.ts.",
+  "generated": "2026-06-21",
+  "yearly": [
+    {
+      "year": 1994,
+      "weekdayAvgPerDay": 11728,
+      "weekendAvgPerDay": 8605,
+      "gapPct": 26.632
+    },
+    {
+      "year": 1995,
+      "weekdayAvgPerDay": 11593,
+      "weekendAvgPerDay": 8432,
+      "gapPct": 27.267
+    },
+    {
+      "year": 1996,
+      "weekdayAvgPerDay": 11534,
+      "weekendAvgPerDay": 8362,
+      "gapPct": 27.505
+    },
+    {
+      "year": 1997,
+      "weekdayAvgPerDay": 11592,
+      "weekendAvgPerDay": 8224,
+      "gapPct": 29.054
+    },
+    {
+      "year": 1998,
+      "weekdayAvgPerDay": 11803,
+      "weekendAvgPerDay": 8278,
+      "gapPct": 29.867
+    },
+    {
+      "year": 1999,
+      "weekdayAvgPerDay": 11906,
+      "weekendAvgPerDay": 8192,
+      "gapPct": 31.193
+    },
+    {
+      "year": 2000,
+      "weekdayAvgPerDay": 12202,
+      "weekendAvgPerDay": 8361,
+      "gapPct": 31.481
+    },
+    {
+      "year": 2001,
+      "weekdayAvgPerDay": 12164,
+      "weekendAvgPerDay": 8183,
+      "gapPct": 32.728
+    },
+    {
+      "year": 2002,
+      "weekdayAvgPerDay": 12201,
+      "weekendAvgPerDay": 8049,
+      "gapPct": 34.029
+    },
+    {
+      "year": 2003,
+      "weekdayAvgPerDay": 12449,
+      "weekendAvgPerDay": 8084,
+      "gapPct": 35.063
+    },
+    {
+      "year": 2004,
+      "weekdayAvgPerDay": 12757,
+      "weekendAvgPerDay": 8119,
+      "gapPct": 36.355
+    },
+    {
+      "year": 2005,
+      "weekdayAvgPerDay": 12956,
+      "weekendAvgPerDay": 8032,
+      "gapPct": 38.005
+    },
+    {
+      "year": 2006,
+      "weekdayAvgPerDay": 13337,
+      "weekendAvgPerDay": 8263,
+      "gapPct": 38.044
+    },
+    {
+      "year": 2007,
+      "weekdayAvgPerDay": 13460,
+      "weekendAvgPerDay": 8343,
+      "gapPct": 38.013
+    },
+    {
+      "year": 2008,
+      "weekdayAvgPerDay": 13211,
+      "weekendAvgPerDay": 8167,
+      "gapPct": 38.182
+    },
+    {
+      "year": 2009,
+      "weekdayAvgPerDay": 12913,
+      "weekendAvgPerDay": 7893,
+      "gapPct": 38.877
+    },
+    {
+      "year": 2010,
+      "weekdayAvgPerDay": 12497,
+      "weekendAvgPerDay": 7638,
+      "gapPct": 38.881
+    },
+    {
+      "year": 2011,
+      "weekdayAvgPerDay": 12340,
+      "weekendAvgPerDay": 7604,
+      "gapPct": 38.38
+    },
+    {
+      "year": 2012,
+      "weekdayAvgPerDay": 12235,
+      "weekendAvgPerDay": 7691,
+      "gapPct": 37.136
+    },
+    {
+      "year": 2013,
+      "weekdayAvgPerDay": 12145,
+      "weekendAvgPerDay": 7727,
+      "gapPct": 36.377
+    },
+    {
+      "year": 2014,
+      "weekdayAvgPerDay": 12226,
+      "weekendAvgPerDay": 7880,
+      "gapPct": 35.548
+    }
+  ],
+  "stats": {
+    "n": 21,
+    "meanPct": 34.22,
+    "stdevPct": 4.216,
+    "minPct": 26.632,
+    "maxPct": 38.881,
+    "minYear": 1994,
+    "maxYear": 2010,
+    "early7MeanPct": 29,
+    "late7MeanPct": 37.626,
+    "earlyLateDeltaPp": 8.626,
+    "linearSlopePpPerYear": 0.5969,
+    "linearInterceptPct": 28.251,
+    "rSquared": 0.7717
+  }
+}
