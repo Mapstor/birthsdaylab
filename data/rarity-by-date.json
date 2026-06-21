@@ -11,7 +11,7 @@
     "geographicCoverage": "United States",
     "attribution": "Birth-date frequency data: FiveThirtyEight, derived from CDC/NCHS (1994–2003) and SSA (2004–2014) records, used under CC BY 4.0. Figures computed by BirthdayLab."
   },
-  "generated": "2026-06-16",
+  "generated": "2026-06-21",
   "totals": {
     "totalBirths": 85386227,
     "totalYears": 21,

@@ -683,6 +683,28 @@ export function articleRarity({
   };
 }
 
+/** DataCatalog wrapping every Dataset @id BirthdayLab emits. The methodology
+ *  page is the human-readable counterpart of this catalog. */
+export function datasetCatalog(): JsonLd {
+  return {
+    "@type": "DataCatalog",
+    "@id": `${SITE_URL}/methodology#catalog`,
+    name: "BirthdayLab data sources",
+    description:
+      "Primary sources behind every figure on BirthdayLab — natality, mortality, population, definitional, and calendar/astronomical datasets, each cited with license, coverage, retrieval date, and the pages that consume it.",
+    url: `${SITE_URL}/methodology`,
+    publisher: { "@id": ORG_ID },
+    dataset: [
+      { "@id": `${SITE_URL}/#dataset-fte` },
+      { "@id": `${SITE_URL}/birth-month#dataset-births-by-month` },
+      { "@id": `${SITE_URL}/birth-rate-trends#dataset-cdc-trends` },
+      { "@id": `${SITE_URL}/birth-statistics#dataset-cdc` },
+      { "@id": `${SITE_URL}/birth-statistics#dataset-un-wpp` },
+      { "@id": `${SITE_URL}/age-calculator#dataset-ssa` },
+    ],
+  };
+}
+
 export function faqPage(qa: { q: string; a: string }[]): JsonLd {
   return {
     "@type": "FAQPage",

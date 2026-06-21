@@ -300,20 +300,44 @@ check(
 );
 
 let failed = 0;
+type AnchorReport = {
+  label: string;
+  expected: number;
+  actual: number;
+  toleranceKind: "rel" | "absPp";
+  toleranceValue: number;
+  diffLabel: string;
+  drift: number; // numeric drift for sorting in the UI (rel = % drift, absPp = absolute pp drift)
+  status: "PASS" | "FAIL";
+};
+const report: AnchorReport[] = [];
 for (const a of anchors) {
   const tol = a.tol ?? { kind: "rel", value: REL_TOL };
   let pass: boolean;
   let diffLabel: string;
+  let drift: number;
   if (tol.kind === "rel") {
-    const diff = Math.abs(a.actual - a.expected) / a.expected;
-    pass = diff <= tol.value;
-    diffLabel = `${(diff * 100).toFixed(2)}%`;
+    const d = Math.abs(a.actual - a.expected) / a.expected;
+    pass = d <= tol.value;
+    drift = d * 100; // express as % for the table
+    diffLabel = `${drift.toFixed(2)}%`;
   } else {
-    const diff = Math.abs(a.actual - a.expected);
-    pass = diff <= tol.value;
-    diffLabel = `${diff.toFixed(2)}pp`;
+    const d = Math.abs(a.actual - a.expected);
+    pass = d <= tol.value;
+    drift = d;
+    diffLabel = `${d.toFixed(2)}pp`;
   }
   if (!pass) failed += 1;
+  report.push({
+    label: a.label,
+    expected: a.expected,
+    actual: a.actual,
+    toleranceKind: tol.kind,
+    toleranceValue: tol.value,
+    diffLabel,
+    drift,
+    status: pass ? "PASS" : "FAIL",
+  });
   console.log(
     `  ${pass ? "PASS" : "FAIL"}  ${a.label.padEnd(28)}  expected ${a.expected.toLocaleString()}  actual ${a.actual.toLocaleString(undefined, { maximumFractionDigits: 4 })}  (${diffLabel})`
   );
@@ -323,6 +347,23 @@ if (failed > 0) {
     `${failed} anchor(s) outside tolerance — dossier and data disagree.`
   );
 }
+
+// ---------- Write the sanity-gate report for /methodology to render live ----------
+const sanityGatePath = resolve(ROOT, "data/sanity-gate.json");
+writeFileSync(
+  sanityGatePath,
+  JSON.stringify(
+    {
+      generated: new Date().toISOString().slice(0, 10),
+      script: "scripts/build-rarity-data.ts",
+      defaultTolerance: { kind: "rel", valuePct: REL_TOL * 100 },
+      anchors: report,
+    },
+    null,
+    2
+  )
+);
+console.log(`Wrote ${sanityGatePath} (${report.length} anchors).`);
 
 // ---------- Verify counts ----------
 const expectedNonLeapDates = 365;

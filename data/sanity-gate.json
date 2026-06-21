@@ -1,0 +1,220 @@
+{
+  "generated": "2026-06-21",
+  "script": "scripts/build-rarity-data.ts",
+  "defaultTolerance": {
+    "kind": "rel",
+    "valuePct": 1
+  },
+  "anchors": [
+    {
+      "label": "Total births 1994–2014",
+      "expected": 85386227,
+      "actual": 85386227,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.00%",
+      "drift": 0,
+      "status": "PASS"
+    },
+    {
+      "label": "Sep 9 avg/yr",
+      "expected": 12301,
+      "actual": 12300.57142857143,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.00%",
+      "drift": 0.003484037302419714,
+      "status": "PASS"
+    },
+    {
+      "label": "Sep 19 avg/yr",
+      "expected": 12229,
+      "actual": 12229.47619047619,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.00%",
+      "drift": 0.0038939445268691033,
+      "status": "PASS"
+    },
+    {
+      "label": "Sep 12 avg/yr",
+      "expected": 12224,
+      "actual": 12224,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.00%",
+      "drift": 0,
+      "status": "PASS"
+    },
+    {
+      "label": "Sep 17 avg/yr",
+      "expected": 12148,
+      "actual": 12148.47619047619,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.00%",
+      "drift": 0.003919908430941905,
+      "status": "PASS"
+    },
+    {
+      "label": "Sep 10 avg/yr",
+      "expected": 12143,
+      "actual": 12142.52380952381,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.00%",
+      "drift": 0.003921522491895106,
+      "status": "PASS"
+    },
+    {
+      "label": "Jul 7 avg/yr",
+      "expected": 12108,
+      "actual": 12108.047619047618,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.00%",
+      "drift": 0.0003932858244000221,
+      "status": "PASS"
+    },
+    {
+      "label": "Dec 25 avg/yr",
+      "expected": 6574,
+      "actual": 6574,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.00%",
+      "drift": 0,
+      "status": "PASS"
+    },
+    {
+      "label": "Jan 1 avg/yr",
+      "expected": 7792,
+      "actual": 7792.0952380952385,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.00%",
+      "drift": 0.001222254815689532,
+      "status": "PASS"
+    },
+    {
+      "label": "Dec 24 avg/yr",
+      "expected": 8069,
+      "actual": 8068.571428571428,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.01%",
+      "drift": 0.0053113326133543,
+      "status": "PASS"
+    },
+    {
+      "label": "Jul 4 avg/yr",
+      "expected": 8796,
+      "actual": 8796.47619047619,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.01%",
+      "drift": 0.005413716191346324,
+      "status": "PASS"
+    },
+    {
+      "label": "Mean births/day",
+      "expected": 11132,
+      "actual": 11132.49374185137,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.00%",
+      "drift": 0.004435338226456366,
+      "status": "PASS"
+    },
+    {
+      "label": "Tuesday avg",
+      "expected": 12788,
+      "actual": 12787.73083941606,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.00%",
+      "drift": 0.002104790302947311,
+      "status": "PASS"
+    },
+    {
+      "label": "Sunday avg",
+      "expected": 7610,
+      "actual": 7610.330291970803,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.00%",
+      "drift": 0.004340236147214794,
+      "status": "PASS"
+    },
+    {
+      "label": "Saturday avg",
+      "expected": 8593,
+      "actual": 8592.76094890511,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.00%",
+      "drift": 0.0027819282542752666,
+      "status": "PASS"
+    },
+    {
+      "label": "Weekend gap %",
+      "expected": 34,
+      "actual": 34.37566238315047,
+      "toleranceKind": "absPp",
+      "toleranceValue": 1,
+      "diffLabel": "0.38pp",
+      "drift": 0.37566238315046974,
+      "status": "PASS"
+    },
+    {
+      "label": "Feb 29 share %",
+      "expected": 0.0613,
+      "actual": 0.06126397879133365,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.06%",
+      "drift": 0.05876216748181439,
+      "status": "PASS"
+    },
+    {
+      "label": "September avg/day",
+      "expected": 11764,
+      "actual": 11763.966666666667,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.00%",
+      "drift": 0.0002833503343492712,
+      "status": "PASS"
+    },
+    {
+      "label": "January avg/day",
+      "expected": 10678,
+      "actual": 10677.960061443933,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.00%",
+      "drift": 0.00037402655990609134,
+      "status": "PASS"
+    },
+    {
+      "label": "August total share %",
+      "expected": 8.9,
+      "actual": 8.89595695568092,
+      "toleranceKind": "absPp",
+      "toleranceValue": 0.05,
+      "diffLabel": "0.00pp",
+      "drift": 0.0040430443190810905,
+      "status": "PASS"
+    },
+    {
+      "label": "February total share %",
+      "expected": 7.6,
+      "actual": 7.5975590302169,
+      "toleranceKind": "absPp",
+      "toleranceValue": 0.05,
+      "diffLabel": "0.00pp",
+      "drift": 0.0024409697831000443,
+      "status": "PASS"
+    }
+  ]
+}

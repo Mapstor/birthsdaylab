@@ -230,6 +230,10 @@ function validateLdNode(ctx: string, node: LdNode): void {
         );
       }
       break;
+    case "DataCatalog":
+      checkRequired(ctx, node, ["name", "url", "publisher"]);
+      if (!isAbsoluteUrl(node.url)) errors.push(`${ctx}.url: must be absolute`);
+      break;
     case "WebPage":
     case "AboutPage":
       checkRequired(ctx, node, [
