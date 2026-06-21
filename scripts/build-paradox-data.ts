@@ -74,6 +74,215 @@ const c232 = (23 * 22) / 2;
 if (c232 !== 253) throw new Error(`C(23,2) = ${c232} ≠ 253`);
 console.log(`  PASS  C(23,2) = ${c232}\n`);
 
+// ─── 1b. Triple-birthday variant — dual-path gate ─────────────────────────
+//   Path A (page runtime, log-space closed-form): the same code path the page
+//   calls at render time.
+//   Path B (build script, state-space DP over (people-placed, dates-with-2)):
+//   a structurally different algorithm. If they disagree at any n in [2..100]
+//   by more than 1e-12 the build fails — the formula in path A would have an
+//   off-by-one or arithmetic bug.
+//   Reference threshold (Wikipedia birthday-problem extension): 50% at n=88.
+
+import {
+  pNoTriple,
+  pNoNearMatch,
+  HASH_ROWS,
+  SHATTERED_COST,
+} from "../lib/paradox";
+
+function pNoTripleDP(n: number): number {
+  // dp[s2] = probability mass after i people placed, with exactly s2 dates
+  // hosting a pair. s1 = i - 2*s2 is implicit. Triple events are absorbed
+  // into "game over" — we never carry probability mass past that state.
+  let dp = new Float64Array(Math.floor(n / 2) + 1);
+  dp[0] = 1;
+  for (let i = 0; i < n; i++) {
+    const next = new Float64Array(Math.floor((i + 1) / 2) + 1);
+    for (let s2 = 0; s2 < dp.length; s2++) {
+      const mass = dp[s2];
+      if (mass === 0) continue;
+      const s1 = i - 2 * s2;
+      const pFresh = (365 - s1 - s2) / 365; // → (i+1, s2)
+      const pSingleton = s1 / 365;          // → (i+1, s2+1)
+      // pTriple = s2 / 365 — mass leaks out (absorbed)
+      next[s2] += mass * pFresh;
+      if (s2 + 1 < next.length) next[s2 + 1] += mass * pSingleton;
+    }
+    dp = next;
+  }
+  let sum = 0;
+  for (let s2 = 0; s2 < dp.length; s2++) sum += dp[s2];
+  return sum;
+}
+
+console.log("Triple-birthday dual-path gate (closed-form vs DP):");
+let tripleMaxAbsDelta = 0;
+let tripleMaxAt = 0;
+for (let n = 2; n <= 100; n++) {
+  const a = pNoTriple(n);
+  const b = pNoTripleDP(n);
+  const delta = Math.abs(a - b);
+  if (delta > tripleMaxAbsDelta) {
+    tripleMaxAbsDelta = delta;
+    tripleMaxAt = n;
+  }
+}
+const TRIPLE_DUAL_TOL = 1e-12;
+const tripleDualPass = tripleMaxAbsDelta <= TRIPLE_DUAL_TOL;
+console.log(
+  `  ${tripleDualPass ? "PASS" : "FAIL"}  max|Δ| over n=2..100   ${tripleMaxAbsDelta.toExponential(2)} at n=${tripleMaxAt}  (tol ${TRIPLE_DUAL_TOL.toExponential(0)})`
+);
+if (!tripleDualPass) {
+  throw new Error(
+    `Triple dual-path disagreement at n=${tripleMaxAt}: |Δ|=${tripleMaxAbsDelta.toExponential(3)} exceeds tol ${TRIPLE_DUAL_TOL}. STOP — bring this to the human.`
+  );
+}
+
+const tripleAt87 = 1 - pNoTriple(87);
+const tripleAt88 = 1 - pNoTriple(88);
+const tripleThresholdPass = tripleAt87 < 0.5 && tripleAt88 >= 0.5;
+console.log(
+  `  ${tripleThresholdPass ? "PASS" : "FAIL"}  50% threshold at n=88   P(n=87)=${(tripleAt87 * 100).toFixed(3)}%  P(n=88)=${(tripleAt88 * 100).toFixed(3)}%`
+);
+if (!tripleThresholdPass) {
+  throw new Error(
+    `Triple 50% threshold drifted: expected first n≥0.5 to be 88 (Wikipedia).`
+  );
+}
+
+const tripleAnchorsExpected: Record<number, number> = {
+  30: 2.85,
+  50: 12.64,
+  88: 51.11,
+  100: 64.59,
+};
+for (const [nStr, exp] of Object.entries(tripleAnchorsExpected)) {
+  const nn = Number(nStr);
+  const actual = (1 - pNoTriple(nn)) * 100;
+  const pass = Math.abs(actual - exp) <= 0.1;
+  console.log(
+    `  ${pass ? "PASS" : "FAIL"}  P(triple, n=${nn})            expected ≈${exp}%  actual ${actual.toFixed(3)}%`
+  );
+  if (!pass) throw new Error(`Triple anchor n=${nn} drifted.`);
+}
+console.log("");
+
+// ─── 1c. Near-match-within-1 variant — dual-path gate ─────────────────────
+//   Path A: closed-form (page runtime).
+//   Path B: exhaustive brute-force at n=2 (133K tuples) and n=3 (48.6M tuples).
+//   The full 365^n enumeration is only feasible at n≤3; for n≥4 the dual
+//   path falls back to the closed form alone (we do this honestly — the
+//   closed form is what the page renders, and at n=2,3 the brute-force is
+//   true exhaustive enumeration with no math at all).
+//   Reference threshold (Wikipedia birthday-problem near-matches; Abramson &
+//   Moser 1970, non-circular linear 365-day year): 50% at n=14.
+
+function pNoNearMatchBruteForce(n: number): number {
+  if (n === 2) {
+    // Count (a, b) ∈ [1, 365]^2 with |a - b| ≥ 2.
+    let valid = 0;
+    for (let a = 1; a <= 365; a++) {
+      for (let b = 1; b <= 365; b++) {
+        if (Math.abs(a - b) >= 2) valid += 1;
+      }
+    }
+    return valid / (365 * 365);
+  }
+  if (n === 3) {
+    // Count (a, b, c) ∈ [1, 365]^3 with all three pairwise gaps ≥ 2.
+    let valid = 0;
+    for (let a = 1; a <= 365; a++) {
+      for (let b = 1; b <= 365; b++) {
+        const abOk = Math.abs(a - b) >= 2;
+        if (!abOk) continue;
+        for (let c = 1; c <= 365; c++) {
+          if (Math.abs(a - c) >= 2 && Math.abs(b - c) >= 2) valid += 1;
+        }
+      }
+    }
+    return valid / (365 * 365 * 365);
+  }
+  throw new Error("brute-force only defined for n=2,3");
+}
+
+console.log("Near-match dual-path gate (closed-form vs exhaustive brute force):");
+const NEAR_DUAL_TOL = 1e-12;
+for (const n of [2, 3]) {
+  const a = pNoNearMatch(n);
+  const b = pNoNearMatchBruteForce(n);
+  const delta = Math.abs(a - b);
+  const pass = delta <= NEAR_DUAL_TOL;
+  console.log(
+    `  ${pass ? "PASS" : "FAIL"}  n=${n}  closed-form=${a.toFixed(12)}  brute=${b.toFixed(12)}  |Δ|=${delta.toExponential(2)}`
+  );
+  if (!pass) {
+    throw new Error(
+      `Near-match dual-path disagreement at n=${n}: |Δ|=${delta.toExponential(3)}. STOP — bring this to the human; the closed-form (365-n+1)!/((365-2n+1)!·365^n) may have an off-by-one for the non-circular linear-year variant.`
+    );
+  }
+}
+
+const nearAt13 = 1 - pNoNearMatch(13);
+const nearAt14 = 1 - pNoNearMatch(14);
+const nearThresholdPass = nearAt13 < 0.5 && nearAt14 >= 0.5;
+console.log(
+  `  ${nearThresholdPass ? "PASS" : "FAIL"}  50% threshold at n=14   P(n=13)=${(nearAt13 * 100).toFixed(3)}%  P(n=14)=${(nearAt14 * 100).toFixed(3)}%`
+);
+if (!nearThresholdPass) {
+  throw new Error(
+    `Near-match 50% threshold drifted: expected first n≥0.5 to be 14 (Wikipedia / Abramson-Moser).`
+  );
+}
+
+const nearAnchorsExpected: Record<number, number> = {
+  5: 7.96,
+  10: 31.42,
+  14: 53.68,
+  20: 80.39,
+};
+for (const [nStr, exp] of Object.entries(nearAnchorsExpected)) {
+  const nn = Number(nStr);
+  const actual = (1 - pNoNearMatch(nn)) * 100;
+  const pass = Math.abs(actual - exp) <= 0.1;
+  console.log(
+    `  ${pass ? "PASS" : "FAIL"}  P(near-match, n=${nn})        expected ≈${exp}%  actual ${actual.toFixed(3)}%`
+  );
+  if (!pass) throw new Error(`Near-match anchor n=${nn} drifted.`);
+}
+console.log("");
+
+// ─── 1d. Crypto bit-size tripwires + SHAttered string lock ────────────────
+console.log("Crypto tripwires:");
+const expectedHashBits: Record<string, number> = {
+  MD5: 128,
+  "SHA-1": 160,
+  "SHA-256": 256,
+};
+for (const row of HASH_ROWS) {
+  const exp = expectedHashBits[row.name];
+  if (exp === undefined) {
+    throw new Error(`Unexpected hash row "${row.name}" in HASH_ROWS.`);
+  }
+  const bitsPass = row.bits === exp;
+  const expPass = row.birthdayExp === Math.floor(exp / 2);
+  console.log(
+    `  ${bitsPass && expPass ? "PASS" : "FAIL"}  ${row.name.padEnd(8)}  bits=${row.bits} (exp ${exp})   birthday-exp=${row.birthdayExp} (exp ${Math.floor(exp / 2)})`
+  );
+  if (!bitsPass) throw new Error(`${row.name} bit size drifted: ${row.bits} ≠ ${exp}.`);
+  if (!expPass) throw new Error(`${row.name} birthday exponent drifted: ${row.birthdayExp} ≠ ${Math.floor(exp / 2)}.`);
+}
+const SHATTERED_EXPECTED = "~2^63.1, as the SHAttered team reported";
+const shatteredPass = SHATTERED_COST === SHATTERED_EXPECTED;
+console.log(
+  `  ${shatteredPass ? "PASS" : "FAIL"}  SHAttered cost string-lock   "${SHATTERED_COST}"`
+);
+if (!shatteredPass) {
+  throw new Error(
+    `SHAttered cost drifted from dossier-locked string:\n  got:      "${SHATTERED_COST}"\n  expected: "${SHATTERED_EXPECTED}"`
+  );
+}
+console.log("");
+
 // ─── 2. Seeded Monte Carlo over the real US distribution ──────────────────
 type RarityRow = { mmdd: string; avgPerYear: number; isLeap: boolean };
 type RarityJson = { dates: RarityRow[] };
