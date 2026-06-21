@@ -4,8 +4,10 @@ import TrendsAnswerCapsule from "@/components/trends/TrendsAnswerCapsule";
 import TrendsHeadlineStats from "@/components/trends/TrendsHeadlineStats";
 import HistoricalTrendChart from "@/components/trends/HistoricalTrendChart";
 import TFRMilestoneStrip from "@/components/trends/TFRMilestoneStrip";
+import TfrInternationalSVG from "@/components/trends/TfrInternationalSVG";
 import FAQ from "@/components/FAQ";
 import { TRENDS } from "@/lib/birthRateTrends";
+import { INTL } from "@/lib/tfrInternational";
 import { LAST_UPDATED, SITE_NAME, SITE_URL } from "@/lib/constants";
 import {
   articleTrends,
@@ -17,7 +19,7 @@ import {
 
 const TITLE = "US Birth Rate by Year & Why It's Declining";
 const DESCRIPTION =
-  "US births fell ~16% from the 2007 peak of 4,316,233 to ~3.6M, and fertility (1.6) is a record low. See the full 1909–2025 trend and why the birth rate is declining.";
+  "US births fell ~16% from the 2007 peak of 4,316,233 to ~3.6M, and fertility (1.62) is a record low. See the full 1909–2025 trend and why the birth rate is declining.";
 const PAGE_URL = `${SITE_URL}/birth-rate-trends`;
 
 export const metadata: Metadata = {
@@ -333,13 +335,9 @@ export default function BirthRateTrendsPage() {
             </p>
             <p>
               This is a developed-world pattern, broadly. Most
-              high-income countries are below replacement; South
-              Korea, the most dramatic case, has the lowest national
-              total fertility rate on record — around{" "}
-              <strong>0.7</strong> births per woman per the UN World
-              Population Prospects 2024 Revision. The U.S. is not
-              alone in its trajectory, and is not at the extreme of
-              the global distribution.
+              high-income countries are below replacement. The full
+              international picture — and where the U.S. sits in it —
+              is in the next section.
             </p>
             <p className="text-sm text-ink-500">
               For the current-snapshot framing (how many U.S. babies
@@ -351,6 +349,72 @@ export default function BirthRateTrendsPage() {
                 Birth Statistics hub
               </Link>{" "}
               — this page owns the historical arc and the "why".
+            </p>
+          </section>
+
+          <section aria-labelledby="international">
+            <h2 id="international" className="h2-section">
+              The US in international context
+            </h2>
+            <p className="mt-3">
+              Per the{" "}
+              <strong>UN World Population Prospects 2024 Revision</strong>,
+              global TFR has dropped from{" "}
+              <strong>{INTL.global.tfr1990}</strong> in 1990 to{" "}
+              <strong>{INTL.global.tfr2024}</strong> in 2024 —{" "}
+              <strong>
+                {INTL.belowReplacement.count} of{" "}
+                {INTL.belowReplacement.totalCountries}
+              </strong>{" "}
+              countries ({INTL.belowReplacement.sharePct.toFixed(0)}%)
+              are now below the 2.1 replacement level. Population fall
+              has stopped being a developed-world peculiarity and is
+              the majority pattern globally.
+            </p>
+            <TfrInternationalSVG />
+            <p className="mt-4">
+              The U.S. at <strong>{INTL.usTfr2024}</strong> (UN WPP 2024)
+              sits well below the 2.1 replacement line but above the
+              two UN-named ultra-low groupings. UN names <strong>
+                {INTL.namedClusters.ultraLowCluster.slice(0, -1).join(", ")}
+                {INTL.namedClusters.ultraLowCluster.length > 1 ? ", and " : ""}
+                {INTL.namedClusters.ultraLowCluster.slice(-1)[0]}
+              </strong>{" "}
+              among the <em>ultra-low</em> cluster (below 1.4 births per
+              woman). A tighter <em>sub-1.0 club</em> — also UN-named —
+              now exists: <strong>
+                {INTL.namedClusters.subOneClub.slice(0, -1).join(", ")}
+                {INTL.namedClusters.subOneClub.length > 1 ? ", and " : ""}
+                {INTL.namedClusters.subOneClub.slice(-1)[0]}
+              </strong>. These are illustrative UN-named groupings;
+              UN doesn't claim either list enumerates all countries
+              beneath its threshold.
+            </p>
+            <p>
+              The other end of the distribution holds the few remaining
+              high-fertility populations. UN identifies{" "}
+              <strong>
+                {INTL.highFertility.namedCountries.slice(0, -1).join(", ")}
+                {INTL.highFertility.namedCountries.length > 1 ? ", and " : ""}
+                {INTL.highFertility.namedCountries.slice(-1)[0]}
+              </strong>{" "}
+              near {INTL.highFertility.approxTfr} births per woman, all
+              in {INTL.highFertility.region}. Even there the trend is
+              downward — every UN-WPP region has lower TFR than it did
+              in 1990, just at different speeds and starting points.
+              The U.S. is below replacement but is not at the extreme
+              of the global distribution.
+            </p>
+            <p className="text-sm text-ink-500">
+              All figures in this section: {INTL.source.citation}.
+              Per-country precision is shown only for the United States
+              ({INTL.usTfr2024}), the threshold values ({INTL.thresholds.subOne},{" "}
+              {INTL.thresholds.ultraLow}, {INTL.thresholds.replacement}),
+              the global figures ({INTL.global.tfr2024} and{" "}
+              {INTL.global.tfr1990}), and the high-fertility band (~
+              {INTL.highFertility.approxTfr}) — all UN-direct. Other
+              countries appear in their UN-named clusters without
+              invented precision.
             </p>
           </section>
         </div>

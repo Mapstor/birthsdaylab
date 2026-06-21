@@ -1,0 +1,34 @@
+{
+  "source": {
+    "name": "United Nations, World Population Prospects 2024 Revision",
+    "shortName": "UN WPP 2024",
+    "publishedYear": 2024,
+    "estimateYear": 2024,
+    "citation": "United Nations, World Population Prospects 2024 Revision"
+  },
+  "note": "Only UN-direct figures are vendored here. Precise per-country TFR values are NOT included beyond the United States (which UN states directly); other countries appear in their UN-named cluster sets without falsely-precise individual numbers. World Bank values differ from UN WPP values and are deliberately excluded — this file is single-source.",
+  "global": {
+    "tfr2024": 2.25,
+    "tfr1990": 3.31
+  },
+  "belowReplacement": {
+    "count": 131,
+    "totalCountries": 237,
+    "sharePct": 55.27
+  },
+  "usTfr2024": 1.62,
+  "thresholds": {
+    "replacement": 2.1,
+    "ultraLow": 1.4,
+    "subOne": 1.0
+  },
+  "namedClusters": {
+    "subOneClub": ["China", "South Korea", "Singapore", "Ukraine"],
+    "ultraLowCluster": ["China", "Italy", "South Korea", "Spain"]
+  },
+  "highFertility": {
+    "region": "sub-Saharan Africa",
+    "namedCountries": ["Niger", "Chad", "Somalia"],
+    "approxTfr": 6
+  }
+}
