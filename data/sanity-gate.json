@@ -215,6 +215,176 @@
       "diffLabel": "0.00pp",
       "drift": 0.0024409697831000443,
       "status": "PASS"
+    },
+    {
+      "label": "Sep within-month #1 day",
+      "expected": 9,
+      "actual": 9,
+      "toleranceKind": "absPp",
+      "toleranceValue": 0,
+      "diffLabel": "0.00pp",
+      "drift": 0,
+      "status": "PASS"
+    },
+    {
+      "label": "Sep within-month #1 avg/yr",
+      "expected": 12301,
+      "actual": 12300.57142857143,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.00%",
+      "drift": 0.003484037302419714,
+      "status": "PASS"
+    },
+    {
+      "label": "Feb within-month #1 day",
+      "expected": 14,
+      "actual": 14,
+      "toleranceKind": "absPp",
+      "toleranceValue": 0,
+      "diffLabel": "0.00pp",
+      "drift": 0,
+      "status": "PASS"
+    },
+    {
+      "label": "Jul within-month #1 day",
+      "expected": 7,
+      "actual": 7,
+      "toleranceKind": "absPp",
+      "toleranceValue": 0,
+      "diffLabel": "0.00pp",
+      "drift": 0,
+      "status": "PASS"
+    },
+    {
+      "label": "Dec within-month #1 day",
+      "expected": 20,
+      "actual": 20,
+      "toleranceKind": "absPp",
+      "toleranceValue": 0,
+      "diffLabel": "0.00pp",
+      "drift": 0,
+      "status": "PASS"
+    },
+    {
+      "label": "Sep within-month last day",
+      "expected": 1,
+      "actual": 1,
+      "toleranceKind": "absPp",
+      "toleranceValue": 0,
+      "diffLabel": "0.00pp",
+      "drift": 0,
+      "status": "PASS"
+    },
+    {
+      "label": "Jul within-month last day",
+      "expected": 4,
+      "actual": 4,
+      "toleranceKind": "absPp",
+      "toleranceValue": 0,
+      "diffLabel": "0.00pp",
+      "drift": 0,
+      "status": "PASS"
+    },
+    {
+      "label": "Jul within-month last avg/yr",
+      "expected": 8796,
+      "actual": 8796.47619047619,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.01%",
+      "drift": 0.005413716191346324,
+      "status": "PASS"
+    },
+    {
+      "label": "Jan within-month last day",
+      "expected": 1,
+      "actual": 1,
+      "toleranceKind": "absPp",
+      "toleranceValue": 0,
+      "diffLabel": "0.00pp",
+      "drift": 0,
+      "status": "PASS"
+    },
+    {
+      "label": "Jan within-month last avg/yr",
+      "expected": 7792,
+      "actual": 7792.0952380952385,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.00%",
+      "drift": 0.001222254815689532,
+      "status": "PASS"
+    },
+    {
+      "label": "Dec within-month last day",
+      "expected": 25,
+      "actual": 25,
+      "toleranceKind": "absPp",
+      "toleranceValue": 0,
+      "diffLabel": "0.00pp",
+      "drift": 0,
+      "status": "PASS"
+    },
+    {
+      "label": "Dec within-month last avg/yr",
+      "expected": 6574,
+      "actual": 6574,
+      "toleranceKind": "rel",
+      "toleranceValue": 0.01,
+      "diffLabel": "0.00%",
+      "drift": 0,
+      "status": "PASS"
+    },
+    {
+      "label": "Sep within-month spread %",
+      "expected": 12.5,
+      "actual": 12.541008247395736,
+      "toleranceKind": "absPp",
+      "toleranceValue": 0.5,
+      "diffLabel": "0.04pp",
+      "drift": 0.04100824739573561,
+      "status": "PASS"
+    },
+    {
+      "label": "Dec within-month spread %",
+      "expected": 82.7,
+      "actual": 82.67272226809798,
+      "toleranceKind": "absPp",
+      "toleranceValue": 1,
+      "diffLabel": "0.03pp",
+      "drift": 0.027277731902017877,
+      "status": "PASS"
+    },
+    {
+      "label": "Jul within-month spread %",
+      "expected": 37.7,
+      "actual": 37.6465684310817,
+      "toleranceKind": "absPp",
+      "toleranceValue": 1,
+      "diffLabel": "0.05pp",
+      "drift": 0.05343156891830603,
+      "status": "PASS"
+    },
+    {
+      "label": "Jan within-month spread %",
+      "expected": 41.8,
+      "actual": 41.79632594693033,
+      "toleranceKind": "absPp",
+      "toleranceValue": 1,
+      "diffLabel": "0.00pp",
+      "drift": 0.003674053069666172,
+      "status": "PASS"
+    },
+    {
+      "label": "Aug within-month spread %",
+      "expected": 5.5,
+      "actual": 5.4589997226587785,
+      "toleranceKind": "absPp",
+      "toleranceValue": 0.5,
+      "diffLabel": "0.04pp",
+      "drift": 0.04100027734122147,
+      "status": "PASS"
     }
   ]
 }

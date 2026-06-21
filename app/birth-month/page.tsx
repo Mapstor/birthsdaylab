@@ -3,8 +3,10 @@ import MonthAnswerCapsule from "@/components/month/MonthAnswerCapsule";
 import MonthRankBarsSVG from "@/components/month/MonthRankBarsSVG";
 import MonthRankingTable from "@/components/month/MonthRankingTable";
 import SeasonalCurveSVG from "@/components/month/SeasonalCurveSVG";
+import YearlyPremiumSVG from "@/components/month/YearlyPremiumSVG";
 import FAQ from "@/components/FAQ";
 import { RARITY } from "@/lib/rarity";
+import { STABILITY, conceptionRanking } from "@/lib/birthMonth";
 import {
   CC_BY_4_URL,
   FTE_ATTRIBUTION,
@@ -245,6 +247,124 @@ export default function BirthMonthPage() {
             </p>
           </section>
 
+          <section aria-labelledby="within-month">
+            <h2 id="within-month" className="h2-section">
+              Within-month detail: top dates and lows in each month
+            </h2>
+            <p className="mt-3">
+              The monthly average smooths over real day-to-day structure.
+              Some months have a tight ±3% spread between their highest
+              and lowest day (August, March), while others swing wildly
+              because the calendar has holiday dips that cluster on
+              specific dates (December, November, January, July). The
+              within-month spread metric below is{" "}
+              <strong>(highest day's rate − lowest day's rate) / lowest</strong>{" "}
+              — the same shape as the page's "September is ~10% above
+              January" framing.
+            </p>
+
+            <div className="mt-5 overflow-x-auto">
+              <table className="data-table" aria-label="Most-common and least-common dates within each US month, with within-month spread">
+                <caption className="sr-only">
+                  Per-month extrema and within-month spread, computed from
+                  the 1994–2014 FiveThirtyEight rarity dataset; Feb 29
+                  excluded.
+                </caption>
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th className="text-right">Avg/day</th>
+                    <th>Most-common date</th>
+                    <th>Least-common date</th>
+                    <th className="text-right">Within-month spread</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {RARITY.monthDetail.map((d) => {
+                    const monthAvg = RARITY.monthly.find(
+                      (m) => m.month === d.month
+                    )!.avgPerDay;
+                    return (
+                      <tr key={d.month}>
+                        <td className="font-medium">{d.name}</td>
+                        <td className="text-right tabular-nums">
+                          {Math.round(monthAvg).toLocaleString()}
+                        </td>
+                        <td className="tabular-nums">
+                          {d.name.slice(0, 3)} {d.highest.day} (
+                          {d.highest.avgPerYear.toLocaleString()})
+                        </td>
+                        <td className="tabular-nums">
+                          {d.name.slice(0, 3)} {d.lowest.day} (
+                          {d.lowest.avgPerYear.toLocaleString()})
+                        </td>
+                        <td className="text-right tabular-nums">
+                          {d.spreadPct.toFixed(1)}%
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4 text-sm text-ink-500">
+              Feb 29 is excluded from per-month rankings, consistent with how
+              the{" "}
+              <Link
+                href="/"
+                className="underline decoration-ink-300 hover:decoration-ink-700"
+              >
+                rarity page
+              </Link>{" "}
+              handles it.
+            </p>
+
+            <h3 id="top5-per-month" className="h3-sub mt-8">
+              Top 5 dates in each month
+            </h3>
+            <p className="mt-3">
+              Sixty data points, twelve cards. The September card is the
+              global top 5 of the entire year — every member is also in
+              the top 5 nationally. Holiday months (December, November)
+              don't show their within-month structure here because the
+              top 5 sit comfortably above the holiday cluster; for that
+              shape, see the extrema column above.
+            </p>
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+              {RARITY.monthDetail.map((d) => (
+                <div
+                  key={d.month}
+                  className={`rounded-lg border ${d.month === 9 ? "border-accent-500 bg-accent-50" : "border-ink-100 bg-white"} p-3`}
+                >
+                  <div className="text-sm font-semibold text-ink-900">
+                    {d.name}
+                  </div>
+                  <ol className="mt-2 space-y-1 text-xs tabular-nums">
+                    {d.top5.map((t, i) => (
+                      <li key={t.mmdd} className="flex justify-between">
+                        <span className="text-ink-700">
+                          <span className="text-ink-400 mr-1">
+                            {i + 1}.
+                          </span>
+                          {d.name.slice(0, 3)} {t.day}
+                        </span>
+                        <span className="text-ink-900 font-medium">
+                          {t.avgPerYear.toLocaleString()}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-sm text-ink-500">
+              Each card lists the five most-common dates in that month by
+              average births per year, 1994–2014. The September card is
+              also the year's overall top 5 — Sep 9 leads the entire
+              calendar, and four of the next four are all in September.
+            </p>
+          </section>
+
           <section aria-labelledby="why">
             <h2 id="why" className="h2-section">
               Why does late summer peak?
@@ -286,6 +406,130 @@ export default function BirthMonthPage() {
               10,800–11,200 births per day. The two outliers — September
               high, January low — are what move the dial.
             </p>
+
+            <h3 id="conception-months" className="h3-sub mt-8">
+              Working back nine months: conception months
+            </h3>
+            <p className="mt-3">
+              <strong>This section infers conception months from the
+              MONTHLY birth aggregate only.</strong> Each conception
+              month is mapped to the birth month roughly nine months
+              later. Gestation is actually 38–40 weeks and varies, so
+              the shift is an illustration of the monthly pattern, not a
+              precise alignment.
+            </p>
+            <p>
+              The within-day holiday dips visible in the rarity data —
+              Christmas (Dec 25), Thanksgiving (Nov 23–27), July 4, New
+              Year's (Jan 1) — are <em>scheduling artifacts</em>: elective
+              deliveries (induced labor, scheduled C-sections) avoid
+              holidays. They carry <strong>no conception-side meaning at
+              all</strong>. The seasonal pattern in monthly averages is
+              one signal; the day-specific holiday troughs are a
+              completely separate signal layered on top, with a
+              completely different cause. Don't conflate them.
+            </p>
+            <div className="mt-4 overflow-x-auto">
+              <table className="data-table" aria-label="Conception-month ranking inferred from the monthly birth aggregate, 9-month shift">
+                <caption className="sr-only">
+                  Each row pairs a conception month with the resulting
+                  birth month (about nine months later) and shows that
+                  month's average births per day.
+                </caption>
+                <thead>
+                  <tr>
+                    <th>Conception month</th>
+                    <th>→ Birth month</th>
+                    <th className="text-right">Births/day</th>
+                    <th className="text-right">Rank</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {conceptionRanking().map((row) => (
+                    <tr
+                      key={row.birthMonth}
+                      className={row.birthRank === 1 || row.birthRank === 12 ? "font-bold" : ""}
+                    >
+                      <td>{row.conceptionName}</td>
+                      <td>{row.birthName}</td>
+                      <td className="text-right tabular-nums">
+                        {Math.round(row.avgPerDay).toLocaleString()}
+                      </td>
+                      <td className="text-right tabular-nums">
+                        #{row.birthRank}
+                        {row.birthRank === 1 ? " (peak)" : ""}
+                        {row.birthRank === 12 ? " (trough)" : ""}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4">
+              The most widely cited explanation for the late-summer peak is
+              conception around the winter-holiday period roughly nine months
+              earlier — a tidy story that lines up with the calendar, but one
+              that's an explanation rather than a proven cause. We use the
+              same framing here as on the{" "}
+              <Link
+                href="/"
+                className="underline decoration-ink-300 hover:decoration-ink-700"
+              >
+                rarity page
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/birth-rate-trends"
+                className="underline decoration-ink-300 hover:decoration-ink-700"
+              >
+                birth-rate trends
+              </Link>
+              : commonly cited, not proven.
+            </p>
+
+            <h3 id="stability" className="h3-sub mt-8">
+              Has the late-summer peak changed over 21 years?
+            </h3>
+            <p className="mt-3">
+              For each year from 1994 to 2014, the Sept-vs-Jan premium is
+              computed as <strong>(Sept avg/day − Jan avg/day) / Jan
+              avg/day</strong>. The 21-year mean is{" "}
+              <strong>{STABILITY.stats.meanPct.toFixed(2)}%</strong>, with
+              a year-to-year range from{" "}
+              <strong>{STABILITY.stats.minPct.toFixed(2)}%</strong> (
+              {STABILITY.stats.minYear}) to{" "}
+              <strong>{STABILITY.stats.maxPct.toFixed(2)}%</strong> (
+              {STABILITY.stats.maxYear}).
+            </p>
+            <YearlyPremiumSVG />
+            <p className="mt-4">
+              Splitting the window into halves: the first seven years
+              (1994–2000) averaged{" "}
+              <strong>{STABILITY.stats.early7MeanPct.toFixed(2)}%</strong>{" "}
+              premium; the last seven years (2008–2014) averaged{" "}
+              <strong>{STABILITY.stats.late7MeanPct.toFixed(2)}%</strong>.
+              That's a difference of{" "}
+              <strong>{STABILITY.stats.earlyLateDeltaPp.toFixed(2)} pp</strong>{" "}
+              — well inside the year-to-year noise band of about ±3 pp.
+              No trend line is drawn on the chart for exactly this
+              reason.
+            </p>
+            <p>
+              The finding is worth stating plainly:{" "}
+              <strong>the absolute count fell, the seasonal shape
+              didn't</strong>. U.S. fertility per 1,000 population
+              declined across this window — the headline figure in{" "}
+              <Link
+                href="/birth-rate-trends"
+                className="underline decoration-ink-300 hover:decoration-ink-700"
+              >
+                Birth-Rate Trends
+              </Link>{" "}
+              — but the proportional gap between September and January
+              held roughly constant. Whatever's driving the seasonal
+              hump has stayed similarly strong from 1994 through 2014
+              even as the absolute birth count changed.
+            </p>
           </section>
         </div>
       </article>
@@ -317,8 +561,31 @@ export default function BirthMonthPage() {
             A build-time sanity gate cross-checks the monthly aggregate
             against the dossier's anchors (September ≈ 11,764/day; January
             ≈ 10,678/day; August total share ≈ 8.90%; February total share
-            ≈ 7.60%). If any anchor drifts beyond tolerance, the build
-            refuses to ship and a human has to look at it.
+            ≈ 7.60%). The gate now extends to within-month detail
+            (Sept's #1 day is Sept 9, Dec's last is Dec 25, July's last
+            is Jul 4, January's last is Jan 1) and to the per-year
+            stability check (mean premium 10.20%, range 5.60% in 2001 to
+            13.85% in 2006, early-vs-late delta −0.40 pp). If any anchor
+            drifts beyond tolerance, the build refuses to ship and a
+            human has to look at it.
+          </p>
+          <p className="mt-3 prose-body">
+            The conception-month section is a labelling shift of the
+            monthly aggregate, computed at request time from{" "}
+            <code className="text-sm bg-ink-100 px-1.5 py-0.5 rounded">
+              lib/birthMonth.ts
+            </code>
+            . The stability JSON{" "}
+            <code className="text-sm bg-ink-100 px-1.5 py-0.5 rounded">
+              data/birth-month-stability.json
+            </code>{" "}
+            is regenerated by{" "}
+            <code className="text-sm bg-ink-100 px-1.5 py-0.5 rounded">
+              scripts/build-birth-month-stability.ts
+            </code>
+            , which reads the same raw FTE CSVs that drive the rarity
+            data (same stitching: CDC 1994–2003 + SSA 2004–2014, the
+            2000–2003 SSA overlap dropped).
           </p>
           <p className="mt-3 prose-body text-sm text-ink-500">
             Required attribution: {FTE_ATTRIBUTION}

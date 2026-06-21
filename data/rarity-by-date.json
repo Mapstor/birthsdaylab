@@ -171,6 +171,512 @@
       "share": 0.08342382899762042
     }
   ],
+  "monthDetail": [
+    {
+      "month": 1,
+      "name": "January",
+      "top5": [
+        {
+          "mmdd": "01-24",
+          "day": 24,
+          "avgPerYear": 11049
+        },
+        {
+          "mmdd": "01-10",
+          "day": 10,
+          "avgPerYear": 11023
+        },
+        {
+          "mmdd": "01-04",
+          "day": 4,
+          "avgPerYear": 11019
+        },
+        {
+          "mmdd": "01-14",
+          "day": 14,
+          "avgPerYear": 10976
+        },
+        {
+          "mmdd": "01-11",
+          "day": 11,
+          "avgPerYear": 10975
+        }
+      ],
+      "highest": {
+        "mmdd": "01-24",
+        "day": 24,
+        "avgPerYear": 11049
+      },
+      "lowest": {
+        "mmdd": "01-01",
+        "day": 1,
+        "avgPerYear": 7792
+      },
+      "spreadPct": 41.8
+    },
+    {
+      "month": 2,
+      "name": "February",
+      "top5": [
+        {
+          "mmdd": "02-14",
+          "day": 14,
+          "avgPerYear": 11636
+        },
+        {
+          "mmdd": "02-15",
+          "day": 15,
+          "avgPerYear": 11188
+        },
+        {
+          "mmdd": "02-07",
+          "day": 7,
+          "avgPerYear": 11149
+        },
+        {
+          "mmdd": "02-22",
+          "day": 22,
+          "avgPerYear": 11111
+        },
+        {
+          "mmdd": "02-08",
+          "day": 8,
+          "avgPerYear": 11063
+        }
+      ],
+      "highest": {
+        "mmdd": "02-14",
+        "day": 14,
+        "avgPerYear": 11636
+      },
+      "lowest": {
+        "mmdd": "02-13",
+        "day": 13,
+        "avgPerYear": 10604
+      },
+      "spreadPct": 9.73
+    },
+    {
+      "month": 3,
+      "name": "March",
+      "top5": [
+        {
+          "mmdd": "03-21",
+          "day": 21,
+          "avgPerYear": 11181
+        },
+        {
+          "mmdd": "03-17",
+          "day": 17,
+          "avgPerYear": 11137
+        },
+        {
+          "mmdd": "03-01",
+          "day": 1,
+          "avgPerYear": 11129
+        },
+        {
+          "mmdd": "03-14",
+          "day": 14,
+          "avgPerYear": 11119
+        },
+        {
+          "mmdd": "03-07",
+          "day": 7,
+          "avgPerYear": 11087
+        }
+      ],
+      "highest": {
+        "mmdd": "03-21",
+        "day": 21,
+        "avgPerYear": 11181
+      },
+      "lowest": {
+        "mmdd": "03-13",
+        "day": 13,
+        "avgPerYear": 10654
+      },
+      "spreadPct": 4.95
+    },
+    {
+      "month": 4,
+      "name": "April",
+      "top5": [
+        {
+          "mmdd": "04-04",
+          "day": 4,
+          "avgPerYear": 11219
+        },
+        {
+          "mmdd": "04-11",
+          "day": 11,
+          "avgPerYear": 11059
+        },
+        {
+          "mmdd": "04-02",
+          "day": 2,
+          "avgPerYear": 11004
+        },
+        {
+          "mmdd": "04-18",
+          "day": 18,
+          "avgPerYear": 11004
+        },
+        {
+          "mmdd": "04-25",
+          "day": 25,
+          "avgPerYear": 10996
+        }
+      ],
+      "highest": {
+        "mmdd": "04-04",
+        "day": 4,
+        "avgPerYear": 11219
+      },
+      "lowest": {
+        "mmdd": "04-01",
+        "day": 1,
+        "avgPerYear": 10300
+      },
+      "spreadPct": 8.92
+    },
+    {
+      "month": 5,
+      "name": "May",
+      "top5": [
+        {
+          "mmdd": "05-23",
+          "day": 23,
+          "avgPerYear": 11525
+        },
+        {
+          "mmdd": "05-24",
+          "day": 24,
+          "avgPerYear": 11367
+        },
+        {
+          "mmdd": "05-22",
+          "day": 22,
+          "avgPerYear": 11288
+        },
+        {
+          "mmdd": "05-16",
+          "day": 16,
+          "avgPerYear": 11283
+        },
+        {
+          "mmdd": "05-21",
+          "day": 21,
+          "avgPerYear": 11254
+        }
+      ],
+      "highest": {
+        "mmdd": "05-23",
+        "day": 23,
+        "avgPerYear": 11525
+      },
+      "lowest": {
+        "mmdd": "05-26",
+        "day": 26,
+        "avgPerYear": 10401
+      },
+      "spreadPct": 10.81
+    },
+    {
+      "month": 6,
+      "name": "June",
+      "top5": [
+        {
+          "mmdd": "06-27",
+          "day": 27,
+          "avgPerYear": 11590
+        },
+        {
+          "mmdd": "06-28",
+          "day": 28,
+          "avgPerYear": 11557
+        },
+        {
+          "mmdd": "06-30",
+          "day": 30,
+          "avgPerYear": 11547
+        },
+        {
+          "mmdd": "06-20",
+          "day": 20,
+          "avgPerYear": 11502
+        },
+        {
+          "mmdd": "06-25",
+          "day": 25,
+          "avgPerYear": 11406
+        }
+      ],
+      "highest": {
+        "mmdd": "06-27",
+        "day": 27,
+        "avgPerYear": 11590
+      },
+      "lowest": {
+        "mmdd": "06-08",
+        "day": 8,
+        "avgPerYear": 11025
+      },
+      "spreadPct": 5.13
+    },
+    {
+      "month": 7,
+      "name": "July",
+      "top5": [
+        {
+          "mmdd": "07-07",
+          "day": 7,
+          "avgPerYear": 12108
+        },
+        {
+          "mmdd": "07-08",
+          "day": 8,
+          "avgPerYear": 11944
+        },
+        {
+          "mmdd": "07-01",
+          "day": 1,
+          "avgPerYear": 11860
+        },
+        {
+          "mmdd": "07-02",
+          "day": 2,
+          "avgPerYear": 11828
+        },
+        {
+          "mmdd": "07-11",
+          "day": 11,
+          "avgPerYear": 11794
+        }
+      ],
+      "highest": {
+        "mmdd": "07-07",
+        "day": 7,
+        "avgPerYear": 12108
+      },
+      "lowest": {
+        "mmdd": "07-04",
+        "day": 4,
+        "avgPerYear": 8796
+      },
+      "spreadPct": 37.65
+    },
+    {
+      "month": 8,
+      "name": "August",
+      "top5": [
+        {
+          "mmdd": "08-08",
+          "day": 8,
+          "avgPerYear": 11951
+        },
+        {
+          "mmdd": "08-29",
+          "day": 29,
+          "avgPerYear": 11924
+        },
+        {
+          "mmdd": "08-15",
+          "day": 15,
+          "avgPerYear": 11921
+        },
+        {
+          "mmdd": "08-28",
+          "day": 28,
+          "avgPerYear": 11855
+        },
+        {
+          "mmdd": "08-22",
+          "day": 22,
+          "avgPerYear": 11825
+        }
+      ],
+      "highest": {
+        "mmdd": "08-08",
+        "day": 8,
+        "avgPerYear": 11951
+      },
+      "lowest": {
+        "mmdd": "08-03",
+        "day": 3,
+        "avgPerYear": 11332
+      },
+      "spreadPct": 5.46
+    },
+    {
+      "month": 9,
+      "name": "September",
+      "top5": [
+        {
+          "mmdd": "09-09",
+          "day": 9,
+          "avgPerYear": 12301
+        },
+        {
+          "mmdd": "09-19",
+          "day": 19,
+          "avgPerYear": 12229
+        },
+        {
+          "mmdd": "09-12",
+          "day": 12,
+          "avgPerYear": 12224
+        },
+        {
+          "mmdd": "09-17",
+          "day": 17,
+          "avgPerYear": 12148
+        },
+        {
+          "mmdd": "09-10",
+          "day": 10,
+          "avgPerYear": 12143
+        }
+      ],
+      "highest": {
+        "mmdd": "09-09",
+        "day": 9,
+        "avgPerYear": 12301
+      },
+      "lowest": {
+        "mmdd": "09-01",
+        "day": 1,
+        "avgPerYear": 10930
+      },
+      "spreadPct": 12.54
+    },
+    {
+      "month": 10,
+      "name": "October",
+      "top5": [
+        {
+          "mmdd": "10-01",
+          "day": 1,
+          "avgPerYear": 11720
+        },
+        {
+          "mmdd": "10-03",
+          "day": 3,
+          "avgPerYear": 11674
+        },
+        {
+          "mmdd": "10-02",
+          "day": 2,
+          "avgPerYear": 11572
+        },
+        {
+          "mmdd": "10-10",
+          "day": 10,
+          "avgPerYear": 11556
+        },
+        {
+          "mmdd": "10-04",
+          "day": 4,
+          "avgPerYear": 11490
+        }
+      ],
+      "highest": {
+        "mmdd": "10-01",
+        "day": 1,
+        "avgPerYear": 11720
+      },
+      "lowest": {
+        "mmdd": "10-31",
+        "day": 31,
+        "avgPerYear": 9978
+      },
+      "spreadPct": 17.46
+    },
+    {
+      "month": 11,
+      "name": "November",
+      "top5": [
+        {
+          "mmdd": "11-21",
+          "day": 21,
+          "avgPerYear": 11567
+        },
+        {
+          "mmdd": "11-20",
+          "day": 20,
+          "avgPerYear": 11442
+        },
+        {
+          "mmdd": "11-01",
+          "day": 1,
+          "avgPerYear": 11350
+        },
+        {
+          "mmdd": "11-07",
+          "day": 7,
+          "avgPerYear": 11308
+        },
+        {
+          "mmdd": "11-19",
+          "day": 19,
+          "avgPerYear": 11255
+        }
+      ],
+      "highest": {
+        "mmdd": "11-21",
+        "day": 21,
+        "avgPerYear": 11567
+      },
+      "lowest": {
+        "mmdd": "11-27",
+        "day": 27,
+        "avgPerYear": 9718
+      },
+      "spreadPct": 19.02
+    },
+    {
+      "month": 12,
+      "name": "December",
+      "top5": [
+        {
+          "mmdd": "12-20",
+          "day": 20,
+          "avgPerYear": 12009
+        },
+        {
+          "mmdd": "12-29",
+          "day": 29,
+          "avgPerYear": 11956
+        },
+        {
+          "mmdd": "12-19",
+          "day": 19,
+          "avgPerYear": 11935
+        },
+        {
+          "mmdd": "12-30",
+          "day": 30,
+          "avgPerYear": 11889
+        },
+        {
+          "mmdd": "12-28",
+          "day": 28,
+          "avgPerYear": 11855
+        }
+      ],
+      "highest": {
+        "mmdd": "12-20",
+        "day": 20,
+        "avgPerYear": 12009
+      },
+      "lowest": {
+        "mmdd": "12-25",
+        "day": 25,
+        "avgPerYear": 6574
+      },
+      "spreadPct": 82.67
+    }
+  ],
   "dates": [
     {
       "mmdd": "01-01",

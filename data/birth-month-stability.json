@@ -1,0 +1,144 @@
+{
+  "source": "Per-year Sept/Jan aggregation from data/raw/US_births_1994-2003_CDC_NCHS.csv (1994-2003) + data/raw/US_births_2000-2014_SSA.csv (2004-2014). Same stitching as scripts/build-rarity-data.ts.",
+  "generated": "2026-06-21",
+  "yearly": [
+    {
+      "year": 1994,
+      "septAvgPerDay": 11307,
+      "janAvgPerDay": 10345,
+      "premiumPct": 9.3
+    },
+    {
+      "year": 1995,
+      "septAvgPerDay": 11303,
+      "janAvgPerDay": 10194,
+      "premiumPct": 10.884
+    },
+    {
+      "year": 1996,
+      "septAvgPerDay": 11212,
+      "janAvgPerDay": 10138,
+      "premiumPct": 10.588
+    },
+    {
+      "year": 1997,
+      "septAvgPerDay": 11120,
+      "janAvgPerDay": 10233,
+      "premiumPct": 8.672
+    },
+    {
+      "year": 1998,
+      "septAvgPerDay": 11446,
+      "janAvgPerDay": 10301,
+      "premiumPct": 11.114
+    },
+    {
+      "year": 1999,
+      "septAvgPerDay": 11647,
+      "janAvgPerDay": 10296,
+      "premiumPct": 13.119
+    },
+    {
+      "year": 2000,
+      "septAvgPerDay": 11587,
+      "janAvgPerDay": 10649,
+      "premiumPct": 8.812
+    },
+    {
+      "year": 2001,
+      "septAvgPerDay": 11419,
+      "janAvgPerDay": 10813,
+      "premiumPct": 5.604
+    },
+    {
+      "year": 2002,
+      "septAvgPerDay": 11627,
+      "janAvgPerDay": 10667,
+      "premiumPct": 9.002
+    },
+    {
+      "year": 2003,
+      "septAvgPerDay": 11988,
+      "janAvgPerDay": 10639,
+      "premiumPct": 12.683
+    },
+    {
+      "year": 2004,
+      "septAvgPerDay": 12097,
+      "janAvgPerDay": 10938,
+      "premiumPct": 10.592
+    },
+    {
+      "year": 2005,
+      "septAvgPerDay": 12345,
+      "janAvgPerDay": 10886,
+      "premiumPct": 13.4
+    },
+    {
+      "year": 2006,
+      "septAvgPerDay": 12707,
+      "janAvgPerDay": 11161,
+      "premiumPct": 13.855
+    },
+    {
+      "year": 2007,
+      "septAvgPerDay": 12426,
+      "janAvgPerDay": 11630,
+      "premiumPct": 6.845
+    },
+    {
+      "year": 2008,
+      "septAvgPerDay": 12454,
+      "janAvgPerDay": 11673,
+      "premiumPct": 6.691
+    },
+    {
+      "year": 2009,
+      "septAvgPerDay": 12256,
+      "janAvgPerDay": 11064,
+      "premiumPct": 10.781
+    },
+    {
+      "year": 2010,
+      "septAvgPerDay": 11863,
+      "janAvgPerDay": 10585,
+      "premiumPct": 12.078
+    },
+    {
+      "year": 2011,
+      "septAvgPerDay": 11689,
+      "janAvgPerDay": 10479,
+      "premiumPct": 11.546
+    },
+    {
+      "year": 2012,
+      "septAvgPerDay": 11478,
+      "janAvgPerDay": 10344,
+      "premiumPct": 10.962
+    },
+    {
+      "year": 2013,
+      "septAvgPerDay": 11389,
+      "janAvgPerDay": 10560,
+      "premiumPct": 7.855
+    },
+    {
+      "year": 2014,
+      "septAvgPerDay": 11683,
+      "janAvgPerDay": 10644,
+      "premiumPct": 9.764
+    }
+  ],
+  "stats": {
+    "n": 21,
+    "meanPct": 10.197,
+    "stdevPct": 2.215,
+    "minPct": 5.604,
+    "maxPct": 13.855,
+    "minYear": 2001,
+    "maxYear": 2006,
+    "early7MeanPct": 10.355,
+    "late7MeanPct": 9.954,
+    "earlyLateDeltaPp": -0.402
+  }
+}

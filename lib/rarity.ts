@@ -31,6 +31,17 @@ export type MonthEntry = {
   share: number;
 };
 
+export type MonthDetail = {
+  month: number;
+  name: string;
+  top5: { mmdd: string; day: number; avgPerYear: number }[];
+  highest: { mmdd: string; day: number; avgPerYear: number };
+  lowest: { mmdd: string; day: number; avgPerYear: number };
+  /** (max - min) / min × 100 — the within-month spread metric used on the
+   *  page. Matches the page's "September is X% above January" framing. */
+  spreadPct: number;
+};
+
 export type RarityData = {
   source: {
     name: string;
@@ -59,6 +70,7 @@ export type RarityData = {
     weekendGapPct: number;
   };
   monthly: MonthEntry[];
+  monthDetail: MonthDetail[];
   dates: DateEntry[];
 };
 

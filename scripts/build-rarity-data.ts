@@ -210,6 +210,44 @@ const monthly = Array.from(moMap.entries())
   }))
   .sort((a, b) => a.month - b.month);
 
+// ---------- Per-month detail: top-5, extrema, within-month spread ----------
+// Feb 29 is excluded from per-month rankings (consistent with how the global
+// ranking treats it). The spread metric is (max - min) / min, matching the
+// page's existing "September is ~10% above January" framing.
+type MonthDetail = {
+  month: number;
+  name: string;
+  top5: { mmdd: string; day: number; avgPerYear: number }[];
+  highest: { mmdd: string; day: number; avgPerYear: number };
+  lowest: { mmdd: string; day: number; avgPerYear: number };
+  spreadPct: number; // (max - min) / min × 100
+};
+const monthDetail: MonthDetail[] = [];
+for (let m = 1; m <= 12; m++) {
+  const monthDates = allDates
+    .filter((d) => d.month === m && !(d.month === 2 && d.day === 29))
+    .map((d) => ({
+      mmdd: `${String(d.month).padStart(2, "0")}-${String(d.day).padStart(2, "0")}`,
+      day: d.day,
+      avgPerYear: d.avgPerYear,
+    }))
+    .sort((a, b) => b.avgPerYear - a.avgPerYear);
+  if (monthDates.length === 0) throw new Error(`No dates for month ${m}`);
+  const top5 = monthDates.slice(0, 5);
+  const highest = monthDates[0];
+  const lowest = monthDates[monthDates.length - 1];
+  const spreadPct =
+    ((highest.avgPerYear - lowest.avgPerYear) / lowest.avgPerYear) * 100;
+  monthDetail.push({
+    month: m,
+    name: MONTH_NAMES[m - 1],
+    top5,
+    highest,
+    lowest,
+    spreadPct,
+  });
+}
+
 // ---------- Sanity gate ----------
 // Default: ±1% relative. Some dossier figures are stated rounded to whole
 // percentage points (e.g. "weekends average 34% fewer"); for those, an absolute
@@ -298,6 +336,68 @@ check(
   monthly.find((m) => m.month === 2)!.share * 100,
   { kind: "absPp", value: 0.05 }
 );
+
+// Within-month detail anchors (dossier §3 "Within-month detail" block)
+function detail(m: number): MonthDetail {
+  const d = monthDetail.find((x) => x.month === m);
+  if (!d) throw new Error(`No detail for month ${m}`);
+  return d;
+}
+// Most-common-in-month anchors
+check("Sep within-month #1 day", 9, detail(9).highest.day, { kind: "absPp", value: 0 });
+check("Sep within-month #1 avg/yr", 12_301, detail(9).highest.avgPerYear);
+check("Feb within-month #1 day", 14, detail(2).highest.day, { kind: "absPp", value: 0 });
+check("Jul within-month #1 day", 7, detail(7).highest.day, { kind: "absPp", value: 0 });
+check("Dec within-month #1 day", 20, detail(12).highest.day, { kind: "absPp", value: 0 });
+// Least-common-in-month anchors
+check("Sep within-month last day", 1, detail(9).lowest.day, { kind: "absPp", value: 0 });
+check("Jul within-month last day", 4, detail(7).lowest.day, { kind: "absPp", value: 0 });
+check("Jul within-month last avg/yr", 8_796, detail(7).lowest.avgPerYear);
+check("Jan within-month last day", 1, detail(1).lowest.day, { kind: "absPp", value: 0 });
+check("Jan within-month last avg/yr", 7_792, detail(1).lowest.avgPerYear);
+check("Dec within-month last day", 25, detail(12).lowest.day, { kind: "absPp", value: 0 });
+check("Dec within-month last avg/yr", 6_574, detail(12).lowest.avgPerYear);
+// Spread (max-min)/min anchors — must match the dossier values
+check("Sep within-month spread %", 12.5, detail(9).spreadPct, { kind: "absPp", value: 0.5 });
+check("Dec within-month spread %", 82.7, detail(12).spreadPct, { kind: "absPp", value: 1.0 });
+check("Jul within-month spread %", 37.7, detail(7).spreadPct, { kind: "absPp", value: 1.0 });
+check("Jan within-month spread %", 41.8, detail(1).spreadPct, { kind: "absPp", value: 1.0 });
+check("Aug within-month spread %", 5.5, detail(8).spreadPct, { kind: "absPp", value: 0.5 });
+// Top-5 cross-checks: Sep top-5 must contain Sep 9, 19, 12, 17, 10 (and no others)
+const sepTop5Days = detail(9).top5.map((d) => d.day).sort((a, b) => a - b);
+const sepExpected = [9, 10, 12, 17, 19];
+const sepMatch =
+  sepTop5Days.length === sepExpected.length &&
+  sepTop5Days.every((d, i) => d === sepExpected[i]);
+if (!sepMatch) {
+  throw new Error(
+    `Sep top-5 days drifted from dossier: expected [9,10,12,17,19], got [${sepTop5Days.join(", ")}]`
+  );
+}
+// Dec bottom-5 must contain Dec 23, 24, 25, 26, 31 (the holiday week)
+const decBottom5Days = monthDetail
+  .find((x) => x.month === 12)!
+  .top5; // top5 array order, but we want bottom5 — recompute
+const decAll = allDates
+  .filter((d) => d.month === 12)
+  .map((d) => d.day)
+  .sort((a, b) => {
+    const va = allDates.find((x) => x.month === 12 && x.day === a)!.avgPerYear;
+    const vb = allDates.find((x) => x.month === 12 && x.day === b)!.avgPerYear;
+    return va - vb;
+  });
+const decBottom5 = decAll.slice(0, 5).sort((a, b) => a - b);
+const decExpected = [23, 24, 25, 26, 31];
+const decMatch =
+  decBottom5.length === decExpected.length &&
+  decBottom5.every((d, i) => d === decExpected[i]);
+if (!decMatch) {
+  throw new Error(
+    `Dec bottom-5 days drifted from dossier: expected [23,24,25,26,31], got [${decBottom5.join(", ")}]`
+  );
+}
+console.log(`  PASS  Sep top-5 days = [9,10,12,17,19]`);
+console.log(`  PASS  Dec bottom-5 days = [23,24,25,26,31]`);
 
 let failed = 0;
 type AnchorReport = {
@@ -412,6 +512,14 @@ const summary = {
     weekendGapPct,
   },
   monthly,
+  monthDetail: monthDetail.map((d) => ({
+    month: d.month,
+    name: d.name,
+    top5: d.top5.map((t) => ({ mmdd: t.mmdd, day: t.day, avgPerYear: Math.round(t.avgPerYear) })),
+    highest: { mmdd: d.highest.mmdd, day: d.highest.day, avgPerYear: Math.round(d.highest.avgPerYear) },
+    lowest: { mmdd: d.lowest.mmdd, day: d.lowest.day, avgPerYear: Math.round(d.lowest.avgPerYear) },
+    spreadPct: Number(d.spreadPct.toFixed(2)),
+  })),
   dates: dates.map((d) => ({
     mmdd: `${String(d.month).padStart(2, "0")}-${String(d.day).padStart(2, "0")}`,
     month: d.month,
