@@ -35,6 +35,56 @@ export const BIRTH_STATS = {
       },
     ],
   },
+  medical: {
+    /** U.S. cesarean delivery rate, final NCHS figures. Values:
+     *   - rate2024: 32.4% (NCHS Data Brief 535)
+     *   - rate2024LowRisk: 26.6% (low-risk cesarean rate)
+     *   - rate2019Trough: 31.7% (the 2019 low after the 2009 peak)
+     *   - rate2009Peak: 32.9% — CROSS-PAGE ANCHOR with /day-of-week-born
+     *     (the page's "Has the weekend gap widened over time?" section
+     *     names the 2009 cesarean peak; this hub must agree exactly.)
+     */
+    cesarean: {
+      rate2024: 32.4,
+      rate2024LowRisk: 26.6,
+      rate2019Trough: 31.7,
+      rate2009Peak: 32.9,
+    },
+    /** U.S. preterm birth rate (delivery <37 weeks). FULL ARC values,
+     *  used to write the precise multi-year characterization rather
+     *  than the over-simplified "rose through 2019 then elevated"
+     *  framing. */
+    preterm: {
+      rate2007: 10.44,
+      rate2014Trough: 9.57,
+      rate2019: 10.23,
+      rate2021Peak: 10.49,
+      rate2022: 10.38,
+      rate2024: 10.41,
+    },
+    /** U.S. twin birth rate, latest published. EXPLICITLY 2023 — the
+     *  CDC's 2024 final didn't refresh the multiples release. The year
+     *  string and the rate value are BOTH gated; the prose must label
+     *  "2023" within 50 characters of "30.7" or the audit fails. */
+    twins: {
+      rate2023: 30.7, // per 1,000 births
+      year: 2023, // tripwire — must NOT drift to 2024
+      changeVs2022Pct: -2,
+    },
+    /** Age-of-mother arc, 2024 final, three direction descriptors. The
+     *  triple is set up as a tuple so the QA "direction lock" can match
+     *  the rendered prose's directions exactly. */
+    byAge2024: {
+      directionUnder35: "decreased",
+      direction35to39: "unchanged",
+      direction40to44: "rose",
+    },
+    /** Citation strings — tripwire-locked. Drift fails the gate. */
+    citations: {
+      dataBrief535: "NCHS Data Brief No. 535",
+      nvsr74_1: "NVSR 74-1",
+    },
+  },
   world: {
     yearLow: 132_000_000,
     yearHigh: 140_000_000,

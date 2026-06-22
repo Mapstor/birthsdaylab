@@ -327,6 +327,184 @@ export default function BirthStatisticsPage() {
             </p>
           </section>
 
+          <section aria-labelledby="by-age">
+            <h2 id="by-age" className="h2-section">
+              U.S. births by mother&apos;s age
+            </h2>
+            <p className="mt-3">
+              The 2024 final report (<strong>{BIRTH_STATS.medical.citations.dataBrief535}</strong>)
+              tracks age-specific birth rates by mother&apos;s age band.
+              Across the three groupings the CDC reports, two move in
+              opposite directions in a single year:
+            </p>
+            <div className="mt-4 overflow-x-auto">
+              <table className="data-table" aria-label="U.S. age-specific birth-rate change in 2024 by mother's age band">
+                <caption className="sr-only">
+                  Direction of change in 2024 U.S. age-specific birth
+                  rates by mother&apos;s age band, per NCHS Data Brief
+                  No. 535.
+                </caption>
+                <thead>
+                  <tr>
+                    <th>Age band</th>
+                    <th>Direction in 2024</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>15 – 34</td>
+                    <td>
+                      <strong>{BIRTH_STATS.medical.byAge2024.directionUnder35}</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>35 – 39</td>
+                    <td>
+                      <strong>{BIRTH_STATS.medical.byAge2024.direction35to39}</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>40 – 44</td>
+                    <td>
+                      <strong>{BIRTH_STATS.medical.byAge2024.direction40to44}</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4">
+              The continued decline at 15-34 is the largest piece of
+              this — U.S. teen birth rates remain at record lows. The
+              continued rise at 40-44 is the smaller absolute share
+              but the most consistent direction-of-travel signal in
+              recent natality reports: later childbearing, year after
+              year.
+            </p>
+            <p>
+              The multi-decade arc — mean age at first birth has risen
+              about six years over five decades — lives on{" "}
+              <Link
+                href="/birth-rate-trends"
+                className="underline decoration-ink-300 hover:decoration-ink-700"
+              >
+                Birth-Rate Trends
+              </Link>
+              . This section is the 2024 snapshot only.
+            </p>
+          </section>
+
+          <section aria-labelledby="cesarean">
+            <h2 id="cesarean" className="h2-section">
+              Cesarean delivery rate
+            </h2>
+            <p className="mt-3">
+              The U.S. cesarean delivery rate was{" "}
+              <strong>{BIRTH_STATS.medical.cesarean.rate2024}%</strong> in
+              2024 ({BIRTH_STATS.medical.citations.dataBrief535}) — nearly
+              a third of U.S. births delivered by C-section. The
+              low-risk cesarean rate (the subset narrowed to first-time,
+              full-term, singleton, head-down deliveries — a cleaner
+              measure of practice patterns) was{" "}
+              <strong>{BIRTH_STATS.medical.cesarean.rate2024LowRisk}%</strong>.
+            </p>
+            <p>
+              <strong>Arc</strong>: the headline rate peaked at{" "}
+              <strong>{BIRTH_STATS.medical.cesarean.rate2009Peak}% in 2009</strong>,
+              declined modestly to a{" "}
+              <strong>{BIRTH_STATS.medical.cesarean.rate2019Trough}% trough in 2019</strong>,
+              and has risen nearly every year since 2020 to 2024&apos;s
+              {" "}{BIRTH_STATS.medical.cesarean.rate2024}%. The 2009 peak is
+              the same anchor referenced on{" "}
+              <Link
+                href="/day-of-week-born#gap-evolution"
+                className="underline decoration-ink-300 hover:decoration-ink-700"
+              >
+                Day of the Week Born&apos;s weekend-gap evolution section
+              </Link>
+              , where the rise in scheduled deliveries through the late
+              2000s aligns with the widening weekday/weekend birth gap.
+            </p>
+            <p>
+              The mechanism (scheduled cesareans concentrating into
+              business-hour weekdays) is detailed on that page; this
+              hub anchors the national headline rate and the precise
+              peak / trough / current values that feed the
+              alignment-not-causation framing there.
+            </p>
+          </section>
+
+          <section aria-labelledby="preterm">
+            <h2 id="preterm" className="h2-section">
+              Preterm birth rate
+            </h2>
+            <p className="mt-3">
+              <strong>{BIRTH_STATS.medical.preterm.rate2024}%</strong> of
+              U.S. births in 2024 were preterm (delivery before 37
+              weeks) — about one in ten newborns ({BIRTH_STATS.medical.citations.dataBrief535}).
+            </p>
+            <p>
+              <strong>Arc</strong>: the rate fell from{" "}
+              <strong>{BIRTH_STATS.medical.preterm.rate2007}% in 2007</strong> to a{" "}
+              <strong>{BIRTH_STATS.medical.preterm.rate2014Trough}% trough in 2014</strong>,
+              then rose to{" "}
+              <strong>{BIRTH_STATS.medical.preterm.rate2019}% in 2019</strong>{" "}
+              and peaked at{" "}
+              <strong>{BIRTH_STATS.medical.preterm.rate2021Peak}% in 2021</strong>.
+              It eased to{" "}
+              <strong>{BIRTH_STATS.medical.preterm.rate2022}% in 2022</strong>{" "}
+              and has been essentially unchanged through 2024 at{" "}
+              {BIRTH_STATS.medical.preterm.rate2024}%.
+            </p>
+            <p>
+              The shape is a precise one — trough in 2014, peak in
+              2021, settled near the peak — not a flat "rose then
+              elevated" line. Each anchor year is gated in{" "}
+              <code className="text-sm bg-ink-100 px-1.5 py-0.5 rounded">
+                scripts/check-birth-stats.ts
+              </code>{" "}
+              against {BIRTH_STATS.medical.citations.nvsr74_1} and{" "}
+              {BIRTH_STATS.medical.citations.dataBrief535}, with the
+              trough/peak ordering also asserted.
+            </p>
+          </section>
+
+          <section aria-labelledby="twins-multiples">
+            <h2 id="twins-multiples" className="h2-section">
+              Twin and multiple births
+            </h2>
+            <p className="mt-3">
+              The U.S. twin birth rate in{" "}
+              <strong>{BIRTH_STATS.medical.twins.year}</strong> was{" "}
+              <strong>{BIRTH_STATS.medical.twins.rate2023} per 1,000 births</strong>{" "}
+              — about 3 in every 100 deliveries — and ran roughly{" "}
+              {Math.abs(BIRTH_STATS.medical.twins.changeVs2022Pct)}%
+              below the prior year ({BIRTH_STATS.medical.citations.nvsr74_1}).
+            </p>
+            <p>
+              {BIRTH_STATS.medical.twins.year} is the latest year for
+              which final NCHS data on multiple births is published; the
+              2024 cycle didn&apos;t refresh the multiples release, so
+              2023 stands as the current figure. The
+              {" "}{BIRTH_STATS.medical.twins.year} year-label is gated
+              against drift in the build script.
+            </p>
+            <p>
+              For the population-share framing of &quot;twin&quot; in a
+              different sense — people who share your exact birth date
+              across the U.S. population — see{" "}
+              <Link
+                href="/birthday-twins"
+                className="underline decoration-ink-300 hover:decoration-ink-700"
+              >
+                Birthday Twins
+              </Link>
+              . Both senses sit cleanly side-by-side: this section is
+              about same-pregnancy multiples (an NCHS medical
+              statistic); that page is about same-calendar-date
+              population counts.
+            </p>
+          </section>
+
           <section aria-labelledby="us-in-context">
             <h2 id="us-in-context" className="h2-section">
               U.S. births in context

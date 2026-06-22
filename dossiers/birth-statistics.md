@@ -27,6 +27,18 @@
 - Peaked at **≈146 million in 2012**; now roughly stable-to-declining. Global crude birth rate ≈16 per 1,000; total fertility rate ≈2.2–2.3 (just above the 2.1 replacement level).
 - Distribution: **Asia ≈55%** of births; Africa a large and rising share (~31%); India and China the largest single contributors.
 
+**Medical and demographic snapshot — Phase-2 expansion (all FINAL NCHS, no provisional, no race/ethnicity axis per standing rule):**
+
+*Cesarean delivery rate.* 2024: **32.4%** (NCHS Data Brief 535); low-risk cesarean rate **26.6%**. Arc: peaked at **32.9% in 2009**, declined to a **31.7% trough in 2019**, has risen nearly every year 2020-2024. The 2009 peak is a **cross-page anchor with /day-of-week-born** (same source, same number — drift fails the build).
+
+*Preterm birth rate.* 2024: **10.41%** (NCHS Data Brief 535). Precise arc: declined from **10.44% (2007)** to a **9.57% trough (2014)**, rose to **10.23% (2019)** and peaked at **10.49% (2021)**, eased to **10.38% (2022)**, essentially unchanged through 2024. Six anchor years; trough/peak ordering also asserted in the gate.
+
+*Twin birth rate.* 2023 (latest published — NCHS didn't refresh multiples in the 2024 cycle): **30.7 per 1,000 births**, about 3 in every 100 deliveries, **~2% below 2022** (NVSR 74-1). Year-label tripwire — must NOT drift to 2024. **Triplets and higher-order skipped** (the source breaks them by race, which we don't use; standing rule held).
+
+*By mother's age, 2024.* Direction tuple from NCHS Data Brief 535: ages 15-34 **decreased**, 35-39 **unchanged**, 40-44 **rose**. The continued rise at 40-44 is the consistent direction-of-travel signal across recent NCHS reports; the multi-decade mean-age-at-first-birth arc stays at /birth-rate-trends.
+
+**Per-state NOT vendored on this page** — 2024 per-state extremes (C-section%, preterm%) are locked in Table 4 PDF and could not be verified at vendor time. Same discipline as the Census V2024 vintage: no recalled or stale state numbers. If a clean per-state table is dropped in later, the range extremes can be added as a follow-up.
+
 ## 4. The narrative (prose-able — every number explained, 3–4 sentence paragraphs max)
 - **Capsule (draft):** "About 9,900 babies are born in the United States every day — roughly one every 8.7 seconds — adding up to 3,628,934 births in 2024. Worldwide the number is far larger: somewhere around 360,000–385,000 births a day, or about four every second, totalling roughly 130–140 million a year. Those U.S. figures come from the CDC; the global ones from the UN."
 - **How many each day (US + World):** lead with both, then the per-hour/minute/second breakdown in a small table, each figure explained (e.g. what "one every 8.7 seconds" means).
@@ -63,7 +75,15 @@
 - Depth: ~2,000–2,600 words. Data-rich but the hub stays summary — push the historical trend to the spoke; do not pad to overlap it.
 
 ## 10. QA Gate sign-off
-- [x] US figures from CDC/NCHS (db535, VSRR43)  [x] world figures from UN WPP 2024 (sourced range, not over-precise)
+- [x] US figures from CDC/NCHS (db535, VSRR43)
+- [x] world figures from UN WPP 2024 (sourced range, not over-precise)
+- [x] **medical block: cesarean 32.4 (low-risk 26.6) / 31.7 (2019 trough) / 32.9 (2009 peak); preterm precise 6-pt arc; twin 30.7 (2023 explicit); by-age direction tuple**
+- [x] **cross-page anchor: 2009 cesarean peak 32.9% MUST equal /day-of-week-born's 2009 figure**
+- [x] **twin year-label tripwire: 2023 must appear within 60 chars of "30.7" in the rendered §9**
+- [x] **race/ethnicity rule: no axis added; QA grep on new sections returns 0 for race/Hispanic/racial/ethnicity/white/black/asian/AIAN/NHOPI patterns**
+- [x] **final-2024 single vintage: 2025-provisional language NOT introduced in §6-§9 (existing FAQ mention stays)**
+- [x] **triplets and higher-order multiples skipped (source breaks them by race)**
+- [x] **per-state breakdown deferred (2024 per-state extremes not verified)**
 - [ ] dual US/World answer-first capsule in HTML  [ ] every figure explained in prose  [ ] 3–4 sentence paragraph limit
 - [ ] 2–3 SVGs explained in prose  [ ] Article + Dataset schema matches content  [ ] OG image  [ ] interlinks + breadcrumb (hub)
 - [ ] does NOT duplicate /birth-rate-trends (hands off the historical series)  [ ] methodology + CDC & UN attribution + last-updated

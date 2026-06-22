@@ -76,6 +76,75 @@ if (BIRTH_STATS.world.perDayLow >= BIRTH_STATS.world.perDayHigh) {
   throw new Error("World day range is not ordered low < high.");
 }
 
+// ───── Medical block anchors (Phase-2 expansion) ──────────────────────
+// All values FINAL — no provisional. Race/ethnicity axis deliberately
+// omitted (standing rule).
+
+const med = BIRTH_STATS.medical;
+
+// Cesarean rate anchors — cross-page agreement on the 2009 peak is the
+// integrity-critical one (/day-of-week-born cites the same 32.9%).
+abs("Cesarean rate 2024", 32.4, med.cesarean.rate2024, 0.0);
+abs("Cesarean rate 2024, low-risk", 26.6, med.cesarean.rate2024LowRisk, 0.0);
+abs("Cesarean rate 2019 trough", 31.7, med.cesarean.rate2019Trough, 0.0);
+abs("Cesarean rate 2009 peak (cross-page)", 32.9, med.cesarean.rate2009Peak, 0.0);
+
+// Preterm — precise 6-point arc.
+abs("Preterm rate 2007", 10.44, med.preterm.rate2007, 0.0);
+abs("Preterm rate 2014 trough", 9.57, med.preterm.rate2014Trough, 0.0);
+abs("Preterm rate 2019", 10.23, med.preterm.rate2019, 0.0);
+abs("Preterm rate 2021 peak", 10.49, med.preterm.rate2021Peak, 0.0);
+abs("Preterm rate 2022", 10.38, med.preterm.rate2022, 0.0);
+abs("Preterm rate 2024", 10.41, med.preterm.rate2024, 0.0);
+// Arc consistency: 2014 trough must be below 2007, below 2019, below
+// 2021 peak; 2021 peak must be the high; 2022 < 2021.
+if (
+  !(
+    med.preterm.rate2014Trough < med.preterm.rate2007 &&
+    med.preterm.rate2014Trough < med.preterm.rate2019 &&
+    med.preterm.rate2014Trough < med.preterm.rate2021Peak &&
+    med.preterm.rate2021Peak >= med.preterm.rate2019 &&
+    med.preterm.rate2021Peak >= med.preterm.rate2022 &&
+    med.preterm.rate2021Peak >= med.preterm.rate2024
+  )
+) {
+  throw new Error(
+    "Preterm arc ordering broken: trough/peak structure (2014 trough, 2021 peak) must hold."
+  );
+}
+
+// Twins — explicit 2023 year tripwire (must NOT drift to 2024).
+abs("Twin rate (2023)", 30.7, med.twins.rate2023, 0.0);
+if (med.twins.year !== 2023) {
+  throw new Error(
+    `Twin year drifted: expected 2023, got ${med.twins.year}. The latest published twin rate is 2023 final; the source breaks higher-order multiples by race (which we don't use), so 2024 is unavailable.`
+  );
+}
+abs("Twin change vs 2022 (pp)", -2, med.twins.changeVs2022Pct, 0);
+
+// By-age direction tuple — string lock.
+if (
+  med.byAge2024.directionUnder35 !== "decreased" ||
+  med.byAge2024.direction35to39 !== "unchanged" ||
+  med.byAge2024.direction40to44 !== "rose"
+) {
+  throw new Error(
+    "By-age direction tuple drifted from {decreased, unchanged, rose}."
+  );
+}
+
+// Citation strings — must be exact.
+if (med.citations.dataBrief535 !== "NCHS Data Brief No. 535") {
+  throw new Error(`Citation drift: dataBrief535 = "${med.citations.dataBrief535}"`);
+}
+if (med.citations.nvsr74_1 !== "NVSR 74-1") {
+  throw new Error(`Citation drift: nvsr74_1 = "${med.citations.nvsr74_1}"`);
+}
+console.log("  PASS  Preterm arc trough/peak ordering");
+console.log("  PASS  Twin year tripwire (2023)");
+console.log("  PASS  By-age direction tuple {decreased, unchanged, rose}");
+console.log("  PASS  Citation strings (Data Brief 535, NVSR 74-1)");
+
 let failed = 0;
 console.log("Birth-statistics derivation sanity gate:");
 for (const a of anchors) {
