@@ -79,7 +79,24 @@ export const SUPERVISORY_AUTHORITY = {
 // than derived from the rarity multiplier (the calendar-occurrence rate
 // dominates, not the natural distribution).
 export const UN_WORLD_POPULATION_2024 = 8_200_000_000;
-export const US_POPULATION_2025 = 342_000_000;
+
+/** U.S. Census Bureau, Vintage 2024 (POPESTIMATE2024, July 1 2024).
+ *  Used page-wide on /birthday-twins so the headline figure and the
+ *  per-state breakdown are one consistent vintage — Census says
+ *  vintages must NOT be mixed. Exact value reconciles to the V2024
+ *  state-by-state file vendored at data/us-state-population-v2024.csv
+ *  (gated by scripts/build-twins-states.ts at 15 anchors). */
+export const US_POPULATION_V2024 = 340_110_988;
+
+/** UN-direct headline anchors from the UN World Population Prospects
+ *  2024 Revision. Stored at UN's stated precision (~1.4 billion each
+ *  for India and China; UN does not publish a per-country precise
+ *  table for general use — precise per-country tables in most public
+ *  databases come from World Bank, NOT UN). The page never prints
+ *  precision beyond what UN states directly. */
+export const INDIA_POPULATION_2024 = 1_400_000_000;
+export const CHINA_POPULATION_2024 = 1_400_000_000;
+
 export const LEAPLINGS_WORLDWIDE = 5_000_000;
 export const UN_WPP_URL: string | null = null;
 export const US_CENSUS_URL: string | null = null;

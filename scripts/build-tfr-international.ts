@@ -45,6 +45,11 @@ type IntlData = {
     namedCountries: string[];
     approxTfr: number;
   };
+  populations2024: {
+    global: number;
+    india: number;
+    china: number;
+  };
 };
 
 const data: IntlData = JSON.parse(readFileSync(JSON_PATH, "utf8"));
@@ -114,6 +119,12 @@ set(
   data.highFertility.namedCountries
 );
 exact("High-fertility approx TFR", 6, data.highFertility.approxTfr);
+
+// UN-direct population anchors (used by /birthday-twins §1 international
+// extension). Stored at UN's stated precision — no World Bank values.
+exact("India population (UN ~1.4B)", 1_400_000_000, data.populations2024.india);
+exact("China population (UN ~1.4B)", 1_400_000_000, data.populations2024.china);
+exact("Global population (UN ~8.2B)", 8_200_000_000, data.populations2024.global);
 
 // Citation string tripwire — locks attribution exactly.
 exact(

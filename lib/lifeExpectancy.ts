@@ -40,6 +40,39 @@ export type LifeTable = {
 /** Milestone ages featured in the survival table and chart annotations. */
 export const SURVIVAL_MILESTONES = [50, 65, 75, 80, 85, 90, 100] as const;
 
+/** Reference year used by cohort-survival displays on /birthday-twins §5
+ *  (and any other "alive today" derivations). Bump this when the SSA
+ *  table is refreshed. The 2023 period table is the latest available;
+ *  applying it to a 2026 cohort gives "what fraction of a 2023-mortality
+ *  cohort would still be alive in 2026". Honest framing is the page's
+ *  responsibility. */
+export const COHORT_REFERENCE_YEAR = 2026;
+
+/** Earliest birth year the §5 picker accepts. Below this, the period
+ *  table is at age ≥ maxAge (100) and the figure is capped — we surface
+ *  the same answer for any earlier year, with the period-basis caveat
+ *  making clear the true cohort-specific survival is somewhat higher. */
+export const COHORT_MIN_BIRTH_YEAR = 1920;
+
+/**
+ * Estimated share of an original U.S. cohort born in `birthYear` still
+ * alive in the reference year. Population-average estimate on the 2023
+ * SSA period basis (sex-combined 50/50 average); not a personal
+ * prediction. For older birth years the period table over-estimates
+ * mortality (it assumes 2023 rates held throughout their lifespan), so
+ * the TRUE survival is somewhat higher than what this returns — the page
+ * prose surfaces that caveat explicitly.
+ *
+ * Returns a fraction in [0, 1]. Clamps the implied age to [0, maxAge].
+ */
+export function cohortSurvivalFraction(birthYear: number): number {
+  const ageRaw = COHORT_REFERENCE_YEAR - birthYear;
+  const age = Math.max(0, Math.min(LIFE.maxAge, ageRaw));
+  const row = LIFE.rows[age];
+  const avg = (row.maleSurv + row.femaleSurv) / 2;
+  return avg / 100_000;
+}
+
 export const LIFE: LifeTable = life as LifeTable;
 
 /**

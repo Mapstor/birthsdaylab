@@ -1,7 +1,7 @@
 import {
   LEAPLINGS_WORLDWIDE,
   UN_WORLD_POPULATION_2024,
-  US_POPULATION_2025,
+  US_POPULATION_V2024,
 } from "@/lib/constants";
 import { formatApprox } from "@/lib/twins";
 
@@ -14,7 +14,7 @@ import { formatApprox } from "@/lib/twins";
  */
 export default function TwinsAnswerCapsule() {
   const avgWorld = Math.round(UN_WORLD_POPULATION_2024 / 365.25);
-  const avgUs = Math.round(US_POPULATION_2025 / 365.25);
+  const avgUs = Math.round(US_POPULATION_V2024 / 365.25);
 
   return (
     <section

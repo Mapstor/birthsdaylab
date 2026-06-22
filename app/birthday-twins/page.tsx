@@ -5,14 +5,17 @@ import TwinsTool from "@/components/twins/TwinsTool";
 import TwinsScaleSVG from "@/components/twins/TwinsScaleSVG";
 import DateComparisonSVG from "@/components/twins/DateComparisonSVG";
 import StatesTable from "@/components/twins/StatesTable";
+import CohortSurvivalPicker from "@/components/twins/CohortSurvivalPicker";
 import FAQ from "@/components/FAQ";
 import { STATES, twinsInStateAvg } from "@/lib/twinsStates";
+import { INTL } from "@/lib/tfrInternational";
 import {
+  INDIA_POPULATION_2024,
   LAST_UPDATED,
   LEAPLINGS_WORLDWIDE,
   SITE_URL,
   UN_WORLD_POPULATION_2024,
-  US_POPULATION_2025,
+  US_POPULATION_V2024,
 } from "@/lib/constants";
 import { formatApprox, parseTwinsParam } from "@/lib/twins";
 import { buildTwinsMetadata } from "@/lib/seo";
@@ -71,7 +74,7 @@ export default async function BirthdayTwinsPage({
   const initialBirthday = parseTwinsParam(rawD ?? null);
 
   const avgWorld = Math.round(UN_WORLD_POPULATION_2024 / 365.25);
-  const avgUs = Math.round(US_POPULATION_2025 / 365.25);
+  const avgUs = Math.round(US_POPULATION_V2024 / 365.25);
 
   const graph = [
     breadcrumbList([
@@ -139,7 +142,7 @@ export default async function BirthdayTwinsPage({
             </p>
             <p>
               The U.S. arithmetic is the same. With about{" "}
-              <strong>{formatApprox(US_POPULATION_2025)}</strong> people
+              <strong>{formatApprox(US_POPULATION_V2024)}</strong> people
               per recent U.S. Census Bureau estimates, an average date
               has roughly{" "}
               <strong>{formatApprox(avgUs)}</strong> birthday twins in
@@ -151,6 +154,26 @@ export default async function BirthdayTwinsPage({
               best answer this page can give, because birthdays aren't
               evenly distributed across the year — and the rest of this
               page uses real U.S. birth records to adjust it.
+            </p>
+            <p>
+              For international scale: per the <strong>{INTL.source.citation}</strong>,
+              India and China each hold nearly{" "}
+              <strong>{formatApprox(INDIA_POPULATION_2024)}</strong>{" "}
+              people. Each one alone has roughly{" "}
+              <strong>
+                {formatApprox(Math.round(INDIA_POPULATION_2024 / 365.25))}
+              </strong>{" "}
+              people on an average calendar date — roughly four times the
+              U.S. count for the same date. The U.S. at{" "}
+              <strong>{formatApprox(US_POPULATION_V2024)}</strong>{" "}
+              holds about{" "}
+              <strong>
+                {Math.round((US_POPULATION_V2024 / UN_WORLD_POPULATION_2024) * 100)}%
+              </strong>{" "}
+              of an average date's worldwide twins. UN states India and
+              China at roughly 1.4 billion each at its published
+              precision; the page never prints precision beyond what UN
+              states directly.
             </p>
           </section>
 
@@ -272,6 +295,47 @@ export default async function BirthdayTwinsPage({
               born in 2024 will be different from the figure that
               applied to someone born in 1985, when the U.S. recorded
               about 3.76 million births in a year.
+            </p>
+          </section>
+
+          <section aria-labelledby="alive-today">
+            <h2 id="alive-today" className="h2-section">
+              How many of them are still alive today?
+            </h2>
+            <p className="mt-3">
+              Some of your birthday twins were born in the same year
+              you were. The 2023 SSA period life table tracks 100,000
+              newborns of each sex through every age — applied to a
+              birth year, it gives a population-average estimate of
+              the original cohort that remains alive today. This is a
+              demographic average for the U.S. Social Security area,
+              not a personal prediction.
+            </p>
+            <p>
+              The estimate uses a <em>period</em> basis, meaning it
+              assumes today's mortality rates held throughout the
+              cohort's lifespan. For older birth years that actually
+              lived through declining U.S. mortality (the 1950s through
+              the 2000s saw steady gains in life expectancy), the true
+              survival is <strong>somewhat higher than this period
+              estimate suggests</strong>. The period figure is a
+              conservative approximation; the cohort reality is more
+              favourable.
+            </p>
+            <CohortSurvivalPicker className="mt-5" />
+            <p className="mt-6">
+              The full survivor curve, with separate male and female
+              lines, the sex-gap visualization, and milestone tables,
+              lives on{" "}
+              <Link
+                href="/age-calculator"
+                className="underline decoration-ink-300 hover:decoration-ink-700"
+              >
+                the Age Calculator
+              </Link>
+              . That page uses the same SSA 2023 source data this
+              section reads from — no duplication, just different
+              angles on the same vendored table.
             </p>
           </section>
 

@@ -18,7 +18,7 @@ import { RARITY, lookupByMMDD, formatMMDD } from "./rarity";
 import {
   LEAPLINGS_WORLDWIDE,
   UN_WORLD_POPULATION_2024,
-  US_POPULATION_2025,
+  US_POPULATION_V2024,
 } from "./constants";
 
 const DAYS_PER_YEAR = 365.25;
@@ -64,7 +64,7 @@ export function computeTwinsForDate(month: number, day: number): TwinsResult | n
   if (entry.isLeap) {
     // Feb 29 — use the verified ~5M leaplings worldwide figure directly.
     // U.S. share scales from that by the U.S./world population ratio.
-    const usShareOfWorld = US_POPULATION_2025 / UN_WORLD_POPULATION_2024;
+    const usShareOfWorld = US_POPULATION_V2024 / UN_WORLD_POPULATION_2024;
     return {
       worldwide: LEAPLINGS_WORLDWIDE,
       us: Math.round(LEAPLINGS_WORLDWIDE * usShareOfWorld),
@@ -79,7 +79,7 @@ export function computeTwinsForDate(month: number, day: number): TwinsResult | n
 
   const mult = entry.avgPerYear / RARITY.totals.meanPerDay;
   const worldwide = Math.round((UN_WORLD_POPULATION_2024 / DAYS_PER_YEAR) * mult);
-  const us = Math.round((US_POPULATION_2025 / DAYS_PER_YEAR) * mult);
+  const us = Math.round((US_POPULATION_V2024 / DAYS_PER_YEAR) * mult);
 
   return {
     worldwide,
@@ -139,7 +139,7 @@ export function comparisonBenchmarks(): {
   const low = computeTwinsForDate(12, 25)!;
   const average = {
     worldwide: Math.round(UN_WORLD_POPULATION_2024 / DAYS_PER_YEAR),
-    us: Math.round(US_POPULATION_2025 / DAYS_PER_YEAR),
+    us: Math.round(US_POPULATION_V2024 / DAYS_PER_YEAR),
   };
   return { peak, low, average };
 }

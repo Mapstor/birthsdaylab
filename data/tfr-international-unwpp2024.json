@@ -30,5 +30,10 @@
     "region": "sub-Saharan Africa",
     "namedCountries": ["Niger", "Chad", "Somalia"],
     "approxTfr": 6
+  },
+  "populations2024": {
+    "global": 8200000000,
+    "india": 1400000000,
+    "china": 1400000000
   }
 }

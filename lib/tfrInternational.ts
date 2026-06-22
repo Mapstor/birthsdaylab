@@ -40,6 +40,11 @@ export type TfrInternational = {
     namedCountries: string[];
     approxTfr: number;
   };
+  populations2024: {
+    global: number;
+    india: number;
+    china: number;
+  };
 };
 
 export const INTL: TfrInternational = intl as TfrInternational;
