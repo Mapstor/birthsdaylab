@@ -4,7 +4,9 @@ import TwinsAnswerCapsule from "@/components/twins/TwinsAnswerCapsule";
 import TwinsTool from "@/components/twins/TwinsTool";
 import TwinsScaleSVG from "@/components/twins/TwinsScaleSVG";
 import DateComparisonSVG from "@/components/twins/DateComparisonSVG";
+import StatesTable from "@/components/twins/StatesTable";
 import FAQ from "@/components/FAQ";
+import { STATES, twinsInStateAvg } from "@/lib/twinsStates";
 import {
   LAST_UPDATED,
   LEAPLINGS_WORLDWIDE,
@@ -188,6 +190,54 @@ export default async function BirthdayTwinsPage({
               average date, and the lowest non-leap date.
             </p>
             {initialBirthday === null ? <DateComparisonSVG /> : null}
+          </section>
+
+          <section aria-labelledby="by-state">
+            <h2 id="by-state" className="h2-section">
+              Where in the U.S. — your birthday twins by state
+            </h2>
+            <p className="mt-3">
+              The roughly{" "}
+              <strong>{twinsInStateAvg(STATES.total).toLocaleString()}</strong>{" "}
+              average-date U.S. count splits across the 50 states and
+              DC by population. California holds the largest single
+              share at about{" "}
+              <strong>
+                {twinsInStateAvg(
+                  STATES.rows.find((r) => r.state === "California")!.pop
+                ).toLocaleString()}
+              </strong>{" "}
+              birthday twins on the average date; Wyoming, the
+              smallest by population, holds about{" "}
+              <strong>
+                {twinsInStateAvg(
+                  STATES.rows.find((r) => r.state === "Wyoming")!.pop
+                ).toLocaleString()}
+              </strong>
+              . The top five states by population (
+              {STATES.top5.join(", ")}) hold about{" "}
+              <strong>
+                {Math.round(
+                  (STATES.rows
+                    .filter((r) => STATES.top5.includes(r.state))
+                    .reduce((s, r) => s + r.pop, 0) /
+                    STATES.total) *
+                    100
+                )}
+                %
+              </strong>{" "}
+              of the national count between them.
+            </p>
+            <p>
+              Source: U.S. Census Bureau, Vintage 2024 population
+              estimates (POPESTIMATE2024, July 1, 2024). The full
+              table below shows all 51 jurisdictions with their
+              population and the average-date count. Multiply any row
+              by your date's frequency multiplier from the tool above
+              to personalize — September dates run about 10% above
+              average, December 25 about 40% below.
+            </p>
+            <StatesTable className="mt-5" />
           </section>
 
           <section aria-labelledby="exact-day">

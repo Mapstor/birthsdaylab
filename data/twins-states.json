@@ -1,0 +1,226 @@
+{
+  "source": {
+    "name": "U.S. Census Bureau, Annual Estimates of the Resident Population, Vintage 2024",
+    "shortName": "Census V2024",
+    "column": "POPESTIMATE2024 (as of July 1, 2024)",
+    "license": "public-domain",
+    "licenseUrl": "https://www.usa.gov/government-works",
+    "citation": "U.S. Census Bureau, Vintage 2024 population estimates"
+  },
+  "vintage": "V2024",
+  "generated": "2026-06-22",
+  "total": 340110988,
+  "rows": [
+    {
+      "state": "Alabama",
+      "pop": 5157699
+    },
+    {
+      "state": "Alaska",
+      "pop": 740133
+    },
+    {
+      "state": "Arizona",
+      "pop": 7582384
+    },
+    {
+      "state": "Arkansas",
+      "pop": 3088354
+    },
+    {
+      "state": "California",
+      "pop": 39431263
+    },
+    {
+      "state": "Colorado",
+      "pop": 5957493
+    },
+    {
+      "state": "Connecticut",
+      "pop": 3675069
+    },
+    {
+      "state": "Delaware",
+      "pop": 1051917
+    },
+    {
+      "state": "District of Columbia",
+      "pop": 702250
+    },
+    {
+      "state": "Florida",
+      "pop": 23372215
+    },
+    {
+      "state": "Georgia",
+      "pop": 11180878
+    },
+    {
+      "state": "Hawaii",
+      "pop": 1446146
+    },
+    {
+      "state": "Idaho",
+      "pop": 2001619
+    },
+    {
+      "state": "Illinois",
+      "pop": 12710158
+    },
+    {
+      "state": "Indiana",
+      "pop": 6924275
+    },
+    {
+      "state": "Iowa",
+      "pop": 3241488
+    },
+    {
+      "state": "Kansas",
+      "pop": 2970606
+    },
+    {
+      "state": "Kentucky",
+      "pop": 4588372
+    },
+    {
+      "state": "Louisiana",
+      "pop": 4597740
+    },
+    {
+      "state": "Maine",
+      "pop": 1405012
+    },
+    {
+      "state": "Maryland",
+      "pop": 6263220
+    },
+    {
+      "state": "Massachusetts",
+      "pop": 7136171
+    },
+    {
+      "state": "Michigan",
+      "pop": 10140459
+    },
+    {
+      "state": "Minnesota",
+      "pop": 5793151
+    },
+    {
+      "state": "Mississippi",
+      "pop": 2943045
+    },
+    {
+      "state": "Missouri",
+      "pop": 6245466
+    },
+    {
+      "state": "Montana",
+      "pop": 1137233
+    },
+    {
+      "state": "Nebraska",
+      "pop": 2005465
+    },
+    {
+      "state": "Nevada",
+      "pop": 3267467
+    },
+    {
+      "state": "New Hampshire",
+      "pop": 1409032
+    },
+    {
+      "state": "New Jersey",
+      "pop": 9500851
+    },
+    {
+      "state": "New Mexico",
+      "pop": 2130256
+    },
+    {
+      "state": "New York",
+      "pop": 19867248
+    },
+    {
+      "state": "North Carolina",
+      "pop": 11046024
+    },
+    {
+      "state": "North Dakota",
+      "pop": 796568
+    },
+    {
+      "state": "Ohio",
+      "pop": 11883304
+    },
+    {
+      "state": "Oklahoma",
+      "pop": 4095393
+    },
+    {
+      "state": "Oregon",
+      "pop": 4272371
+    },
+    {
+      "state": "Pennsylvania",
+      "pop": 13078751
+    },
+    {
+      "state": "Rhode Island",
+      "pop": 1112308
+    },
+    {
+      "state": "South Carolina",
+      "pop": 5478831
+    },
+    {
+      "state": "South Dakota",
+      "pop": 924669
+    },
+    {
+      "state": "Tennessee",
+      "pop": 7227750
+    },
+    {
+      "state": "Texas",
+      "pop": 31290831
+    },
+    {
+      "state": "Utah",
+      "pop": 3503613
+    },
+    {
+      "state": "Vermont",
+      "pop": 648493
+    },
+    {
+      "state": "Virginia",
+      "pop": 8811195
+    },
+    {
+      "state": "Washington",
+      "pop": 7958180
+    },
+    {
+      "state": "West Virginia",
+      "pop": 1769979
+    },
+    {
+      "state": "Wisconsin",
+      "pop": 5960975
+    },
+    {
+      "state": "Wyoming",
+      "pop": 587618
+    }
+  ],
+  "top5": [
+    "California",
+    "Texas",
+    "Florida",
+    "New York",
+    "Pennsylvania"
+  ]
+}
