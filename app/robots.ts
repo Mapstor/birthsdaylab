@@ -1,25 +1,45 @@
 import type { MetadataRoute } from "next";
+import { headers } from "next/headers";
 import { SITE_URL } from "@/lib/constants";
 
 /**
- * Production-pinned + preview-noindex posture.
+ * Production-host gate (replaces the previous VERCEL_ENV gate).
  *
- * SITE_URL stays hardcoded to the production domain in lib/constants.ts,
- * so canonicals / schema @ids / sitemap entries / OG metadata URLs always
- * point at birthdaylab.com regardless of which environment serves the
- * page. Preview deploys (vercel.app hostnames) self-identify as copies of
- * production rather than originals.
+ * The bug we're fixing: Vercel sets VERCEL_ENV=production on the
+ * project's "production" deployment EVEN WHEN no custom domain is
+ * attached and the deployment is reachable only at a *.vercel.app URL.
+ * The previous gate (process.env.VERCEL_ENV === "production") therefore
+ * leaked Allow:/ to the *.vercel.app host.
  *
- * Robots is the matching half: when VERCEL_ENV is anything other than
- * "production" (i.e. preview deploys), emit Disallow:/ so crawlers won't
- * index the preview hostname. When VERCEL_ENV is "production" (or unset,
- * for local dev), emit the normal allow + sitemap + host.
+ * Fix: key off the LIVE request host instead of any env var. Allow:/
+ * fires only when the request arrived at birthdaylab.com (the canonical
+ * production host). Every other host — any *.vercel.app, branch preview,
+ * hash preview, localhost — gets Disallow:/ with no sitemap line.
+ *
+ * Implications:
+ *   - The function is async because next/headers headers() returns a
+ *     Promise in Next 15. MetadataRoute.Robots supports async exports.
+ *   - The route becomes dynamic (per-request) rather than statically
+ *     generated. That's the whole point: different hosts get different
+ *     robots.txt. The route is tiny, so dynamic cost is negligible.
+ *
+ * Belt-and-suspenders (kept from before): SITE_URL stays hardcoded to
+ * https://birthdaylab.com, so even on a non-production host every
+ * canonical, OG, schema @id, and sitemap entry points at production.
+ * Previews self-identify as copies of the canonical site; this robots
+ * gate is the second layer that stops them from being crawled at all.
  */
-export default function robots(): MetadataRoute.Robots {
-  const isProduction =
-    !process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production";
+const PRODUCTION_HOST = "birthdaylab.com";
 
-  if (!isProduction) {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const h = await headers();
+  const hostHeader = (h.get("host") ?? "").toLowerCase();
+  // Strip port so "birthdaylab.com" and "birthdaylab.com:443" both match.
+  const hostNoPort = hostHeader.split(":")[0];
+
+  const isProductionHost = hostNoPort === PRODUCTION_HOST;
+
+  if (!isProductionHost) {
     return {
       rules: [{ userAgent: "*", disallow: "/" }],
     };
