@@ -17,9 +17,9 @@ import {
   jsonLdGraph,
 } from "@/lib/schema";
 
-const TITLE = "US Birth Rate by Year & Why It's Declining";
+const TITLE = "US Birth Rate by Year : Why It Is Declining";
 const DESCRIPTION =
-  "US births fell ~16% from the 2007 peak of 4,316,233 to ~3.6M, and fertility (1.62) is a record low. See the full 1909–2025 trend and why the birth rate is declining.";
+  "US births fell ~16% from the 2007 peak of 4,316,233 to ~3.6M, and fertility (1.62) is a record low. See the full 1909–2025 trend and why.";
 const PAGE_URL = `${SITE_URL}/birth-rate-trends`;
 
 export const metadata: Metadata = {

@@ -82,7 +82,7 @@ export default async function ParadoxPage({
   const pageUrl = `${SITE_URL}/birthday-paradox`;
   const title = "The Birthday Paradox";
   const description =
-    "In a room of 23 people there's a 50.7% chance two share a birthday. See the math, an interactive simulator, the 23-vs-253 misconception, and the cryptographic birthday attack.";
+    "In a room of 23 people there's a 50.7% chance two share a birthday. See the math, the 23-vs-253 misconception, and the cryptographic birthday attack.";
 
   const graph = [
     breadcrumbList([

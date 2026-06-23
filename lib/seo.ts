@@ -226,7 +226,7 @@ export function buildAgeMetadata(searchParams: {
 
 const PARADOX_DEFAULT_TITLE = "Birthday Paradox Calculator & Explainer";
 const PARADOX_DEFAULT_DESC =
-  "In a room of 23 people there's a 50.7% chance two share a birthday. See the math, an interactive simulator, the 23-vs-253 misconception, and the cryptographic birthday attack.";
+  "In a room of 23 people there's a 50.7% chance two share a birthday. See the math, the 23-vs-253 misconception, and the cryptographic birthday attack.";
 
 export function buildParadoxMetadata(searchParams: {
   n?: string | string[];
@@ -300,7 +300,7 @@ export function buildParadoxMetadata(searchParams: {
 
 const TWINS_DEFAULT_TITLE = "How Many People Share My Birthday?";
 const TWINS_DEFAULT_DESC =
-  "About 22 million people worldwide and ~930,000 in the U.S. share your birthday — but it depends on your date. Find your birthday-twin count and the odds of meeting one.";
+  "About 22 million people worldwide and ~930,000 in the U.S. share your birthday — but it depends on your date. Find your birthday-twin count.";
 
 export function buildTwinsMetadata(searchParams: {
   d?: string | string[];
@@ -485,7 +485,7 @@ export function buildBirthdayCountdownMetadata(searchParams: {
 
 const GEN_DEFAULT_TITLE = "What Generation Am I? (Generation Calculator)";
 const GEN_DEFAULT_DESC =
-  "Enter your birth year to find your generation. Boomer, Gen X, Millennial, Gen Z (Pew Research Center) or Gen Alpha / Gen Beta (McCrindle Research) — with the real birth-year ranges and where they overlap.";
+  "Enter your birth year to find your generation. Boomer, Gen X, Millennial, Gen Z (Pew Research Center) or Gen Alpha / Gen Beta (McCrindle Research).";
 
 export function buildGenerationMetadata(searchParams: {
   year?: string | string[];
@@ -575,7 +575,7 @@ export function buildGenerationMetadata(searchParams: {
 const LEAP_DEFAULT_TITLE =
   "When Is the Next Leap Year? + Leap Day Facts";
 const LEAP_DEFAULT_DESC =
-  "The next leap year is 2028. See the leap-year rule (divisible by 4, except century years unless 400), why we have leap years, and how rare a leap-day birthday is (~1 in 1,461).";
+  "The next leap year is 2028. See the leap-year rule (divisible by 4, except century years unless 400), and how rare a leap-day birthday is (~1 in 1,461).";
 
 export function buildLeapYearMetadata(searchParams: {
   year?: string | string[];
@@ -654,7 +654,7 @@ export function buildLeapYearMetadata(searchParams: {
 
 const BIRTH_MONTH_TITLE = "The Most Common Birth Month (US Data)";
 const BIRTH_MONTH_DESC =
-  "September is the most common month to be born per day; August has the most births overall. The full 12-month US ranking and why late summer peaks — from 85M births, 1994–2014.";
+  "September is the most common month to be born per day; August has the most births overall. The full 12-month US ranking — from 85M births, 1994–2014.";
 
 export function buildBirthMonthMetadata(): Metadata {
   const pageUrl = `${SITE_URL}/birth-month`;

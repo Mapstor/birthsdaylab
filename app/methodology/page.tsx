@@ -36,7 +36,7 @@ import {
 
 const TITLE = "Methodology and data sources";
 const DESCRIPTION =
-  "How BirthdayLab computes its figures, the primary sources behind each tool, licensing, refresh cadence, the build-time sanity gate (with the live anchor table), and the per-page computation breakdown.";
+  "How BirthdayLab computes its figures, the primary sources behind each tool, licensing, refresh cadence, the build-time sanity gate.";
 const PAGE_URL = `${SITE_URL}/methodology`;
 
 export const metadata: Metadata = {

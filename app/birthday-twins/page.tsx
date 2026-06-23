@@ -38,7 +38,7 @@ export async function generateMetadata({
 
 const TITLE = "How Many People Share My Birthday?";
 const DESCRIPTION =
-  "About 22 million people worldwide and ~930,000 in the U.S. share your birthday — but it depends on your date. Find your birthday-twin count and the odds of meeting one.";
+  "About 22 million people worldwide and ~930,000 in the U.S. share your birthday — but it depends on your date. Find your birthday-twin count.";
 const PAGE_URL = `${SITE_URL}/birthday-twins`;
 
 const FAQ_ITEMS = [

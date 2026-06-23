@@ -31,7 +31,7 @@ export async function generateMetadata({
 
 const TITLE = "What Generation Am I? (Generation Calculator)";
 const DESCRIPTION =
-  "Enter your birth year to find your generation. Boomer, Gen X, Millennial, Gen Z (Pew Research Center) or Gen Alpha / Gen Beta (McCrindle Research) — with the real birth-year ranges and where they overlap.";
+  "Enter your birth year to find your generation. Boomer, Gen X, Millennial, Gen Z (Pew Research Center) or Gen Alpha / Gen Beta (McCrindle Research).";
 const PAGE_URL = `${SITE_URL}/generation-calculator`;
 
 const FAQ_ITEMS = [

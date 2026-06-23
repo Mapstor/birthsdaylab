@@ -44,7 +44,7 @@ export async function generateMetadata({
 
 const TITLE = "When Is the Next Leap Year? + Leap Day Facts";
 const DESCRIPTION =
-  "The next leap year is 2028. See the leap-year rule (divisible by 4, except century years unless 400), why we have leap years, and how rare a leap-day birthday is (~1 in 1,461).";
+  "The next leap year is 2028. See the leap-year rule (divisible by 4, except century years unless 400), and how rare a leap-day birthday is (~1 in 1,461).";
 const PAGE_URL = `${SITE_URL}/leap-year`;
 
 const FAQ_ITEMS = [
