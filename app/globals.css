@@ -20,6 +20,16 @@
     background-color: rgb(var(--bg));
     color: rgb(var(--fg));
     font-feature-settings: "ss01", "cv11";
+    /* Prevent long unbreakable tokens (raw URLs, hashes, long
+       identifiers) from pushing the page wider than the viewport on
+       narrow screens. overflow-wrap: anywhere is the correct choice
+       here (NOT break-word): it affects min-content calculation, so
+       flex/grid/table containers shrink to viewport width when needed.
+       break-word only changes visual wrap behavior, leaves min-content
+       equal to the longest token, and lets containers overflow anyway.
+       Kicks in only when a token can't otherwise fit — normal prose
+       still breaks at word boundaries. */
+    overflow-wrap: anywhere;
   }
 
   h1, h2, h3 {
