@@ -293,10 +293,12 @@ export default function WeekendGapEvolutionSVG({ className }: Props) {
                 transition: `opacity 350ms ease ${600 + i * 35}ms, transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1) ${600 + i * 35}ms`,
               }}
             >
+              {/* Single string child — multi-expression children inside an
+                  SVG <title> were serializing as empty in SSR HTML. The
+                  template literal renders identically to the prior prose
+                  intent but reaches the served DOM as actual text. */}
               <title>
-                {y.year}: {y.gapPct.toFixed(2)}% gap (weekday{" "}
-                {y.weekdayAvgPerDay.toLocaleString()}/day vs weekend{" "}
-                {y.weekendAvgPerDay.toLocaleString()}/day)
+                {`${y.year}: ${y.gapPct.toFixed(2)}% gap (weekday ${y.weekdayAvgPerDay.toLocaleString()}/day vs weekend ${y.weekendAvgPerDay.toLocaleString()}/day)`}
               </title>
             </circle>
           );
