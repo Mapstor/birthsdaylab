@@ -83,7 +83,7 @@ export default function OG() {
             width: "100%",
           }}
         >
-          <div style={{ display: "flex" }}>birthdaylab.com/day-of-week-born</div>
+          <div style={{ display: "flex" }}>birthdaylab.net/day-of-week-born</div>
           <div style={{ display: "flex" }}>
             FiveThirtyEight · CDC · SSA · CC BY 4.0
           </div>

@@ -146,7 +146,7 @@ export async function GET(request: Request) {
           }}
         >
           <div style={{ display: "flex" }}>
-            birthdaylab.com/birthday-twins?d=
+            birthdaylab.net/birthday-twins?d=
             {String(parsed.month).padStart(2, "0")}-
             {String(parsed.day).padStart(2, "0")}
           </div>

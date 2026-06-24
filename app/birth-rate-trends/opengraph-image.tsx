@@ -97,7 +97,7 @@ export default function OG() {
           }}
         >
           <div style={{ display: "flex" }}>
-            birthdaylab.com/birth-rate-trends
+            birthdaylab.net/birth-rate-trends
           </div>
           <div style={{ display: "flex" }}>
             CDC/NCHS · downloadable CSV

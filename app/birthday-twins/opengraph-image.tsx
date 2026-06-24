@@ -96,7 +96,7 @@ export default function OG() {
           }}
         >
           <div style={{ display: "flex" }}>
-            birthdaylab.com/birthday-twins
+            birthdaylab.net/birthday-twins
           </div>
           <div style={{ display: "flex" }}>UN · Census · CDC</div>
         </div>

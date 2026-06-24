@@ -1,4 +1,4 @@
-# 00 — Master Spec: BirthdayLab.com
+# 00 — Master Spec: BirthdayLab.net
 
 ## Thesis
 A data-and-tools authority on everything encoded in a date of birth. We win a contested-but-beatable niche by being the deepest, best-sourced, best-visualized site on a tight topic, led by interactive tools that incumbents don't offer. Depth over sprawl: ~11 Phase-1 pages + ~52 Phase-2 pages ≈ ~63 indexable URLs total — every one carrying unique verified data.

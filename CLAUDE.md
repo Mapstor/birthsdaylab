@@ -1,6 +1,6 @@
 # BirthdayLab — Project Context (READ FIRST, EVERY SESSION)
 
-BirthdayLab.com is a data-and-tools site covering everything encoded in a date of birth: how rare it is, what weekday it fell on, zodiac sign, birthstone, birth flower, generation, age, and the demographics of when people are born. The competitive bet is **depth + genuinely useful interactive tools + verified primary-source data**, in a niche where incumbents are thin keyword pages or static trivia. We win by being the highest-quality, best-sourced, best-visualized site on a tight topic — not by volume.
+BirthdayLab.net is a data-and-tools site covering everything encoded in a date of birth: how rare it is, what weekday it fell on, zodiac sign, birthstone, birth flower, generation, age, and the demographics of when people are born. The competitive bet is **depth + genuinely useful interactive tools + verified primary-source data**, in a niche where incumbents are thin keyword pages or static trivia. We win by being the highest-quality, best-sourced, best-visualized site on a tight topic — not by volume.
 
 **Stack:** Next.js (App Router) + TypeScript + Tailwind, SSR/SSG, deployed on Vercel. Repo owner: Mapstor. Build executed in claude-box Docker sandbox.
 

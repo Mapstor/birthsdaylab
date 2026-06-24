@@ -114,7 +114,7 @@ export async function GET(req: NextRequest) {
           }}
         >
           <div style={{ display: "flex" }}>
-            birthdaylab.com/day-of-week-born?dob={dobIso}
+            birthdaylab.net/day-of-week-born?dob={dobIso}
           </div>
           <div style={{ display: "flex" }}>
             FiveThirtyEight · CDC · SSA · CC BY 4.0

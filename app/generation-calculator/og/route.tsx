@@ -150,7 +150,7 @@ export async function GET(request: Request) {
           }}
         >
           <div style={{ display: "flex" }}>
-            birthdaylab.com/generation-calculator?year={y}
+            birthdaylab.net/generation-calculator?year={y}
           </div>
           <div style={{ display: "flex" }}>Pew · McCrindle</div>
         </div>

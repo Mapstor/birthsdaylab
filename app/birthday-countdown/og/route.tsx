@@ -152,7 +152,7 @@ export async function GET(request: Request) {
           }}
         >
           <div style={{ display: "flex" }}>
-            birthdaylab.com/birthday-countdown?d={d}
+            birthdaylab.net/birthday-countdown?d={d}
             {parsed.year ? `&y=${parsed.year}` : ""}
           </div>
           <div style={{ display: "flex" }}>Pure date math</div>

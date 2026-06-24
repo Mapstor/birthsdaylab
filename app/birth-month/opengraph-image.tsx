@@ -95,7 +95,7 @@ export default function OG() {
             width: "100%",
           }}
         >
-          <div style={{ display: "flex" }}>birthdaylab.com/birth-month</div>
+          <div style={{ display: "flex" }}>birthdaylab.net/birth-month</div>
           <div style={{ display: "flex" }}>
             FiveThirtyEight · CDC · SSA · CC BY 4.0
           </div>

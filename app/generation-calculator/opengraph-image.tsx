@@ -97,7 +97,7 @@ export default function OG() {
           }}
         >
           <div style={{ display: "flex" }}>
-            birthdaylab.com/generation-calculator
+            birthdaylab.net/generation-calculator
           </div>
           <div style={{ display: "flex" }}>Pew · McCrindle · pure lookup</div>
         </div>

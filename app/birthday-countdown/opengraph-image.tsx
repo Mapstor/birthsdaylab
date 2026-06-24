@@ -96,7 +96,7 @@ export default function OG() {
           }}
         >
           <div style={{ display: "flex" }}>
-            birthdaylab.com/birthday-countdown
+            birthdaylab.net/birthday-countdown
           </div>
           <div style={{ display: "flex" }}>Pure date math</div>
         </div>

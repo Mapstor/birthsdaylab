@@ -84,7 +84,7 @@ export default function OG() {
           }}
         >
           <div style={{ display: "flex" }}>
-            birthdaylab.com/birthday-paradox
+            birthdaylab.net/birthday-paradox
           </div>
           <div style={{ display: "flex" }}>
             Computed · 200k-trial Monte Carlo · NIST cite

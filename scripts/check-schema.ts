@@ -386,6 +386,6 @@ async function checkPage(name: string, url: string): Promise<void> {
     "\n  Live Google Rich Results Test (post-deploy):"
   );
   console.log(
-    "  https://search.google.com/test/rich-results?url=https%3A%2F%2Fbirthdaylab.com%2F"
+    "  https://search.google.com/test/rich-results?url=https%3A%2F%2Fbirthdaylab.net%2F"
   );
 })();

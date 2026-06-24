@@ -49,7 +49,7 @@ export async function GET(req: NextRequest) {
     ? `Lands only once every four years — about a quarter as common as any typical date. Only ~${(entry.share * 100).toFixed(2)}% of Americans have it.`
     : `~${entry.avgPerYear.toLocaleString()} Americans born on this date each year. ${positionPhrase}`;
 
-  const footer = `birthdaylab.com/?d=${mmdd}`;
+  const footer = `birthdaylab.net/?d=${mmdd}`;
   const brand = "BirthdayLab · How rare is your birthday?";
   const attrib = "U.S. births, 1994–2014 · FiveThirtyEight (CC BY 4.0)";
 

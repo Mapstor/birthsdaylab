@@ -40,10 +40,10 @@ export default function ContactPage() {
           <p>
             The best way to reach us is by email at{" "}
             <a
-              href="mailto:hello@birthdaylab.com"
+              href="mailto:hello@birthdaylab.net"
               className="underline decoration-ink-300 hover:decoration-ink-700"
             >
-              hello@birthdaylab.com
+              hello@birthdaylab.net
             </a>
             . We read every message that isn't an obvious form submission.
             Common reasons people write in:

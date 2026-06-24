@@ -29,7 +29,7 @@ export async function GET(req: NextRequest) {
   const days = daysAlive(dob, asOf);
   const headline = `${age.years}y ${age.months}m ${age.days}d`;
   const subline = `Born ${formatHumanDate(dob)} · ~${days.toLocaleString()} days alive`;
-  const footer = `birthdaylab.com/age-calculator?dob=${dob.year}-${String(dob.month).padStart(2, "0")}-${String(dob.day).padStart(2, "0")}`;
+  const footer = `birthdaylab.net/age-calculator?dob=${dob.year}-${String(dob.month).padStart(2, "0")}-${String(dob.day).padStart(2, "0")}`;
 
   return new ImageResponse(
     (

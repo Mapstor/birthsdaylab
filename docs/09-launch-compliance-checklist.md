@@ -1,4 +1,4 @@
-# BirthdayLab.com — LAUNCH & AD-POLICY COMPLIANCE CHECKLIST
+# BirthdayLab.net — LAUNCH & AD-POLICY COMPLIANCE CHECKLIST
 
 > The gate between "built" and "earning." A policy violation can permanently disable an AdSense account and is treated as portfolio risk (it can poison the operator's standing across domains). Nothing monetized goes live until the relevant sections below are GREEN. Three policy regimes apply, in this order: **Google AdSense Program Policies** → **Google Publisher Policies/Restrictions** (these govern AdSense too) → **Raptive** (the portfolio's premium partner, stricter than AdSense). Last verified against primary sources: 2026-06-17.
 

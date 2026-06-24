@@ -12,23 +12,23 @@ Rules: schema must mirror visible page content; never fabricate ratings, reviews
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://birthdaylab.com/#org",
+      "@id": "https://birthdaylab.net/#org",
       "name": "BirthdayLab",
-      "url": "https://birthdaylab.com/",
-      "logo": "https://birthdaylab.com/logo.png"
+      "url": "https://birthdaylab.net/",
+      "logo": "https://birthdaylab.net/logo.png"
     },
     {
       "@type": "WebSite",
-      "@id": "https://birthdaylab.com/#website",
-      "url": "https://birthdaylab.com/",
+      "@id": "https://birthdaylab.net/#website",
+      "url": "https://birthdaylab.net/",
       "name": "BirthdayLab",
-      "publisher": { "@id": "https://birthdaylab.com/#org" }
+      "publisher": { "@id": "https://birthdaylab.net/#org" }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://birthdaylab.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Zodiac Signs", "item": "https://birthdaylab.com/zodiac-signs" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://birthdaylab.net/" },
+        { "@type": "ListItem", "position": 2, "name": "Zodiac Signs", "item": "https://birthdaylab.net/zodiac-signs" }
       ]
     }
   ]
@@ -43,7 +43,7 @@ Add **WebApplication** + **Dataset** (if data-backed) + **Article** (for the edi
 {
   "@type": "WebApplication",
   "name": "Birthday Rarity Calculator",
-  "url": "https://birthdaylab.com/",
+  "url": "https://birthdaylab.net/",
   "applicationCategory": "UtilityApplication",
   "operatingSystem": "Web",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -78,7 +78,7 @@ Add **WebApplication** + **Dataset** (if data-backed) + **Article** (for the edi
   "distribution": {
     "@type": "DataDownload",
     "encodingFormat": "text/csv",
-    "contentUrl": "https://birthdaylab.com/data/births-by-month.csv"
+    "contentUrl": "https://birthdaylab.net/data/births-by-month.csv"
   },
   "isAccessibleForFree": true
 }

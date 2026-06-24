@@ -96,7 +96,7 @@ export default function OG() {
           }}
         >
           <div style={{ display: "flex" }}>
-            birthdaylab.com/birth-statistics
+            birthdaylab.net/birth-statistics
           </div>
           <div style={{ display: "flex" }}>
             CDC/NCHS · UN WPP 2024 Revision

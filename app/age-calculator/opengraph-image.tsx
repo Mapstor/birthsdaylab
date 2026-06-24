@@ -83,7 +83,7 @@ export default function OG() {
             width: "100%",
           }}
         >
-          <div style={{ display: "flex" }}>birthdaylab.com/age-calculator</div>
+          <div style={{ display: "flex" }}>birthdaylab.net/age-calculator</div>
           <div style={{ display: "flex" }}>
             SSA Period Life Table 2023 · Public domain
           </div>

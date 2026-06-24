@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
     n === 1
       ? "A room of one person can't have a pair."
       : `${n} people · ${pairs.toLocaleString()} possible pairs.`;
-  const footer = `birthdaylab.com/birthday-paradox?n=${n}`;
+  const footer = `birthdaylab.net/birthday-paradox?n=${n}`;
 
   return new ImageResponse(
     (

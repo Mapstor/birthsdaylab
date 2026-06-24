@@ -93,7 +93,7 @@ export default function OG() {
             width: "100%",
           }}
         >
-          <div style={{ display: "flex" }}>birthdaylab.com/leap-year</div>
+          <div style={{ display: "flex" }}>birthdaylab.net/leap-year</div>
           <div style={{ display: "flex" }}>USNO · NIST · computed</div>
         </div>
       </div>

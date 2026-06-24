@@ -140,7 +140,7 @@ export async function GET(request: Request) {
             width: "100%",
           }}
         >
-          <div style={{ display: "flex" }}>birthdaylab.com/leap-year?year={year}</div>
+          <div style={{ display: "flex" }}>birthdaylab.net/leap-year?year={year}</div>
           <div style={{ display: "flex" }}>USNO · NIST · computed</div>
         </div>
       </div>

@@ -12,7 +12,7 @@ import { SITE_URL } from "@/lib/constants";
  * leaked Allow:/ to the *.vercel.app host.
  *
  * Fix: key off the LIVE request host instead of any env var. Allow:/
- * fires only when the request arrived at birthdaylab.com (the canonical
+ * fires only when the request arrived at birthdaylab.net (the canonical
  * production host). Every other host — any *.vercel.app, branch preview,
  * hash preview, localhost — gets Disallow:/ with no sitemap line.
  *
@@ -24,17 +24,17 @@ import { SITE_URL } from "@/lib/constants";
  *     robots.txt. The route is tiny, so dynamic cost is negligible.
  *
  * Belt-and-suspenders (kept from before): SITE_URL stays hardcoded to
- * https://birthdaylab.com, so even on a non-production host every
+ * https://birthdaylab.net, so even on a non-production host every
  * canonical, OG, schema @id, and sitemap entry points at production.
  * Previews self-identify as copies of the canonical site; this robots
  * gate is the second layer that stops them from being crawled at all.
  */
-const PRODUCTION_HOST = "birthdaylab.com";
+const PRODUCTION_HOST = "birthdaylab.net";
 
 export default async function robots(): Promise<MetadataRoute.Robots> {
   const h = await headers();
   const hostHeader = (h.get("host") ?? "").toLowerCase();
-  // Strip port so "birthdaylab.com" and "birthdaylab.com:443" both match.
+  // Strip port so "birthdaylab.net" and "birthdaylab.net:443" both match.
   const hostNoPort = hostHeader.split(":")[0];
 
   const isProductionHost = hostNoPort === PRODUCTION_HOST;
