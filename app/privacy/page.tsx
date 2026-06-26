@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  LAST_UPDATED,
+  GA_MEASUREMENT_ID,
   OPERATOR_CONTACT_EMAIL,
   OPERATOR_JURISDICTION,
   OPERATOR_LEGAL_NAME,
+  PRIVACY_LAST_UPDATED,
   SITE_NAME,
   SITE_URL,
   SUPERVISORY_AUTHORITY,
@@ -18,7 +19,7 @@ import {
 
 const TITLE = "Privacy policy";
 const DESCRIPTION =
-  "What BirthdayLab collects, how the tools handle your inputs, and the services we plan to use for analytics and advertising at launch.";
+  "What BirthdayLab collects, how the tools handle your inputs, the Google Analytics 4 measurement we use, and how consent is handled for EU/EEA visitors.";
 const PAGE_URL = `${SITE_URL}/privacy`;
 
 export const metadata: Metadata = {
@@ -55,11 +56,11 @@ export default function PrivacyPage() {
           <h1 className="mt-3 h1-hero">Privacy policy</h1>
           <p className="mt-4 lede">
             This page describes how {SITE_NAME} handles your information.
-            It is written in present tense for what we do <em>today</em>{" "}
-            and clearly marked future tense for services we plan to add
-            (analytics, advertising, an EU/EEA consent banner). When those
-            services are wired up, this page will be updated in the same
-            deploy.
+            It is written in present tense for what we do <em>today</em> —
+            which now includes Google Analytics 4 — and clearly marked
+            future tense for services we still plan to add (advertising and
+            an EU/EEA consent banner). When those services are wired up,
+            this page is updated in the same deploy.
           </p>
         </div>
       </section>
@@ -141,48 +142,83 @@ export default function PrivacyPage() {
               Cookies and similar technologies
             </h2>
             <p className="mt-3">
-              At the moment, {SITE_NAME} does not set any first-party
-              cookies and does not embed any third-party analytics or
-              advertising scripts. The sections below describe the
-              categories we plan to use at launch.
+              {SITE_NAME} sets no first-party cookies of its own. It does
+              embed one third-party analytics script — Google Analytics 4 —
+              which sets analytics cookies under the conditions described
+              below. No advertising scripts are loaded yet.
             </p>
             <ul className="mt-2 list-disc pl-6 space-y-1.5 text-base">
               <li>
-                <strong>Essential.</strong> None today. We do not use any
-                cookies that would qualify as strictly necessary for the
-                site to function.
+                <strong>Essential.</strong> None. We do not use any cookies
+                that would qualify as strictly necessary for the site to
+                function.
               </li>
               <li>
-                <strong>Analytics (planned).</strong> See "Analytics" below.
+                <strong>Analytics (active).</strong> Google Analytics 4 sets
+                cookies to measure aggregate usage. See "Analytics" below for
+                the consent rules that govern when they are set.
               </li>
               <li>
                 <strong>Advertising (planned).</strong> See "Advertising"
-                below.
+                below. No advertising cookies are set today.
               </li>
             </ul>
             <p className="mt-3">
-              Non-essential cookies will only fire after the visitor's
-              consent in regions that require it (see the consent section).
+              For visitors in the EU/EEA and the UK, analytics cookies are
+              denied by default and are not set until consent is granted
+              (see "Consent management"). Advertising cookies are denied for
+              everyone until ads launch.
             </p>
           </section>
 
           <section aria-labelledby="analytics">
             <h2 id="analytics" className="h2-section">
-              Analytics (planned)
+              Analytics
             </h2>
             <p className="mt-3">
-              {SITE_NAME} <strong>will</strong> use Google Analytics 4 to
-              understand site usage in aggregate. When analytics is
-              enabled, GA4 will set cookies and collect device and browser
-              information and approximate location derived from your IP
-              address. This page will be updated to describe the live
-              behaviour at that point, including the specific Google
-              property and the retention period.
+              {SITE_NAME} uses <strong>Google Analytics 4</strong> (property{" "}
+              <code className="text-sm bg-ink-100 px-1.5 py-0.5 rounded">
+                {GA_MEASUREMENT_ID}
+              </code>
+              ) to understand site usage in aggregate. Where it is allowed to
+              run, GA4 sets cookies and collects device and browser
+              information, pages viewed, and an approximate location derived
+              from your IP address. Google processes this data on our behalf;
+              we do not use it to identify you.
             </p>
             <p>
-              When analytics goes live, EU/EEA visitors will be asked for
-              consent before any analytics cookie is set (see "Consent
-              management" below).
+              We use <strong>Google Consent Mode v2</strong> to control when
+              GA4 may use cookies. For visitors in the EU/EEA and the UK,
+              analytics storage is <strong>denied by default</strong> — no
+              analytics cookie is set, and GA4 runs only in a cookieless,
+              consent-pending mode until consent is granted. For visitors
+              elsewhere, analytics storage is granted and GA4 sets its
+              cookies. Advertising consent signals are denied for everyone
+              until advertising launches.
+            </p>
+            <p>
+              Google retains GA4 event data for the period configured in the
+              property; Google's available retention settings are 2 or 14
+              months. You can read how Google uses information from sites that
+              use its services at{" "}
+              <a
+                href="https://policies.google.com/technologies/partner-sites"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-ink-300 hover:decoration-ink-700"
+              >
+                policies.google.com/technologies/partner-sites
+              </a>
+              . You can also install the{" "}
+              <a
+                href="https://tools.google.com/dlpage/gaoptout"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-ink-300 hover:decoration-ink-700"
+              >
+                Google Analytics opt-out browser add-on
+              </a>{" "}
+              to stop your data being used by GA4 on any site.
             </p>
           </section>
 
@@ -252,12 +288,20 @@ export default function PrivacyPage() {
               Consent management
             </h2>
             <p className="mt-3">
-              When we begin serving ads or analytics to visitors in the
-              EU/EEA, a Google-certified Consent Management Platform (CMP)
-              banner <strong>will</strong> let you accept or reject
-              non-essential cookies and change your choice at any time.
-              No banner is shown today because no non-essential cookies
-              are currently set.
+              {SITE_NAME} uses <strong>Google Consent Mode v2</strong>.
+              Today, EU/EEA and UK visitors have analytics and advertising
+              storage <strong>denied by default</strong>, so no non-essential
+              cookie is set for them — GA4 runs only in its cookieless,
+              consent-pending mode in those regions.
+            </p>
+            <p>
+              A Google-certified Consent Management Platform (CMP) banner is{" "}
+              <strong>still planned</strong>. It will let EU/EEA and UK
+              visitors actively grant or refuse analytics cookies and change
+              that choice at any time. Until it ships, the safe default above
+              applies and no analytics cookie is set in those regions;
+              advertising consent stays denied for all visitors until ads
+              launch.
             </p>
           </section>
 
@@ -294,11 +338,12 @@ export default function PrivacyPage() {
               Data retention and sharing
             </h2>
             <p className="mt-3">
-              We do not sell personal data. When analytics and advertising
-              are live, the data collected by those services is handled
-              under Google's (and, where applicable, Raptive's) own
-              policies for the periods they specify. We will link those
-              policies from this page when the services begin.
+              We do not sell personal data. The data collected by Google
+              Analytics is handled under Google's own policies for the
+              retention period configured in the property (see "Analytics").
+              When advertising goes live, the data those services collect
+              will likewise be handled under Google's (and, where applicable,
+              Raptive's) own policies, which we will link here at that point.
             </p>
           </section>
 
@@ -319,12 +364,12 @@ export default function PrivacyPage() {
               International data transfers
             </h2>
             <p className="mt-3">
-              Hosting (Vercel) and the planned analytics and advertising
-              services (Google) are provided by U.S.-based companies. Any
-              processing of personal data they perform on our behalf is
-              subject to their own published safeguards, including
-              applicable Standard Contractual Clauses and adequacy
-              mechanisms.
+              Hosting (Vercel), the analytics service (Google Analytics), and
+              the planned advertising services (Google) are provided by
+              U.S.-based companies. Any processing of personal data they
+              perform on our behalf is subject to their own published
+              safeguards, including applicable Standard Contractual Clauses
+              and adequacy mechanisms.
             </p>
           </section>
 
@@ -333,18 +378,17 @@ export default function PrivacyPage() {
               Changes to this policy
             </h2>
             <p className="mt-3">
-              The most important moment for this page is when analytics
-              and advertising go live. At that point the relevant
-              "planned" / "will" sections will be rewritten in present
-              tense to describe the live behaviour, and the
-              "last reviewed" date below will be bumped in the same
-              deploy. We may also make smaller revisions for clarity at
-              any time.
+              Analytics is now live, and the sections above describe it in
+              present tense. The next material change to this page will be
+              when advertising and the consent banner go live: those
+              "planned" sections will be rewritten in present tense and the
+              "last reviewed" date below bumped in the same deploy. We may
+              also make smaller revisions for clarity at any time.
             </p>
             <p className="text-sm text-ink-500">
               Last reviewed{" "}
-              <time dateTime={LAST_UPDATED} className="font-medium">
-                {formatHuman(LAST_UPDATED)}
+              <time dateTime={PRIVACY_LAST_UPDATED} className="font-medium">
+                {formatHuman(PRIVACY_LAST_UPDATED)}
               </time>
               .
             </p>

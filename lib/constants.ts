@@ -14,6 +14,17 @@ export const SITE_TAGLINE =
 export const LAST_UPDATED = "2026-06-15";
 export const PUBLISHED = "2026-06-14";
 
+// Privacy policy review date. Tracked separately from LAST_UPDATED so a
+// policy edit does not bump dateModified on every page/dataset sitewide.
+export const PRIVACY_LAST_UPDATED = "2026-06-26";
+
+// Google Analytics 4 measurement ID. Loaded sitewide in production builds
+// only (see app/layout.tsx), with Consent Mode v2: analytics_storage is
+// denied by default for EU/EEA + UK visitors until consent is granted, and
+// granted elsewhere. Advertising consent stays denied everywhere until ads
+// launch. Documented for visitors on /privacy.
+export const GA_MEASUREMENT_ID = "G-7FTR2VPKHH";
+
 // CC BY 4.0 attribution for the FiveThirtyEight data. Printed verbatim on
 // every page that uses these figures and inside Dataset JSON-LD.
 export const FTE_ATTRIBUTION =
